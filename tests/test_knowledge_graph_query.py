@@ -45,6 +45,12 @@ def test_jsonld_export_flattens_to_sorted_unique_triples():
     ) in triples
     assert RDFTriple(
         "urn:lens:assertion:a1",
+        "http://www.w3.org/ns/prov#wasDerivedFrom",
+        "urn:lens:locator:l1",
+        "iri",
+    ) in triples
+    assert RDFTriple(
+        "urn:lens:assertion:a1",
         "https://w3id.org/lens/vocab#object",
         "active",
         "literal",
