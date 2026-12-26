@@ -244,13 +244,13 @@ def append_mapping_event(
     report = verify_mapping_ledger(ledger)
     if not report.valid:
         raise ValueError(f"cannot append to invalid mapping ledger: {report.errors}")
-    if event.event_id in {item.event_id for item in ledger}:
-        raise ValueError("duplicate mapping event")
     known = {item.event_id: item for item in ledger}
     if event.state is MappingState.CANDIDATE:
         if any(item.mapping_id == event.mapping_id for item in ledger):
             raise ValueError("mapping candidate may be introduced only once")
-    else:
+    if event.event_id in known:
+        raise ValueError("duplicate mapping event")
+    if event.state is not MappingState.CANDIDATE:
         prior = known.get(event.prior_event_id or "")
         if prior is None or prior.mapping_id != event.mapping_id:
             raise ValueError("prior decision event must exist for the same mapping")
