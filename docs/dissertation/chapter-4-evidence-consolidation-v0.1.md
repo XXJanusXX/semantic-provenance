@@ -373,3 +373,16 @@ The JSON register records the SCI-10 v0.2, SCI-11 v0.1 and SCI-13 v0.1 source ar
 The source fixtures, outputs and runners remain unchanged in `XXJanusXX/universal-language`; no duplicate raw evidence was introduced. The register is a provenance index, not an independent reproduction. Before formal archival release or submission, retrieve the raw source bytes at the recorded commits and recompute the listed SHA-256 digests. Preserve Git blob IDs separately from SHA-256 digests.
 
 This implementation does not change the authorization boundary: current dissertation H1-H4/E1-E4 remain unexecuted; no SAP freeze, ethics determination, dataset admission, independent human review or confirmatory authorization is implied.
+
+
+## 15. Reproducible provenance verifier implementation and source-object spot check
+
+A read-only verifier has been added at `scripts/verify_lens_evidence_provenance.py`, with tests in `tests/test_verify_lens_evidence_provenance.py` and operating instructions in `evidence/external/universal-language/VERIFIER.md`. It reads the provenance register, retrieves Git blob objects from a local source-repository clone, recomputes Git's blob SHA-1 framing and SHA-256 over raw bytes, and checks recorded commit/path associations. It emits a machine-readable JSON report and returns a non-zero exit code for missing objects or digest mismatches. It does not check out or modify source files and does not execute benchmark code.
+
+A source-side connector spot check was performed against immutable upstream commit references for all seven artifacts carrying both a Git blob SHA and SHA-256 in the register:
+- SCI-10 fixture and results: both returned Git blob IDs matched the register at execution commit `82e2a4d748f8a0f5f020595eb70c019f2ddbfbf5`.
+- SCI-11 fixture, results and analysis: all three returned Git blob IDs matched the register at execution commit `43f945951ac4640aed48a71f0b5a5422a6bc3baf`.
+- SCI-13 fixture: returned Git blob ID matched the register at execution commit `bfd1c936b78f39f4d3de5908e205bbc29a68fb19`.
+- SCI-13 results: the registered blob ID did not resolve at the execution commit; it matched at the separately recorded reconciliation/package commit `6db53bd`. This preserves, rather than conflates, the two recorded commit references.
+
+Thus, all seven registered Git blob identities were matched to an upstream file at a recorded commit reference. This connector-side check does **not** recompute the seven SHA-256 digests from downloaded raw bytes. The local verifier is implemented for that final byte-level check; its execution against a full local source clone and the CI test/lint outcome remain pending. No empirical or research authorization status is changed by this engineering work.
