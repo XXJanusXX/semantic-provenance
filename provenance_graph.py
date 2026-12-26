@@ -213,6 +213,14 @@ def verify_signed_evidence_bundle(
     )
     evidence_digests = {item.record.record_digest for item in bundle.evidence}
     graph_digests = {node.record_digest for node in bundle.nodes}
+    evidence_ids = [item.record.record_id for item in bundle.evidence]
+    graph_ids = [node.record_id for node in bundle.nodes]
+    inventory_unique = (
+        len(evidence_digests) == len(bundle.evidence)
+        and len(graph_digests) == len(bundle.nodes)
+        and len(evidence_ids) == len(set(evidence_ids))
+        and len(graph_ids) == len(set(graph_ids))
+    )
     try:
         expected_nodes = tuple(
             sorted(
@@ -225,7 +233,12 @@ def verify_signed_evidence_bundle(
         )
     except ValueError:
         expected_nodes = ()
-    inventory_matches = evidence_digests == graph_digests and expected_nodes == bundle.nodes
+    inventory_matches = (
+        inventory_unique
+        and evidence_digests == graph_digests
+        and expected_nodes == bundle.nodes
+        and len(bundle.evidence) == len(bundle.nodes)
+    )
     valid = graph_report.valid and digest_valid and signature_valid and inventory_matches
     return EvidenceBundleVerification(valid, graph_report, signatures, digest_valid)
 
