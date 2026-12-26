@@ -12,7 +12,7 @@ from provenance_graph import (
 from semantic_paths import parse_semantic_path, resolve_semantic_path
 from semantic_provenance import InvariantStatus, build_provenance_record, sha256_digest
 from semantic_provenance_crypto import generate_ed25519_keypair, sign_provenance_record
-from semantic_reconciliation import reconcile_semantic_records, SemanticChangeType
+from semantic_reconciliation import SemanticChangeType, reconcile_semantic_records
 from sap_contract import (
     EndpointSpec,
     EndpointStatistic,
@@ -20,12 +20,9 @@ from sap_contract import (
     freeze_sap_plan,
     run_sap_analysis,
 )
-from trust_store import (
-    KeyLifecycleStatus,
-    create_trust_store,
-    change_key_status,
-)
 from datetime import UTC, datetime
+
+from trust_store import KeyLifecycleStatus, change_key_status, create_trust_store
 
 
 def test_single_quoted_unicode_and_escaped_path_properties():
@@ -235,3 +232,31 @@ def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
             container_image="python:3.13-slim@sha256:" + "d" * 64,
             current_revision="b" * 40,
         )
+
+
+
+def test_signature_verification_rejects_tampered_record_payload():
+    from dataclasses import replace
+
+    from semantic_provenance_crypto import verify_provenance_signature
+
+    private, public = generate_ed25519_keypair()
+    record = build_provenance_record(
+        record_id="signed-record",
+        activity="transform",
+        input_value={"x": 1},
+        output_value={"x": 2},
+        agent="test-agent",
+        created_at=datetime(2026, 1, 1, tzinfo=UTC),
+    )
+    envelope = sign_provenance_record(
+        record, private_key_pem=private, key_id="key-1"
+    )
+    tampered = replace(record, output_digest="f" * 64)
+    result = verify_provenance_signature(
+        tampered,
+        envelope,
+        public_key_pem=public,
+        trusted_keys={"key-1": envelope.public_key_fingerprint},
+    )
+    assert not result.valid
