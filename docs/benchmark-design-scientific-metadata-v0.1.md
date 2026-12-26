@@ -12,7 +12,7 @@ The benchmark is intended to evaluate the software framework's ability to preser
 
 The benchmark does not establish the truth or quality of scholarly claims. It evaluates fidelity to declared source-record semantics and transformation-specific expected outcomes.
 
-## 2. Two complementary benchmark layers
+## 2. Three complementary benchmark layers
 
 ### Layer A — Controlled synthetic cases
 
@@ -30,7 +30,21 @@ Generate machine-readable records with known ground truth and explicit transform
 
 Each case must record its generator version, seed, source template (if any), transformation operator, expected invariant outcomes and case digest. Purely synthetic cases must be labelled as synthetic.
 
-### Layer B — OpenAlex-derived scholarly metadata
+### Layer B — Dravidian-language parallel benchmark candidate (IN22)
+
+Subject to institutional and dataset-admission review, use the AI4Bharat IN22-Gen and IN22-Conv evaluation resources as the primary multilingual/Dravidian-language candidate. Their dataset cards describe 22-language aligned evaluation sets and identify Tamil (`tam_Taml`), Telugu (`tel_Telu`), Kannada (`kan_Knda`) and Malayalam (`mal_Mlym`) configurations.
+
+- IN22-Gen contains 1,024 aligned sentences across 22 languages and 506 directions, covering multiple domains from Wikipedia and web sources.
+- IN22-Conv contains 1,503 conversational sentences across 22 languages and 506 directions, with conversation/document, sentence-order, speaker and turn metadata.
+- The dataset cards state CC-BY-4.0. Hugging Face access requires acceptance of the access conditions and sharing account information. This is a candidate source-level assessment only; obtain institutional determination and review the exact access terms before downloading.
+- Use only approved language configurations and pin the exact dataset revision, source files and digests. Do not assume the full 22-language set is required for the dissertation.
+- IN22 is a translation benchmark, not ground truth for LENS semantic invariants. Independent annotators must label the selected case-by-invariant inventory under the approved codebook.
+- Keep all aligned language variants of the same source sentence in one partition. For IN22-Conv, group by `doc_id` so every turn from one conversation remains in a single partition.
+- The initial four-language subset does not cover every Dravidian language (including Tulu) and cannot alone establish enterprise generalisability.
+
+Official source records: [IN22-Gen dataset card](https://huggingface.co/datasets/ai4bharat/IN22-Gen), [IN22-Conv dataset card](https://huggingface.co/datasets/ai4bharat/IN22-Conv), and [AI4Bharat IndicTrans2 repository](https://github.com/AI4Bharat/IndicTrans2). Accessed 2026-12-27. No data has been downloaded or admitted.
+
+### Layer C — OpenAlex-derived scholarly metadata
 
 Subject to admission review, use a bounded sample of standard OpenAlex Works API records as source templates. Construct controlled transformations over selected metadata fields and relationships. Preserve a link to the source work ID and exact acquisition record.
 
@@ -65,7 +79,7 @@ This query is an acquisition proposal, not a frozen sample definition. Confirm f
 
 ## 4. Unit of analysis and case construction
 
-Proposed unit: **one source record × one declared transformation × one invariant assessment**.
+Proposed unit: **one source record × one declared transformation × one invariant assessment**. For IN22, retain the dataset name, exact revision, language-pair configuration and aligned sentence ID; for IN22-Conv also retain `doc_id` and `sent_id`. For OpenAlex, retain the OpenAlex Work ID.
 
 A benchmark case should contain:
 1. stable case ID;
@@ -84,12 +98,13 @@ A case may contain multiple invariant assessments. Do not treat multiple invaria
 ## 5. Semantic invariant families
 
 The following are candidate families; final inclusion and operational definitions require codebook review:
-- identity invariants: work, author, institution and source identifiers;
-- authorship invariants: author identity, author order and work association;
-- affiliation invariants: author-to-institution relationships;
-- bibliographic invariants: title, publication date and work type;
-- topical invariants: topic identifier and its association with the work;
-- reference invariants: referenced-work identifiers and link direction, if included.
+- entity identity invariants: stable entity and source identifiers;
+- relation invariants: entity-to-entity association, relation type and direction;
+- polarity and negation invariants;
+- temporal ordering and time-reference invariants;
+- modality, quantification and constraint invariants;
+- quantity and unit invariants where applicable;
+- bibliographic, topical and reference invariants for the supplementary OpenAlex layer only.
 
 Do not infer semantic equivalence solely from string similarity. Define normalization rules separately from semantic preservation rules.
 
@@ -108,7 +123,7 @@ The expected outcomes for controlled synthetic perturbations may be specified by
 
 ## 7. Partitioning and leakage controls
 
-Partition at the source-work level, not at the individual transformation-case level, so that variants derived from the same work cannot appear across partitions.
+Partition at the source-unit level, not the individual transformation-case level. For IN22-Gen, keep aligned language variants and transformed variants of the same sentence together. For IN22-Conv, keep every turn sharing a `doc_id` in one partition. For OpenAlex, keep all variants of a Work ID together. This prevents source-level leakage across partitions.
 
 Proposed partition labels: development, validation and held-out evaluation. Ratios and sample counts remain undecided until a sample inspection and power/precision rationale are completed.
 
@@ -155,6 +170,9 @@ A benchmark release requires:
 
 ## 11. Known limitations
 
+- IN22 is a translation evaluation benchmark; its aligned translations are not independently adjudicated labels for the LENS semantic-invariant taxonomy.
+- IN22 coverage is limited to the published languages and configurations; the initial Dravidian subset covers Tamil, Telugu, Kannada and Malayalam, not all Dravidian languages.
+- IN22 does not by itself represent enterprise transformation workflows or prove enterprise generalisability.
 - OpenAlex metadata aggregates information from multiple sources and may contain omissions, merges, stale affiliations or incorrect classifications.
 - Provider metadata should be treated as a source record, not as ground truth about the underlying scholarly work.
 - The initial design excludes abstracts and full text; it therefore evaluates structured metadata transformations rather than full natural-language semantic preservation.
