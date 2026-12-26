@@ -76,6 +76,31 @@ def test_ollama_adapter_records_model_options_and_digests():
     assert len(result.output_digest) == 64
 
 
+
+def test_ollama_adapter_rejects_model_identifier_mismatch():
+    response = valid_response()
+    response["model"] = "different-model:latest"
+    adapter = OllamaChatAdapter(
+        model="qwen2.5:7b",
+        seed=1,
+        transport=FakeTransport(response),
+    )
+    with pytest.raises(OllamaAdapterError, match="different model identifier"):
+        adapter.transform("source", task_instruction="translate")
+
+
+def test_ollama_adapter_rejects_incomplete_non_streaming_response():
+    response = valid_response()
+    response["done"] = False
+    adapter = OllamaChatAdapter(
+        model="qwen2.5:7b",
+        seed=1,
+        transport=FakeTransport(response),
+    )
+    with pytest.raises(OllamaAdapterError, match="incomplete"):
+        adapter.transform("source", task_instruction="translate")
+
+
 def test_ollama_adapter_raises_on_server_error():
     adapter = OllamaChatAdapter(
         model="qwen2.5:7b",
