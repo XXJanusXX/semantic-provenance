@@ -72,7 +72,14 @@ def _case(case_id: str, source_value: int = 10) -> BenchmarkCase:
         ground_truth=(
             GroundTruthLabel("QTY-01", InvariantStatus.PASS, f"adjudication:{case_id}"),
         ),
-        metadata={\n            "task": "quantity-preservation",\n            "source_reference": {\n                "source_id": "SYNTHETIC_FIXTURES",\n                "record_id": f"synthetic://case/{case_id}",\n                "citation": SYNTHETIC_CITATION,\n            },\n        },
+        metadata={
+            "task": "quantity-preservation",
+            "source_reference": {
+                "source_id": "SYNTHETIC_FIXTURES",
+                "record_id": f"synthetic://case/{case_id}",
+                "citation": SYNTHETIC_CITATION,
+            },
+        },
     )
 
 
@@ -82,7 +89,8 @@ def _manifests(cases):
         dataset_id="SYNTHETIC-001",
         dataset_version="0.1.0",
         license_id="CC0-1.0",
-        source_citations=(SYNTHETIC_CITATION,),\n        source_register=_source_register(),
+        source_citations=(SYNTHETIC_CITATION,),
+        source_register=_source_register(),
     )
     experiment = build_experiment_manifest(
         experiment_id="EXP-001",
@@ -103,11 +111,13 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     second = _case("CASE-001")
     left = build_dataset_manifest(
         [first, second], dataset_id="D", dataset_version="1", license_id="CC0",
-        source_citations=(SYNTHETIC_CITATION,),\n        source_register=_source_register(),
+        source_citations=(SYNTHETIC_CITATION,),
+        source_register=_source_register(),
     )
     right = build_dataset_manifest(
         [second, first], dataset_id="D", dataset_version="1", license_id="CC0",
-        source_citations=("synthetic://cases",),
+        source_citations=(SYNTHETIC_CITATION,),
+        source_register=_source_register(),
     )
     assert left.manifest_digest == right.manifest_digest
     assert verify_dataset_manifest([first, second], left, _source_register())
@@ -183,7 +193,7 @@ def test_runner_rejects_modified_dataset_and_invalid_experiment_manifest():
         run_benchmark(
             cases, dataset_manifest=dataset, experiment_manifest=replace(experiment, seed=99),
             evaluator=lambda source, target: {"QTY-01": InvariantStatus.PASS},
-            run_id="RUN-INVALID",
+            run_id="RUN-INVALID", source_register=_source_register(),
         )
 
 
