@@ -74,7 +74,7 @@ class DatasetManifest:
     dataset_version: str
     license_id: str
     source_citations: tuple[str, ...]
-    source_references: tuple[tuple[str, str, str], ...]
+    source_references: tuple[Mapping[str, str], ...]
     source_registry_digest: str
     case_ids: tuple[str, ...]
     case_digests: tuple[tuple[str, str], ...]
@@ -204,10 +204,14 @@ def build_dataset_manifest(
     ordered = sorted(cases, key=lambda case: case.case_id)
     if not ordered:
         raise ValueError("dataset manifest requires at least one benchmark case")
-    source_references = sorted(
+    resolved_references = sorted(
         {_resolve_case_source_reference(case, source_registry) for case in ordered}
     )
-    resolved_citations = sorted({reference[2] for reference in source_references})
+    source_references = tuple(
+        {"source_id": source_id, "record_id": record_id, "citation": citation}
+        for source_id, record_id, citation in resolved_references
+    )
+    resolved_citations = sorted({reference["citation"] for reference in source_references})
     if resolved_citations != sorted(source_citations):
         raise ValueError(
             "source_citations must exactly match citations resolved from case source references"
@@ -240,7 +244,7 @@ def build_dataset_manifest(
         "dataset_version": dataset_version,
         "license_id": license_id,
         "source_citations": resolved_citations,
-        "source_references": [list(item) for item in source_references],
+        "source_references": [dict(item) for item in source_references],
         "source_registry_digest": _digest_payload(source_register),
         "case_ids": ids,
         "case_digests": [list(item) for item in case_digests],
@@ -251,7 +255,7 @@ def build_dataset_manifest(
         dataset_version=dataset_version,
         license_id=license_id,
         source_citations=tuple(payload["source_citations"]),
-        source_references=tuple(source_references),
+        source_references=source_references,
         source_registry_digest=payload["source_registry_digest"],
         case_ids=tuple(ids),
         case_digests=tuple(case_digests),
