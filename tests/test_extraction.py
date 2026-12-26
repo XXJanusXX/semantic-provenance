@@ -9,7 +9,6 @@ from semantic_extraction import (
 )
 from semantic_provenance import InvariantStatus
 
-
 FIELDS = [
     SemanticField("ENTITY", "Entity identity preserved", "$.entity"),
     SemanticField("POLARITY", "Polarity preserved", "$.polarity"),
