@@ -24,7 +24,7 @@ The placeholder must be replaced with a verified registry digest. Tags alone are
 
 ## 3. Prepare the governed inputs
 
-Provide a dataset manifest with its verified manifest_digest; an experiment manifest bound to the dataset digest and exact Git revision; a frozen SAP JSON document with its approval reference and verified digest; the committed hash-pinned dependency lock; and the immutable container image reference.
+Provide a dataset manifest with its verified manifest_digest, source_references and source_registry_digest; the matching source-register JSON; an experiment manifest bound to the dataset digest and exact Git revision; a frozen SAP JSON document with its approval reference and verified digest; the committed hash-pinned dependency lock; and the immutable container image reference.
 
 The repository does not bundle third-party datasets. Confirm licence rights, citation requirements, access conditions and redistribution permissions before including data in a replication package.
 
@@ -35,9 +35,9 @@ The repository does not bundle third-party datasets. Confirm licence rights, cit
       --experiment-manifest path/to/experiment-manifest.json \
       --sap-plan path/to/frozen-sap.json \
       --environment-lock replication/requirements.lock.txt \
-      --container-image 'python:3.13-slim@sha256:<verified-digest>'
+      --container-image 'python:3.13-slim@sha256:<verified-digest>' \\\n      --source-register research/source-register.json
 
-Preflight verifies manifest digests, dataset/experiment linkage, exact code revision, frozen SAP status, lock-file presence and immutable container pinning. It does not authorise an experiment or validate dataset licensing.
+Preflight verifies manifest digests, source-register digest, registered source IDs, record identifiers, exact citation matches and source admission status, dataset/experiment linkage, exact code revision, frozen SAP status, lock-file presence and immutable container pinning. It does not authorise an experiment or validate dataset licensing.
 
 ## 5. Independent rerun
 
