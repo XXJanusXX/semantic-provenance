@@ -202,6 +202,8 @@ def build_dataset_manifest(
         raise ValueError("duplicate source citations")
     source_registry = _validated_source_registry(source_register)
     ordered = sorted(cases, key=lambda case: case.case_id)
+    if not ordered:
+        raise ValueError("dataset manifest requires at least one benchmark case")
     source_references = sorted(
         {_resolve_case_source_reference(case, source_registry) for case in ordered}
     )
