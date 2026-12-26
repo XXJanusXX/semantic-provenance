@@ -102,6 +102,7 @@ def verify_replication_inputs(
     if not isinstance(references, list) or not references:
         raise ValueError("dataset manifest must contain source_references")
     reference_citations: set[str] = set()
+    reference_keys: set[tuple[str, str, str]] = set()
     for reference in references:
         if not isinstance(reference, dict):
             raise ValueError("dataset source reference must be an object")
@@ -110,6 +111,10 @@ def verify_replication_inputs(
         citation = reference.get("citation")
         if not all(isinstance(value, str) and value.strip() for value in (source_id, record_id, citation)):
             raise ValueError("dataset source reference requires source_id, record_id and citation")
+        reference_key = (source_id, record_id, citation)
+        if reference_key in reference_keys:
+            raise ValueError("dataset source references contain duplicates")
+        reference_keys.add(reference_key)
         registered = indexed.get(source_id)
         if registered is None:
             raise ValueError(f"dataset references unregistered source: {source_id}")
@@ -118,7 +123,12 @@ def verify_replication_inputs(
         if registered.get("citation") != citation:
             raise ValueError(f"dataset source citation mismatch: {source_id}")
         reference_citations.add(citation)
-    if sorted(reference_citations) != sorted(dataset.get("source_citations", [])):
+    declared_citations = dataset.get("source_citations")
+    if (
+        not isinstance(declared_citations, list)
+        or len(declared_citations) != len(set(declared_citations))
+        or sorted(reference_citations) != sorted(declared_citations)
+    ):
         raise ValueError("dataset source citations do not match registered source references")
     experiment, _ = _load_hashed_json(experiment_manifest, "manifest_digest")
     sap, _ = _load_hashed_json(sap_plan, "plan_digest")
