@@ -68,6 +68,12 @@ _MODEL_FIELDS = (
     "top_p",
     "num_predict",
 )
+_MODEL_TEXT_FIELDS = (
+    "model_id",
+    "model_digest",
+    "task_instruction_digest",
+    "source_input_digest",
+)
 _LENS_FIELDS = (
     "semantic_contract_digest",
     "invariant_registry_digest",
@@ -135,7 +141,7 @@ def validate_condition_manifest(manifest: Mapping[str, Any]) -> ConditionId:
         raise ConditionManifestError("started_at must include a timezone")
 
     if condition in {ConditionId.B1, ConditionId.B3, ConditionId.B4, ConditionId.B5}:
-        _required_fields(manifest, ("comparison_pair_id", *_MODEL_FIELDS))
+        _required_fields(manifest, ("comparison_pair_id", *_MODEL_TEXT_FIELDS))
         _digest(manifest, "model_digest")
         _digest(manifest, "task_instruction_digest")
         _digest(manifest, "source_input_digest")
