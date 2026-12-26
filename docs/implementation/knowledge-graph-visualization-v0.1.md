@@ -22,7 +22,13 @@ Call the appropriate builder with dictionaries conforming to the existing reposi
 
 - Graphs are projections of supplied records, not independent ground truth.
 - The renderer is a simple review/publication starting point; dense graphs may require a dedicated layout engine.
-- Relation endpoint links are drawn when their referenced entity identifiers are present. This visualiser does not replace the repository's outstanding cross-record referential-integrity validator.
-- Provenance edges are drawn only when the previous digest resolves to a record included in the supplied collection.
+- Builders reject duplicate semantic item IDs, duplicate provenance/evidence record IDs, duplicate provenance record digests, and unresolved semantic relation/attribute references.
+- Provenance predecessor edges are drawn only when the previous digest resolves to a record included in the supplied collection; an external predecessor is not inferred or fabricated.
+- These checks validate projection inputs only; they do not replace the repository's full schema, provenance, or research-evidence admission controls.
 - The evidence graph only draws explicitly supplied links; it does not establish hypothesis support.
 - SVG generation and unit tests demonstrate software behaviour, not empirical research findings.
+
+
+## Input validation hardening
+
+The graph builders validate required record identifiers and collection shapes before projection. Repeated graph references are accepted only when their node definitions are identical; conflicting definitions fail closed. Unit tests cover duplicate identifiers, conflicting node definitions and unresolved semantic references. Full source-schema validation remains the responsibility of the calling workflow.
