@@ -86,3 +86,62 @@ def test_export_writes_json_and_svg(tmp_path: Path):
     assert json_path.exists()
     assert svg_path.exists()
     assert "<svg" in svg_path.read_text(encoding="utf-8")
+
+
+def test_semantic_graph_rejects_duplicate_item_ids():
+    record = {
+        "record_id": "case-duplicate",
+        "entities": [
+            {"id": "E1", "type": "PERSON", "label": "Customer"},
+            {"id": "E1", "type": "PERSON", "label": "Different customer"},
+        ],
+    }
+    with pytest.raises(ValueError, match="duplicate entities item identifier"):
+        build_semantic_graph(record)
+
+
+def test_semantic_graph_rejects_unresolved_relation_endpoints():
+    record = {
+        "record_id": "case-unresolved",
+        "entities": [{"id": "E1", "type": "PERSON", "label": "Customer"}],
+        "relations": [
+            {"id": "R1", "type": "OWNS", "subject_id": "E1", "object_id": "MISSING"}
+        ],
+    }
+    with pytest.raises(ValueError, match="unresolved object_id"):
+        build_semantic_graph(record)
+
+
+def test_provenance_graph_rejects_duplicate_record_ids():
+    records = [
+        {"record_id": "p1", "record_digest": "r1"},
+        {"record_id": "p1", "record_digest": "r2"},
+    ]
+    with pytest.raises(ValueError, match="duplicate provenance record identifier"):
+        build_provenance_graph(records)
+
+
+def test_provenance_graph_rejects_duplicate_record_digests():
+    records = [
+        {"record_id": "p1", "record_digest": "same"},
+        {"record_id": "p2", "record_digest": "same"},
+    ]
+    with pytest.raises(ValueError, match="duplicate provenance record digest"):
+        build_provenance_graph(records)
+
+
+def test_evidence_graph_rejects_duplicate_record_ids():
+    records = [
+        {"record_id": "ev-1", "metric": "SF"},
+        {"record_id": "ev-1", "metric": "RFR"},
+    ]
+    with pytest.raises(ValueError, match="duplicate evidence record identifier"):
+        build_evidence_graph(records)
+
+
+def test_graph_rejects_conflicting_node_definitions():
+    from knowledge_graphs import GraphNode, _add_node
+
+    nodes = {"entity:E1": GraphNode("entity:E1", "entity", "Customer", {})}
+    with pytest.raises(ValueError, match="conflicting graph node definition"):
+        _add_node(nodes, "entity:E1", "entity", "Supplier")
