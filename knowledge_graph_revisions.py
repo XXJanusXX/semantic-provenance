@@ -321,12 +321,15 @@ def diff_graph_revisions(
     ignored = {"nodes", "edges"}
     base_fields = {key: value for key, value in base.graph_payload.items() if key not in ignored}
     target_fields = {key: value for key, value in target.graph_payload.items() if key not in ignored}
-    changed_fields = tuple(sorted(
+    changed_field_names = {
         key for key in set(base_fields) | set(target_fields)
         if key not in base_fields
         or key not in target_fields
         or jcs_canonical_bytes(base_fields[key]) != jcs_canonical_bytes(target_fields[key])
-    ))
+    }
+    if base.graph_schema_version != target.graph_schema_version:
+        changed_field_names.add("@graph_schema_version")
+    changed_fields = tuple(sorted(changed_field_names))
     return GraphRevisionDiff(
         graph_id=base.graph_id,
         base_revision_id=base.revision_id,
