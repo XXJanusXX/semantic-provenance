@@ -109,3 +109,26 @@ def test_graph_rejects_parent_edges_not_committed_by_record():
         assert "signed provenance payload" in str(exc)
     else:
         raise AssertionError("unsigned graph edge must be rejected")
+
+
+
+def test_signed_evidence_bundle_rejects_empty_inventory():
+    from dataclasses import replace
+
+    from provenance_graph import _bundle_payload
+    from semantic_provenance import sha256_digest
+
+    private, public = generate_ed25519_keypair()
+    record = _record("signed")
+    envelope = sign_provenance_record(record, private_key_pem=private, key_id="key-1")
+    bundle = build_signed_evidence_bundle(
+        "bundle-1", [EvidenceItem(record, (), envelope, public)]
+    )
+    empty_nodes = ()
+    empty_evidence = ()
+    empty_digest = sha256_digest(_bundle_payload("bundle-1", empty_nodes, empty_evidence))
+    empty_bundle = replace(
+        bundle, nodes=empty_nodes, evidence=empty_evidence, bundle_digest=empty_digest
+    )
+    result = verify_signed_evidence_bundle(empty_bundle, trusted_keys={})
+    assert not result.valid
