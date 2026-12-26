@@ -23,15 +23,29 @@ jobs:
         run: python -m ruff check --ignore E501 semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py semantic_paths.py semantic_validation.py semantic_reconciliation.py canonicalization.py trust_store.py provenance_graph.py annotation.py synthetic_cases.py sap_contract.py replication_preflight.py openalex_acquisition.py tests
       - name: Run tests with coverage
         run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=semantic_paths --cov=semantic_validation --cov=semantic_reconciliation --cov=canonicalization --cov=trust_store --cov=provenance_graph --cov=annotation --cov=synthetic_cases --cov=sap_contract --cov=replication_preflight --cov=openalex_acquisition --cov-report=term-missing -q
-      - name: Validate all JSON schemas
+      - name: Validate all JSON schemas and research source register
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          from jsonschema import Draft202012Validator
+          from jsonschema import Draft202012Validator, FormatChecker
 
           for path in sorted(Path("schemas").glob("*.schema.json")):
               schema = json.loads(path.read_text(encoding="utf-8"))
               Draft202012Validator.check_schema(schema)
               print(f"{path}: valid Draft 2020-12 schema")
+
+          source_schema = json.loads(
+              Path("schemas/research-source-register.schema.json").read_text(encoding="utf-8")
+          )
+          source_register = json.loads(
+              Path("research/source-register.json").read_text(encoding="utf-8")
+          )
+          Draft202012Validator(
+              source_schema, format_checker=FormatChecker()
+          ).validate(source_register)
+          source_ids = [item["source_id"] for item in source_register["sources"]]
+          if len(source_ids) != len(set(source_ids)):
+              raise SystemExit("research source register contains duplicate source_id values")
+          print("research/source-register.json: valid and source IDs unique")
           PY
