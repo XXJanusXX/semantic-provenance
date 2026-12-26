@@ -26,7 +26,7 @@
       },
       "citation": "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/",
       "record_identifier_field": "id (OpenAlex Work ID); DOI retained where present",
-      "research_role": "Preferred candidate source for non-author-level scholarly metadata; conditional admission only",
+      "research_role": "Supplementary candidate source for non-author-level scholarly metadata and reproducibility tooling; not the primary Dravidian-language benchmark; conditional admission only",
       "status": "candidate",
       "notes": "No records acquired. Author names, ORCIDs, authorship details and institutional affiliations are excluded from the selected fields. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
     },
