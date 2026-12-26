@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
+import math
 from enum import StrEnum
 from typing import Any
 
@@ -95,6 +96,8 @@ def create_sap_plan(
             raise ValueError("endpoint role is invalid")
         if not 0 < item.alpha < 1 or not 0 < item.confidence_level < 1:
             raise ValueError("alpha and confidence_level must be between zero and one")
+        if not math.isclose(item.confidence_level, 1 - item.alpha, rel_tol=0, abs_tol=1e-12):
+            raise ValueError("confidence_level must equal 1 - alpha")
     return StatisticalAnalysisPlan(
         "0.1.0", plan_id, version, SAPStatus.DRAFT, items,
         multiplicity_method, None, None, None,
@@ -154,8 +157,8 @@ def adjust_p_values(values: Mapping[str, float], *, method: str) -> dict[str, fl
     """Adjust p-values within one declared multiplicity family."""
     if method not in {"NONE", "BONFERRONI", "HOLM"}:
         raise ValueError("unsupported multiplicity method")
-    if any(not 0 <= value <= 1 for value in values.values()):
-        raise ValueError("p-values must be between zero and one")
+    if any(not math.isfinite(value) or not 0 <= value <= 1 for value in values.values()):
+        raise ValueError("p-values must be finite and between zero and one")
     if method == "NONE":
         return dict(values)
     count = len(values)
@@ -186,14 +189,24 @@ def run_sap_analysis(
         method = methods.get(endpoint.analysis_method)
         if method is None:
             raise ValueError(f"analysis method is not registered: {endpoint.analysis_method}")
-        result = method(observations[endpoint.endpoint_id], endpoint)
+        endpoint_observations = observations[endpoint.endpoint_id]
+        if not endpoint_observations:
+            raise ValueError(f"observations for endpoint {endpoint.endpoint_id} must be non-empty")
+        result = method(endpoint_observations, endpoint)
         if result.endpoint_id != endpoint.endpoint_id or result.method != endpoint.analysis_method:
             raise ValueError("analysis result does not match the SAP endpoint/method")
-        if result.n < 1 or not 0 <= result.p_value <= 1:
-            raise ValueError("analysis method returned invalid sample size or p-value")
+        if result.n != len(endpoint_observations) or result.n < 1:
+            raise ValueError("analysis method sample size must match the supplied observations")
         lower, upper = result.confidence_interval
+        numeric_values = (result.estimate, lower, upper, result.p_value)
+        if not all(math.isfinite(value) for value in numeric_values):
+            raise ValueError("analysis method returned non-finite statistical output")
+        if not 0 <= result.p_value <= 1:
+            raise ValueError("analysis method returned an invalid p-value")
         if lower > upper:
             raise ValueError("analysis method returned an invalid confidence interval")
+        if not isinstance(result.details, Mapping):
+            raise ValueError("analysis method details must be a mapping")
         raw_results.append(result)
 
     adjusted: dict[str, float] = {}
