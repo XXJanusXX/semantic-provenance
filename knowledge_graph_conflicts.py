@@ -316,7 +316,13 @@ def append_adjudication_event(
         raise ValueError("adjudication event chronology must be strictly increasing")
     if set(event.evidence_locator_ids) - set(known_evidence_locator_ids):
         raise ValueError("decision evidence locator is not resolved")
-    return (*existing, event)
+    candidate = (*existing, event)
+    candidate_report = verify_adjudication_ledger(
+        candidate, conflict_sets, known_assertion_ids, known_evidence_locator_ids
+    )
+    if not candidate_report.valid:
+        raise ValueError(f"adjudication event failed integrity validation: {candidate_report.errors}")
+    return candidate
 
 
 __all__ = [
