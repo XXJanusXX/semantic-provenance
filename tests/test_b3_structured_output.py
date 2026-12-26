@@ -5,7 +5,6 @@ import pytest
 
 from b3_structured_output import B3StructuredOutputError, parse_b3_structured_output
 
-
 SCHEMA = json.loads(
     (Path(__file__).parents[1] / "schemas" / "semantic-representation.schema.json").read_text(
         encoding="utf-8"
