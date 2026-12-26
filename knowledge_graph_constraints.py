@@ -166,7 +166,7 @@ def validate_knowledge_graph(
             violations.append(ConstraintViolation("NODE_TYPE_REQUIRED", location, "node_type is required"))
         elif node_type not in node_constraints and not profile.allow_unknown_node_types:
             violations.append(ConstraintViolation("UNKNOWN_NODE_TYPE", location, node_type))
-        constraint = node_constraints.get(node_type)
+        constraint = node_constraints.get(node_type) if isinstance(node_type, str) else None
         if not isinstance(properties, dict):
             violations.append(ConstraintViolation("INVALID_NODE_PROPERTIES", location,
                                                   "properties must be an object"))
@@ -198,26 +198,28 @@ def validate_knowledge_graph(
             violations.append(ConstraintViolation("DUPLICATE_EDGE_ID", location, edge_id))
         else:
             seen_edge_ids.add(edge_id)
-        if source not in node_by_id:
+        source_exists = isinstance(source, str) and source in node_by_id
+        target_exists = isinstance(target, str) and target in node_by_id
+        if not source_exists:
             violations.append(ConstraintViolation("EDGE_SOURCE_UNRESOLVED", location, str(source)))
-        if target not in node_by_id:
+        if not target_exists:
             violations.append(ConstraintViolation("EDGE_TARGET_UNRESOLVED", location, str(target)))
-        constraint = edge_constraints.get(predicate)
+        constraint = edge_constraints.get(predicate) if isinstance(predicate, str) else None
         if constraint is None:
             if not profile.allow_unknown_predicates:
                 violations.append(ConstraintViolation(
                     "UNKNOWN_PREDICATE", location, str(predicate)
                 ))
             continue
-        if source in node_by_id and node_by_id[source].get("node_type") not in constraint.source_types:
+        if source_exists and node_by_id[source].get("node_type") not in constraint.source_types:
             violations.append(ConstraintViolation(
                 "DOMAIN_VIOLATION", location, str(node_by_id[source].get("node_type"))
             ))
-        if target in node_by_id and node_by_id[target].get("node_type") not in constraint.target_types:
+        if target_exists and node_by_id[target].get("node_type") not in constraint.target_types:
             violations.append(ConstraintViolation(
                 "RANGE_VIOLATION", location, str(node_by_id[target].get("node_type"))
             ))
-        if isinstance(source, str):
+        if isinstance(source, str) and isinstance(predicate, str):
             counts[(source, predicate)] += 1
         if constraint.require_evidence:
             refs = edge.get("evidence_locator_ids")
