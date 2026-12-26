@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -23,6 +24,7 @@ LICENSE_ID = "CC0-1.0"
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 PROVIDER_LICENSE_URL = "https://help.openalex.org/data/licenses/"
 SOURCE_CITATION = "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/"
+DOI_PATTERN = re.compile(r"https?://doi\.org/10\.\d{4,9}/\S+", re.IGNORECASE)
 SELECT_FIELDS = (
     "id",
     "doi",
@@ -80,6 +82,9 @@ def validate_response(payload: Any) -> None:
             )
         if not isinstance(record.get("id"), str) or not record["id"]:
             raise ValueError(f"OpenAlex result {index} is missing a stable work ID")
+        doi = record.get("doi")
+        if not isinstance(doi, str) or not DOI_PATTERN.fullmatch(doi):
+            raise ValueError(f"OpenAlex result {index} is missing a valid DOI URL")
 
 
 def build_manifest(
