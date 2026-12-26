@@ -2,9 +2,9 @@
 
 **Status:** Project-control artifact aligned to the investigator-designated approved LENS DBA proposal. It tracks engineering, dataset, citation, annotation, statistical, authorization and replication evidence. Proposal approval is not dataset admission, SAP approval, institutional ethics determination, or permission to execute a pilot or confirmatory experiment.
 
-**As-of date:** 2026-12-26  
+**As-of date:** 2026-12-27  
 **Research repository:** `XXJanusXX/semantic-provenance`  
-**Integration candidate:** `research/correctness-hardening-and-research-readiness-20261226` (PR #11; open draft)
+**Integration candidate:** PR #11, `research/correctness-hardening-and-research-readiness-20261226` (ready for human technical review; unmerged). PR #12, `feat/knowledge-graph-visualization-v0.1`, is also ready for human review and depends on PR #11 integration.
 
 ## 1. Status vocabulary
 
@@ -20,9 +20,9 @@ The approved proposal is the controlling research-scope reference. It establishe
 
 | Research question | Required research evidence | Software / document trace | Current status | Closure criterion |
 |---|---|---|---|---|
-| RQ1 — Semantic preservation | Operational semantic representation, invariant definitions, evaluation rules, independently assessed preservation outcomes | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts implemented; empirical validity pending | Approved invariant registry and codebook; adjudicated benchmark; approved endpoint and analysis |
-| RQ2 — Cryptographic provenance and integrity | Canonicalization, digest/signature verification, provenance continuity and threat-model evidence | `canonicalization.py`; `semantic_provenance_crypto.py`; `trust_store.py`; `provenance_graph.py`; `docs/implementation/rq2-cryptographic-provenance-v0.1.md` | Core primitives implemented; production trust and empirical evaluation pending | Versioned canonicalization profile; documented trust assumptions; interoperability/security evidence; approved provenance endpoint |
-| RQ3 — Reproducible evaluation | Reconstructable dataset, frozen benchmark/protocol/SAP, deterministic run artifacts and independent rerun | `benchmark_contract.py`; `in22_adapter.py`; `sap_contract.py`; `replication_preflight.py`; `docs/benchmark-design-scientific-metadata-v0.1.md`; `replication/README.md` | Contracts, conditional IN22 normalization/leakage adapter and scaffold implemented; empirical package pending | Admitted dataset, frozen protocol/SAP, complete environment evidence and independent rerun |
+| RQ1 — Semantic preservation | Operational semantic representation, invariant definitions, evaluation rules, independently assessed preservation outcomes | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `ollama_adapter.py`; `condition_contract.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts implemented; empirical validity pending | Approved invariant registry and codebook; adjudicated benchmark; approved endpoint and analysis |
+| RQ2 — Cryptographic provenance and integrity | Canonicalization, digest/signature verification, provenance continuity and threat-model evidence | `canonicalization.py`; `semantic_provenance_crypto.py`; `trust_store.py`; `provenance_graph.py`; `condition_contract.py`; `docs/implementation/rq2-cryptographic-provenance-v0.1.md` | Core primitives implemented; production trust and empirical evaluation pending | Versioned canonicalization profile; documented trust assumptions; interoperability/security evidence; approved provenance endpoint |
+| RQ3 — Reproducible evaluation | Reconstructable dataset, frozen benchmark/protocol/SAP, deterministic run artifacts and independent rerun | `benchmark_contract.py`; `in22_adapter.py`; `condition_contract.py`; `ollama_adapter.py`; `sap_contract.py`; `replication_preflight.py`; `docs/benchmark-design-scientific-metadata-v0.1.md`; `replication/README.md` | Contracts, conditional IN22 normalization/leakage adapter, Ollama transport adapter and B0–B5 matched-manifest validation implemented; local runtime and empirical package pending | Admitted dataset, frozen protocol/SAP, complete environment evidence and independent rerun |
 
 ## 3. Hypothesis-to-evidence matrix
 
@@ -117,8 +117,8 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 ## 9. Engineering integration and review
 
 - PR #10 is closed as superseded, not merged.
-- PR #11 remains the sole active integration candidate and remains a draft.
-- PR #11 has not been merged into `main`.
+- PR #11 is ready for human technical review; it has not been approved or merged into `main`.
+- PR #12 is ready for human technical review; it has not been approved or merged. Integrate only after the PR #11 dependency is resolved.
 - The development branch remains separate from `main`; verify its live ahead/behind count before any integration decision.
 - CI and local test results are engineering evidence only and must be associated with the exact commit SHA they validate.
 - Passing CI is engineering evidence only; independent review and explicit merge approval remain required.
@@ -126,15 +126,16 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 ## 10. Immediate next actions
 
 1. Complete human technical review of PR #11; resolve findings before merge.
-2. Obtain institutional decisions for IN22 access, privacy/ethics, storage, retention and Hugging Face access conditions.
-3. Pin the exact IN22 revision and verify CC-BY-4.0 terms, attribution and the account-information access gate before authorized acquisition.
-4. Inspect the acquired IN22 language subset and record its eligibility decision before benchmark construction.
-5. Retain OpenAlex only as a supplementary source-grounded metadata benchmark, subject to its separate admission gate.
-5. Finalise the annotation instrument and independent annotation arrangements.
-6. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
-7. Obtain explicit execution authorization before any pilot or confirmatory work.
-8. Validate source-reference completeness and register integrity against real, independently admitted source records before dataset admission.
-9. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
-10. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
+2. Complete human technical review of PR #12 and resolve its integration dependency on PR #11.
+3. Obtain institutional decisions for IN22 access, privacy/ethics, storage, retention and Hugging Face access conditions.
+4. Pin the exact IN22 revision and verify CC-BY-4.0 terms, attribution and the account-information access gate before authorized acquisition.
+5. Inspect the acquired IN22 language subset and record its eligibility decision before benchmark construction.
+6. Retain OpenAlex only as a supplementary source-grounded metadata benchmark, subject to its separate admission gate.
+7. Finalise the annotation instrument and independent annotation arrangements.
+8. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
+9. Obtain explicit execution authorization before any pilot or confirmatory work.
+10. Validate source-reference completeness and register integrity against real, independently admitted source records before dataset admission.
+11. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
+12. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
 
 **Change control:** Update this matrix only when a traceable artifact, decision, approval or execution record exists. Do not change a status based solely on intention or code availability.
