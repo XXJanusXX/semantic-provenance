@@ -20,9 +20,11 @@ The evaluator callback receives only the source and transformed records. Ground-
 
 ### Dataset manifest
 
-The dataset manifest records dataset identity/version, licence identifier, source citations, sorted case inventory, per-case SHA-256 digests and a manifest digest. Cases are sorted by stable case ID before hashing, making the dataset digest independent of input list ordering. Before a run, case content and manifest digests are recomputed.
+Every benchmark case must carry `metadata.source_reference` with a registered `source_id`, provider/local `record_id` and exact registered citation. `build_dataset_manifest` resolves each reference against the supplied source-register document and fails closed for missing, unregistered, candidate, excluded or citation-mismatched sources. The only non-admitted status accepted is `synthetic-fixture`, explicitly limited to software tests and never treated as empirical evidence.
 
-The manifest records licence and citation metadata; it does not itself establish that a licence is valid or that a dataset is lawfully usable.
+The dataset manifest records sorted source references, exact source citations and a digest of the complete source-register document, alongside dataset identity/version, licence identifier, sorted case inventory and per-case SHA-256 digests. Cases and source references are sorted before hashing. `verify_dataset_manifest` and `run_benchmark` revalidate source references against the supplied register, so changing register metadata or substituting an unregistered source invalidates verification. The dataset-manifest schema requires these provenance fields.
+
+This is a traceability and consistency control; it does not itself establish that a licence is valid, that a dataset is lawfully usable, or that provider metadata is factually correct.
 
 ### Experiment manifest
 
@@ -67,4 +69,4 @@ The validation-sequence branch adds independent annotation vote contracts, two-r
 
 ## M6 replication preflight scaffold
 
-`replication_preflight.py` verifies dataset and experiment manifest digests, dataset linkage, exact code revision, frozen SAP status, a non-empty dependency lock and immutable container image reference. `replication/` documents the lock-generation and container-build process. A complete release still requires the generated hash-pinned lock, verified base-image digest, licensed dataset and externally approved frozen SAP.
+`replication_preflight.py` verifies dataset and experiment manifest digests, exact source-register digest, every source ID/record ID/citation reference and admission status, dataset linkage, exact code revision, frozen SAP status, a non-empty dependency lock and immutable container image reference. `replication/` documents the lock-generation and container-build process. A complete release still requires the generated hash-pinned lock, verified base-image digest, licensed dataset and externally approved frozen SAP.
