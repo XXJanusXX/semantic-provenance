@@ -1,40 +1,90 @@
-# Dataset Eligibility and Acquisition Register v0.1 — DRAFT
+# Dataset Eligibility and Acquisition Register v0.2 — DRAFT
 
-**Status:** No dataset has been selected, acquired, licensed, or approved for this research release.
+**Status:** Candidate assessment completed at source-document level. OpenAlex is the preferred candidate, subject to acquisition-time verification and investigator review. No records have been acquired, frozen, annotated, or approved for empirical evaluation.
+
+## Candidate decision summary
+
+| Candidate | Proposed role | Source-level license assessment | Decision |
+|---|---|---|---|
+| OpenAlex standard API / standard snapshot | Primary scholarly-metadata source | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Preferred candidate; conditional admission only |
+| Crossref bibliographic metadata | Secondary source / cross-check | Crossref states that most bibliographic metadata is reusable without restriction and Crossref-generated data is CC0. Abstracts retain publisher/author copyright. | Secondary candidate; exclude abstracts unless separately cleared |
+| Semantic Scholar Open Research Corpus (S2ORC) | Not selected | S2ORC is distributed under ODC-By 1.0, which introduces attribution and database-right obligations. | Defer; assess only if needed |
+
+This is a source-level assessment, not legal advice or a final institutional determination. Re-check authoritative terms at acquisition time and retain dated copies or snapshots of applicable terms.
+
+## OpenAlex candidate scope
+
+Preferred source: standard OpenAlex Works API, with a bounded, deterministic, query-defined sample.
+
+Proposed scope:
+- Entity type: scholarly works (/works).
+- Work type: journal articles (type:article).
+- Publication-date window: 2020-01-01 through 2025-12-31 inclusive (provisional).
+- DOI: required where the selected API filter is supported and validated.
+- Initial target: up to 500 works, subject to API sampling and eligibility yield.
+- Candidate fields: OpenAlex work ID, DOI, title/display name, publication date, work type, authorship identifiers, institution identifiers, source identifier, topic identifiers, and selected stable relationship identifiers where returned.
+- Exclude: abstracts, full text, PDFs, publisher-hosted content, and third-party copyrighted text not independently cleared.
+- Exclude the legacy MAG-format snapshot; this assessment applies only to standard OpenAlex API / standard snapshot data.
+
+The proposed filter, sample size and field selection are design parameters, not a frozen sampling plan. Validate current API schema, filter syntax, selection behavior, rate limits and returned field availability before acquisition.
+
+## Crossref secondary-source scope
+
+Crossref may be used to independently cross-check DOI-level bibliographic metadata, subject to:
+- retaining only fields whose reuse status is supported by Crossref's current metadata-license documentation;
+- excluding abstracts and other content whose original rights remain with publishers/authors unless a separate license is verified;
+- preserving DOI, source URL, retrieval timestamp and record-level license metadata where available;
+- recording discrepancies rather than silently reconciling them.
+
+Do not merge OpenAlex and Crossref fields into a single presumed ground-truth record without a documented field-level authority and conflict policy.
 
 ## Eligibility checklist
 
 | Criterion | Required evidence | Status |
 |---|---|---|
-| Research relevance | Mapping from dataset fields/cases to RQ1–RQ3 and hypotheses | Pending |
-| Source provenance | Authoritative provider, stable source URL or repository, version and retrieval date | Pending |
-| License | Exact license text/version and documented permitted use | Pending |
-| Redistribution | Explicit permission to package or redistribute data, if required | Pending |
-| Attribution | Required citation, notices and attribution text | Pending |
-| Privacy and ethics | Data classification, consent/ethics assessment and de-identification evidence where applicable | Pending |
-| Dataset quality | Coverage, missingness, known bias, representativeness and limitations | Pending |
-| Annotation suitability | Unit of analysis, codebook fit and adjudication feasibility | Pending |
+| Research relevance | Mapping from dataset fields/cases to RQ1–RQ3 and hypotheses | Proposed; pending protocol approval |
+| Source provenance | Authoritative provider, stable source URL, API query and retrieval date | Provider identified; acquisition pending |
+| License | Exact license text/version and dated evidence | CC0 stated by provider; acquisition-time verification pending |
+| Redistribution | Explicit permission to package or redistribute data, if required | Provider-level permission stated for standard OpenAlex data; final review pending |
+| Attribution | Required citation, notices and attribution text | Record provider citation and access date; final review pending |
+| Privacy and ethics | Data classification, consent/ethics assessment and de-identification evidence where applicable | Pending investigator/institutional review |
+| Dataset quality | Coverage, missingness, known bias, representativeness and limitations | Pending sample inspection |
+| Annotation suitability | Unit of analysis, codebook fit and adjudication feasibility | Proposed case-by-invariant design; pending review |
 | Leakage controls | Duplicate detection, source overlap and train/test separation | Pending |
-| Reproducibility | Version pin, immutable snapshot or retrieval procedure and content digests | Pending |
-| Independent access | Confirmation that an independent evaluator can lawfully access the same version | Pending |
+| Reproducibility | Query, API/schema version where available, response archive, manifest and content digests | Acquisition procedure proposed; pending execution |
+| Independent access | Confirmation that an independent evaluator can lawfully access the same version | Provider access is public; independent rerun not yet tested |
 
 ## Acquisition record
 
-For each candidate, record:
+For each acquired dataset release, record:
 - dataset name and provider;
-- authoritative source and version;
-- retrieval date and responsible researcher;
-- license identifier and a retained copy of license terms;
-- research and redistribution permissions;
+- authoritative source URL and API endpoint;
+- exact query/filter, selected fields, sample seed and pagination details;
+- API and schema documentation version or access date;
+- retrieval timestamp in UTC and responsible researcher;
+- license identifier, dated copy or archived reference, and permitted uses;
+- research, modification, publication and redistribution permissions;
 - data dictionary and schema;
-- inclusion/exclusion criteria;
+- inclusion/exclusion criteria and record counts at each stage;
 - privacy/ethics review reference;
-- case inventory and manifest digest;
+- raw response archive digest and normalized manifest digest;
+- case inventory digest and benchmark generator version;
 - known limitations and residual risks;
-- approval decision and approver.
+- approval decision, approver and date.
 
 ## Admission rule
 
 A candidate must not enter an empirical benchmark until its license, research-use permissions, data provenance, privacy/ethics position and reproducibility conditions have been reviewed. Do not infer redistribution rights from public availability. Do not commit restricted or copyrighted source data to this repository.
 
 No dataset is bundled by this document. Synthetic software fixtures remain engineering tests and must not be relabelled as empirical observations or independent ground truth.
+
+## Source references
+
+- OpenAlex licensing: https://help.openalex.org/data/licenses/
+- OpenAlex pricing and reuse statement: https://help.openalex.org/access/pricing/
+- OpenAlex API reference: https://help.openalex.org/api/
+- OpenAlex snapshot documentation: https://help.openalex.org/access/snapshot/
+- Crossref metadata licensing: https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/
+- S2ORC license statement: https://github.com/allenai/s2orc
+
+**Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
