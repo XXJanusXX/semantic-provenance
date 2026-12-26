@@ -32,6 +32,7 @@ def verify_replication_inputs(
     environment_lock: Path,
     container_image: str,
     current_revision: str,
+    require_committed_lock: bool = False,
 ) -> dict[str, str]:
     dataset, dataset_digest = _load_hashed_json(dataset_manifest, "manifest_digest")
     experiment, _ = _load_hashed_json(experiment_manifest, "manifest_digest")
@@ -47,6 +48,30 @@ def verify_replication_inputs(
         raise ValueError("container image must be pinned by immutable sha256 digest")
     if not environment_lock.is_file() or not environment_lock.read_bytes().strip():
         raise ValueError("a non-empty, committed environment lock file is required")
+
+    if require_committed_lock:
+        root = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        try:
+            relative_lock = environment_lock.resolve().relative_to(Path(root))
+        except ValueError as exc:
+            raise ValueError("environment lock must be inside the Git repository") from exc
+        subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", str(relative_lock)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        clean = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", str(relative_lock)],
+            check=False,
+        )
+        if clean.returncode != 0:
+            raise ValueError("environment lock must be committed and clean at HEAD")
 
     lock_bytes = environment_lock.read_bytes()
     lock_text = lock_bytes.decode("utf-8")
@@ -93,6 +118,7 @@ def main() -> int:
         environment_lock=args.environment_lock,
         container_image=args.container_image,
         current_revision=revision,
+        require_committed_lock=True,
     )
     print(json.dumps({"ready": True, **result}, indent=2, sort_keys=True))
     return 0
