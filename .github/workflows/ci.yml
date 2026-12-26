@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/semantic-provenance-core-v0.1-20261226']
 
 permissions:
   contents: read
