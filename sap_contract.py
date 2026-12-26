@@ -96,8 +96,6 @@ def create_sap_plan(
             raise ValueError("endpoint role is invalid")
         if not 0 < item.alpha < 1 or not 0 < item.confidence_level < 1:
             raise ValueError("alpha and confidence_level must be between zero and one")
-        if not math.isclose(item.confidence_level, 1 - item.alpha, rel_tol=0, abs_tol=1e-12):
-            raise ValueError("confidence_level must equal 1 - alpha")
     return StatisticalAnalysisPlan(
         "0.1.0", plan_id, version, SAPStatus.DRAFT, items,
         multiplicity_method, None, None, None,
