@@ -50,10 +50,20 @@ def verify_replication_inputs(
 
     lock_bytes = environment_lock.read_bytes()
     lock_text = lock_bytes.decode("utf-8")
-    if "--hash=sha256:" not in lock_text:
-        raise ValueError("environment lock must contain package hashes")
-    if not re.search(r"(?m)^\s*[^#\s][^\n]*==[^\n]+$", lock_text):
+    package_hashes: list[bool] = []
+    for line in lock_text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line[0].isspace():
+            if package_hashes and "--hash=sha256:" in line:
+                package_hashes[-1] = True
+            continue
+        if re.match(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[^\\s]+", line):
+            package_hashes.append("--hash=sha256:" in line)
+    if not package_hashes:
         raise ValueError("environment lock must contain exact package version pins")
+    if not all(package_hashes):
+        raise ValueError("every pinned package must include at least one SHA-256 hash")
     lock_digest = hashlib.sha256(lock_bytes).hexdigest()
     return {
         "dataset_digest": dataset_digest,
