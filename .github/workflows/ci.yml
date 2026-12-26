@@ -2,7 +2,7 @@ name: Semantic Provenance CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/semantic-extraction-v0.2-20261226']
   pull_request:
     branches: [main, 'feat/semantic-provenance-core-v0.1-20261226']
 
