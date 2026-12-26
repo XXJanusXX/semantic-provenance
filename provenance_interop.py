@@ -6,8 +6,8 @@ evidence sufficiency, trust, authorization, or research evidence admission.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from urllib.parse import quote
 from typing import Any
+from urllib.parse import quote
 
 from knowledge_graph_assertions import EvidenceLocator, TemporalAssertionEvent
 from semantic_provenance import ProvenanceRecord, canonical_bytes, sha256_digest
