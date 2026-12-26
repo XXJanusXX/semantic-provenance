@@ -45,7 +45,7 @@ Provisional filter:
 - publication date from 2020-01-01 through 2025-12-31
 - DOI present, if the current API supports the proposed filter as expected.
 
-Provisional sample target: up to 500 works, with a fixed documented sample seed where API sampling is used. The actual query, seed, response metadata, retrieval time and complete selected-field list must be recorded before a dataset release is frozen.
+Provisional sample target: up to 100 works, with a fixed documented sample seed where API sampling is used. The actual query, seed, response metadata, retrieval time and complete selected-field list must be recorded before a dataset release is frozen.
 
 Candidate selected fields:
 - id
