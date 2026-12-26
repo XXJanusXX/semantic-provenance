@@ -193,7 +193,14 @@ def build_provenance_graph(records: Iterable[dict[str, Any]]) -> KnowledgeGraph:
 
     nodes: dict[str, GraphNode] = {}
     edges: list[GraphEdge] = []
-    previous_by_digest: dict[str, str] = {}
+    # Index every record digest before resolving predecessor links. Input order
+    # must not determine whether a valid lineage edge appears in the projection.
+    node_by_digest: dict[str, str] = {}
+    for record in materialized:
+        digest = record.get("record_digest")
+        if digest:
+            node_by_digest[str(digest)] = f"provenance:{record['record_id']}"
+
     for record in materialized:
         record_id = str(record["record_id"])
         record_node = f"provenance:{record_id}"
@@ -210,12 +217,10 @@ def build_provenance_graph(records: Iterable[dict[str, Any]]) -> KnowledgeGraph:
                     record_node, digest_node, role.removesuffix("_digest"), {}
                 ))
         previous = record.get("previous_record_digest")
-        if previous and previous in previous_by_digest:
+        if previous and previous in node_by_digest:
             edges.append(GraphEdge(
-                previous_by_digest[previous], record_node, "precedes", {}
+                node_by_digest[previous], record_node, "precedes", {}
             ))
-        if record.get("record_digest"):
-            previous_by_digest[str(record["record_digest"])] = record_node
     graph = KnowledgeGraph("KG03", "Transformation provenance knowledge graph",
                            tuple(nodes.values()), tuple(edges))
     graph.validate()
