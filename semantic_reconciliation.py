@@ -54,8 +54,10 @@ _INVERSE_OPERATORS = {"EQ": "NE", "NE": "EQ", "LT": "GTE", "LTE": "GT", "GT": "L
 
 
 def _by_id(value: Any) -> dict[str, Mapping[str, Any]]:
-    if not isinstance(value, list):
+    if value is None:
         return {}
+    if not isinstance(value, list):
+        raise ValueError("semantic collection must be an array")
     result: dict[str, Mapping[str, Any]] = {}
     for index, item in enumerate(value):
         if not isinstance(item, Mapping) or not isinstance(item.get("id"), str) or not item["id"].strip():
