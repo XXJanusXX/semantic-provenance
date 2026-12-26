@@ -280,3 +280,26 @@ def test_dataset_manifest_rejects_empty_case_inventory():
             [], dataset_id="EMPTY", dataset_version="1", license_id="Apache-2.0",
             source_citations=(), source_register=_source_register(),
         )
+
+
+
+def test_generic_runner_rejects_held_out_cases_before_evaluator_execution():
+    cases = [replace(_case("CASE-HELD-OUT"), split=BenchmarkSplit.HELD_OUT)]
+    dataset, experiment = _manifests(cases)
+    evaluator_called = False
+
+    def evaluator(source, transformed):
+        nonlocal evaluator_called
+        evaluator_called = True
+        return {"QTY-01": InvariantStatus.PASS}
+
+    with pytest.raises(PermissionError, match="development-only"):
+        run_benchmark(
+            cases,
+            dataset_manifest=dataset,
+            experiment_manifest=experiment,
+            evaluator=evaluator,
+            run_id="RUN-HELD-OUT-BLOCKED",
+            source_register=_source_register(),
+        )
+    assert not evaluator_called
