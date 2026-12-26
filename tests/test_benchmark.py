@@ -272,3 +272,11 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
             [wrong_citation], dataset_id="D", dataset_version="1", license_id="CC0",
             source_citations=("A different citation.",), source_register=_source_register(),
         )
+
+
+def test_dataset_manifest_rejects_empty_case_inventory():
+    with pytest.raises(ValueError, match="at least one benchmark case"):
+        build_dataset_manifest(
+            [], dataset_id="EMPTY", dataset_version="1", license_id="CC0",
+            source_citations=(), source_register=_source_register(),
+        )
