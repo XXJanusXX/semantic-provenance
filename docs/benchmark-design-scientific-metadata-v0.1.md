@@ -12,7 +12,30 @@ The benchmark is intended to evaluate the software framework's ability to preser
 
 The benchmark does not establish the truth or quality of scholarly claims. It evaluates fidelity to declared source-record semantics and transformation-specific expected outcomes.
 
-## 2. Three complementary benchmark layers
+## 2. Controlled experimental conditions and confirmatory mapping
+
+The approved proposal defines the following conditions. The condition labels and roles are fixed by the proposal; implementation readiness and execution authorization are separate matters.
+
+| Condition | Definition | Role in the approved design |
+|---|---|---|
+| B0 | Direct transformation | Reference/diagnostic condition |
+| B1 | Ollama-mediated direct transformation | Direct baseline for H1 and H2 |
+| B2 | Semantic/ontological mediation | Diagnostic/supporting comparator |
+| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1 and H2 |
+| B4 | B3 plus conventional integrity and provenance mechanisms | Comparison condition for H4 |
+| B5 | B4 plus distributed-ledger technology | Optional and deferred; outside the core four-hypothesis confirmatory design |
+
+The confirmatory mappings are:
+
+- **H1 (primary):** B3 versus B1 on Semantic Fidelity (SF).
+- **H2 (secondary):** B3 versus B1 on Reconciliation Failure Rate (RFR).
+- **H3 (secondary):** semantic-loss detector outputs versus independent ground truth on prespecified positive semantic-loss boundary cases.
+- **H4 (secondary):** B4 versus B3 on Provenance Continuity (PC).
+- **RQ3:** reproducibility criteria and complete execution/evidence accounting; no separate confirmatory hypothesis.
+
+B0 and B2 are diagnostic/supporting conditions. B5/DLT is deferred and exploratory, not a confirmatory H5. Do not add a DLT hypothesis or infer DLT superiority. For B1/B3 comparisons, hold model version, task, input, schema, environment and permitted resources constant where possible. Record additional calls, retries, tokens, latency and human repair as part of the whole governance-package comparison.
+
+## 3. Three complementary benchmark layers
 
 ### Layer A — Controlled synthetic cases
 
@@ -50,7 +73,7 @@ Subject to admission review, use a bounded sample of standard OpenAlex Works API
 
 The real-world layer is therefore a **source-grounded transformation benchmark**, not a claim that provider metadata is complete, error-free or authoritative ground truth about the underlying research.
 
-## 3. Provisional source query design
+## 4. Provisional source query design
 
 Candidate endpoint: https://api.openalex.org/works
 
@@ -77,7 +100,7 @@ Exclude abstract, full text, PDF content and publisher-hosted content from the i
 
 This query is an acquisition proposal, not a frozen sample definition. Confirm filter syntax and select-field behavior against current API documentation before execution.
 
-## 4. Unit of analysis and case construction
+## 5. Unit of analysis and case construction
 
 Proposed unit: **one source record × one declared transformation × one invariant assessment**. For IN22, retain the dataset name, exact revision, language-pair configuration and aligned sentence ID; for IN22-Conv also retain `doc_id` and `sent_id`. For OpenAlex, retain the OpenAlex Work ID.
 
@@ -95,7 +118,7 @@ A benchmark case should contain:
 
 A case may contain multiple invariant assessments. Do not treat multiple invariants from one source record as independent observations without an explicit statistical rationale.
 
-## 5. Semantic invariant families
+## 6. Semantic invariant families
 
 The following are candidate families; final inclusion and operational definitions require codebook review:
 - entity identity invariants: stable entity and source identifiers;
@@ -108,7 +131,7 @@ The following are candidate families; final inclusion and operational definition
 
 Do not infer semantic equivalence solely from string similarity. Define normalization rules separately from semantic preservation rules.
 
-## 6. Annotation and adjudication
+## 7. Annotation and adjudication
 
 The existing provisional annotation approach is retained:
 - two independent annotators assess the same frozen item inventory;
@@ -121,7 +144,7 @@ Before annotation begins, define how to distinguish PRESERVED, OMITTED, INTRODUC
 
 The expected outcomes for controlled synthetic perturbations may be specified by their generator, but should be validated by an independent review process before they are used as benchmark ground truth. Source-derived cases must not be described as independently adjudicated ground truth until that process has occurred.
 
-## 7. Partitioning and leakage controls
+## 8. Partitioning and leakage controls
 
 Partition at the source-unit level, not the individual transformation-case level. For IN22-Gen, keep aligned language variants and transformed variants of the same sentence together. For IN22-Conv, keep every turn sharing a `doc_id` in one partition. For OpenAlex, keep all variants of a Work ID together. This prevents source-level leakage across partitions.
 
@@ -129,7 +152,7 @@ Proposed partition labels: development, validation and held-out evaluation. Rati
 
 Deduplicate using stable OpenAlex IDs and DOI where available; document DOI normalization and merged-record handling. Preserve original source IDs even when duplicates are excluded.
 
-## 8. Integrity and provenance requirements
+## 9. Integrity and provenance requirements
 
 For each acquisition:
 - archive exact API request parameters and response payloads;
@@ -141,7 +164,7 @@ For each acquisition:
 
 A digest detects byte-level changes relative to a known digest; it does not prove source accuracy. A valid signature proves control of a signing key under the configured trust model; it does not prove institutional identity unless that identity is separately established.
 
-## 9. Statistical protocol dependencies
+## 10. Statistical protocol dependencies
 
 No sample size, endpoint, estimand, threshold, statistical test, confidence interval method, alpha allocation or multiplicity procedure is selected here.
 
@@ -156,7 +179,7 @@ The final SAP must be completed only after:
 
 No hypothesis testing or pilot/confirmatory execution is authorized by this draft.
 
-## 10. Admission and release gates
+## 11. Admission and release gates
 
 A benchmark release requires:
 1. verified source license and institutional eligibility review;
@@ -168,7 +191,7 @@ A benchmark release requires:
 7. independent reconstruction procedure;
 8. separate authorization for any governed pilot or confirmatory execution.
 
-## 11. Known limitations
+## 12. Known limitations
 
 - IN22 is a translation evaluation benchmark; its aligned translations are not independently adjudicated labels for the LENS semantic-invariant taxonomy.
 - IN22 coverage is limited to the published languages and configurations; the initial Dravidian subset covers Tamil, Telugu, Kannada and Malayalam, not all Dravidian languages.
