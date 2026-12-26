@@ -1,12 +1,12 @@
 # Dataset Eligibility and Acquisition Register v0.2 — DRAFT
 
-**Status:** Candidate assessment completed at source-document level. OpenAlex is the preferred candidate, subject to acquisition-time verification and investigator review. No records have been acquired, frozen, annotated, or approved for empirical evaluation.
+**Status:** Candidate assessment completed at source-document level. OpenAlex is a supplementary scholarly-metadata candidate only; it does not satisfy the approved proposal's principal Dravidian-language evaluation focus or establish enterprise generalisability. No records have been acquired, frozen, annotated, or approved for empirical evaluation.
 
 ## Candidate decision summary
 
 | Candidate | Proposed role | Source-level license assessment | Decision |
 |---|---|---|---|
-| OpenAlex standard API / standard snapshot | Primary scholarly-metadata source | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Preferred candidate; conditional admission only |
+| OpenAlex standard API / standard snapshot | Supplementary scholarly-metadata source for source-record fidelity and reproducibility tooling | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Preferred candidate; conditional admission only |
 | Crossref bibliographic metadata | Secondary source / cross-check | Crossref states that most bibliographic metadata is reusable without restriction and Crossref-generated data is CC0. Abstracts retain publisher/author copyright. | Secondary candidate; exclude abstracts unless separately cleared |
 | Semantic Scholar Open Research Corpus (S2ORC) | Not selected | S2ORC is distributed under ODC-By 1.0, which introduces attribution and database-right obligations. | Defer; assess only if needed |
 
@@ -14,7 +14,7 @@ This is a source-level assessment, not legal advice or a final institutional det
 
 ## OpenAlex candidate scope
 
-Preferred source: standard OpenAlex Works API, with a bounded, deterministic, query-defined sample.
+Supplementary candidate: standard OpenAlex Works API, with a bounded, deterministic, query-defined sample. It must not replace the primary Dravidian-language/semantic-transformation benchmark required by the approved proposal.
 
 Proposed scope:
 - Entity type: scholarly works (/works).
@@ -94,4 +94,4 @@ Important distinction: the CC0 statement applies to OpenAlex's own data release.
 - Crossref metadata licensing: https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/
 - S2ORC license statement: https://github.com/allenai/s2orc
 
-**Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
+**Scope rule:** OpenAlex may support bounded scholarly-metadata transformation and provenance demonstrations only. The primary benchmark portfolio must separately operationalise the approved proposal's Dravidian-language emphasis and relevant semantic-transformation tasks. **Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
