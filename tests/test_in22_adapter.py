@@ -18,7 +18,10 @@ def test_normalize_gen_paired_dravidian_record():
             "id": 17,
             "context": "Context before and after.",
             "source": "wikipedia",
+            "url": "https://example.org/article",
             "domain": "culture",
+            "num_words": 5,
+            "bucket": "1 - 5",
             "sentence_eng_Latn": "The meeting was postponed.",
             "sentence_tam_Taml": "கூட்டம் ஒத்திவைக்கப்பட்டது.",
         },
@@ -33,6 +36,9 @@ def test_normalize_gen_paired_dravidian_record():
         "tam_Taml": "கூட்டம் ஒத்திவைக்கப்பட்டது.",
     }
     assert record.leakage_group_id.endswith(":17")
+    assert record.source_url == "https://example.org/article"
+    assert record.num_words == 5
+    assert record.bucket == "1 - 5"
     assert record.source_reference() == {
         "source_id": IN22_SOURCE_ID,
         "record_id": record.record_id,
