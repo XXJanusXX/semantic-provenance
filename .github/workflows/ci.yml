@@ -2,9 +2,9 @@ name: Semantic Provenance CI
 
 on:
   push:
-    branches: [main, 'feat/semantic-extraction-v0.2-20261226']
+    branches: [main, 'feat/**', 'fix/**', 'research/**']
   pull_request:
-    branches: [main, 'feat/semantic-provenance-core-v0.1-20261226', 'feat/semantic-extraction-v0.2-20261226']
+    branches: [main, 'feat/**', 'fix/**', 'research/**']
 
 permissions:
   contents: read
@@ -24,16 +24,17 @@ jobs:
         run: python -m compileall -q semantic_provenance.py semantic_extraction.py tests
       - name: Run lint
         run: python -m ruff check semantic_provenance.py semantic_extraction.py tests
-      - name: Run tests
-        run: python -m pytest -q
-      - name: Validate provenance schema
+      - name: Run tests with coverage
+        run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov-report=term-missing -q
+      - name: Validate all JSON schemas
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           from jsonschema import Draft202012Validator
 
-          schema = json.loads(Path("schemas/semantic-provenance-record.schema.json").read_text())
-          Draft202012Validator.check_schema(schema)
-          print("Provenance record schema: valid Draft 2020-12 schema")
+          for path in sorted(Path("schemas").glob("*.schema.json")):
+              schema = json.loads(path.read_text(encoding="utf-8"))
+              Draft202012Validator.check_schema(schema)
+              print(f"{path}: valid Draft 2020-12 schema")
           PY
