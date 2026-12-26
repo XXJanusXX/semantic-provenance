@@ -300,3 +300,25 @@ def test_replication_preflight_rejects_unregistered_or_changed_source_register(t
     register_path.write_text(json.dumps(register), encoding="utf-8")
     with pytest.raises(ValueError, match="source register digest"):
         _verify(root, lock)
+
+
+def test_replication_preflight_rejects_duplicate_source_references(tmp_path: Path) -> None:
+    root, lock = _fixtures(tmp_path)
+    dataset_path = root / "dataset.json"
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    payload = {key: value for key, value in dataset.items() if key != "manifest_digest"}
+    payload["source_references"].append(dict(payload["source_references"][0]))
+    _write_hashed(dataset_path, payload, "manifest_digest")
+    with pytest.raises(ValueError, match="contain duplicates"):
+        _verify(root, lock)
+
+
+def test_replication_preflight_rejects_unregistered_source_id(tmp_path: Path) -> None:
+    root, lock = _fixtures(tmp_path)
+    dataset_path = root / "dataset.json"
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    payload = {key: value for key, value in dataset.items() if key != "manifest_digest"}
+    payload["source_references"][0]["source_id"] = "NOT_REGISTERED"
+    _write_hashed(dataset_path, payload, "manifest_digest")
+    with pytest.raises(ValueError, match="unregistered source"):
+        _verify(root, lock)
