@@ -1,0 +1,57 @@
+# RQ3 reproducible evaluation increment v0.1.0
+
+## Purpose
+
+This increment defines reproducible benchmark inputs, dataset/experiment manifests and a sequential deterministic runner. It is methodological infrastructure for evaluating RQ1 and RQ2; it does not itself execute or authorise the controlled LENS/SCI-12 programme.
+
+## Implemented contracts
+
+### Benchmark case
+
+A case contains:
+
+- stable case and condition identifiers;
+- an explicit DEVELOPMENT, VALIDATION or HELD_OUT split;
+- source and transformed structured records;
+- independently adjudicated ground-truth labels with adjudication references;
+- metadata.
+
+The evaluator callback receives only the source and transformed records. Ground-truth labels are retained separately and compared only after the evaluator returns. This is an interface-level separation; external evaluator implementations must still be audited for indirect leakage.
+
+### Dataset manifest
+
+The dataset manifest records dataset identity/version, licence identifier, source citations, sorted case inventory, per-case SHA-256 digests and a manifest digest. Cases are sorted by stable case ID before hashing, making the dataset digest independent of input list ordering. Before a run, case content and manifest digests are recomputed.
+
+The manifest records licence and citation metadata; it does not itself establish that a licence is valid or that a dataset is lawfully usable.
+
+### Experiment manifest
+
+The experiment manifest binds protocol and SAP version labels, code revision, dataset digest, condition ID, environment metadata, random seed and timestamp. Its digest is recomputed before execution. The seed is recorded but this generic runner does not control randomness inside an evaluator; adapters must implement and report their own deterministic seeding behavior.
+
+### Deterministic runner
+
+The runner executes sequentially in case-ID order, rejects duplicate IDs and condition/dataset mismatches, separates ground truth from evaluator arguments, and records failed cases rather than silently dropping them. Missing predictions are retained as disagreements against the adjudicated label inventory. The run output is hashed.
+
+## Important methodological limits
+
+- This is a runner contract, not a full benchmark programme.
+- No licensed external dataset is bundled or acquired by this increment.
+- Ground-truth labels are supplied by the caller; annotation workflow, adjudicator independence and dispute resolution are not implemented.
+- The runner does not generate transformations, call LLMs or define experimental conditions.
+- No statistical tests, confidence intervals, multiplicity adjustment or SAP endpoint calculations are implemented.
+- A reproducible run is not necessarily scientifically valid; construct validity, ground-truth quality, protocol compliance and independent replication remain separate requirements.
+- No SCI-12 pilot or confirmatory execution is performed or authorised by this code.
+
+## Validation
+
+Synthetic tests cover stable dataset digests, content tampering, experiment manifest tampering, deterministic case ordering, ground-truth separation at the callback boundary, failed-case accounting and missing predictions. All RQ3 JSON schemas are checked as Draft 2020-12 schemas.
+
+## Remaining RQ3 work
+
+- Licensed dataset acquisition and source-level licence review.
+- Synthetic case generation with explicit semantic-loss categories.
+- Independent annotation/adjudication protocol and inter-rater analysis.
+- Frozen B0–B4 condition manifests and protocol/SAP reconciliation.
+- Environment/container digest capture and adapter-specific seed controls.
+- Statistical analysis implementation strictly from the approved frozen SAP.
+- Replication package, reporting tables and independent rerun procedures.

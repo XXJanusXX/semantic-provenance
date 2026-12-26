@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/dataset-manifest.schema.json",
+  "title": "Benchmark Dataset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "dataset_version", "license_id", "source_citations", "case_ids", "case_digests", "manifest_digest"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "license_id": { "type": "string", "minLength": 1 },
+    "source_citations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "case_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "case_digests": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string", "pattern": "^[0-9a-f]{64}$" }], "minItems": 2, "maxItems": 2 } },
+    "manifest_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

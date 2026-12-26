@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/experiment-manifest.schema.json",
+  "title": "Reproducible Experiment Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "protocol_version", "sap_version", "code_revision", "dataset_digest", "condition_id", "environment", "seed", "created_at", "manifest_digest"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "protocol_version": { "type": "string", "minLength": 1 },
+    "sap_version": { "type": "string", "minLength": 1 },
+    "code_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "dataset_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "condition_id": { "type": "string", "minLength": 1 },
+    "environment": { "type": "object", "additionalProperties": { "type": "string" } },
+    "seed": { "type": "integer", "minimum": 0 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "manifest_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}
