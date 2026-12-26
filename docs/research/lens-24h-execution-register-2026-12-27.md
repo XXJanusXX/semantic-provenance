@@ -22,7 +22,8 @@ This register distinguishes engineering completion (code, schemas, adapters, tes
 | PR #11 later validation | Successful CI run #359; current head run #52008840210 successful | https://github.com/XXJanusXX/semantic-provenance/actions/runs/52007614735 |
 | PR #12 | Open, not draft, 5 changed files, 10 commits; no submitted review; mergeable reported true | https://github.com/XXJanusXX/semantic-provenance/pull/12 |
 | PR #12 original head CI | Successful | Run 52006959500 |
-| PR #12 sprint hardening CI | Successful; 52 tests passed, 91% aggregate coverage | Run 52009356436 |
+| PR #12 intermediate hardening CI | Successful; 52 tests passed, 91% aggregate coverage, but graph tests were not yet included in pytest | Run 52009356436 |
+| PR #12 corrected full CI | Successful; 64 tests passed, 92% aggregate coverage; knowledge_graphs.py 93% coverage | Runs 52009604034 and 52009608455 |
 | PR #13 initial sprint register CI | Successful | Run 52009263793 |
 | PR #13 updated proposal/gate reconciliation CI | Successful | Run 52009473069 |
 | Main branch | Unchanged by these PRs; integration requires review and approval | Repository integration policy |
@@ -155,9 +156,10 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 | 2026-12-27 | Research-plan and institutional-screening limitations reconciled | LENS DSRM Testing and Experimental Design Plan(2).md; PR #11 ethics assessment and dataset eligibility register |
 | 2026-12-27 | Updated November 2026 DBA proposal inspected; public 3-RQ/4-H structure aligns; Dravidian extension is conditional on approved protocol | Updated_LENS_DBA_Research_Proposal_Reviewed, November 2026, pp. 1–4 |
 | 2026-12-27 | PR #11 scope and execution-gate review comments submitted | Review comment IDs 6517088870 and 6517101482 |
-| 2026-12-27 | PR #12 duplicate/reference validation hardening committed; CI passed 52 tests at 91% aggregate coverage | Head commit 497cdcf85308c4fb1ae9be52810845a5276eedec; run 52009356436 |
+| 2026-12-27 | PR #12 graph duplicate/reference validation hardened; CI omission discovered and corrected; final runs passed 64 tests at 92% aggregate coverage and 93% graph-module coverage | Head commit 28f4bdd688814a4a686a256a49e96f265bbe37c2; runs 52009604034 and 52009608455 |
 | 2026-12-27 | PR #13 execution register created and historical SCI-10/SCI-12 context reconciled | Head commit 93a61732424951844f2e535c48ca2d37cf8f83a8; run 52009263793 successful |
 | 2026-12-27 | PR #13 updated to reflect reviewed November 2026 proposal and conditional Dravidian scope; CI passed | Head commit c13027dfb4fbdbdee0f2f449d7781d2715f52d92; run 52009473069 successful |
+| 2026-12-27 | PR #12 code review findings addressed; latest complete KG CI passed | PR #12 head 28f4bdd688814a4a686a256a49e96f265bbe37c2; 64 tests / 92% aggregate coverage |
 
 ## 10. Release decision
 
