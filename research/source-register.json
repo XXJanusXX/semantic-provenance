@@ -31,9 +31,9 @@
       "notes": "No records acquired. Author names, ORCIDs, authorship details and institutional affiliations are excluded from the selected fields. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
     },
     {
-      "source_id": "AI4BHARAT_IN22",
+      "source_id": "AI4BHARAT_IN22_GEN",
       "source_type": "dataset",
-      "title": "AI4Bharat IN22-Gen and IN22-Conv multilingual evaluation datasets",
+      "title": "AI4Bharat IN22-Gen multilingual evaluation dataset",
       "creator": "AI4Bharat",
       "publisher": "AI4Bharat",
       "publication_date": null,
@@ -43,7 +43,41 @@
       "api_endpoint": null,
       "query_parameters": {
         "datasets": [
-          "ai4bharat/IN22-Gen",
+          "ai4bharat/IN22-Gen"
+        ],
+        "candidate_language_subset": [
+          "kan_Knda",
+          "mal_Mlym",
+          "tam_Taml",
+          "tel_Telu"
+        ],
+        "paired_language": "eng_Latn"
+      },
+      "accessed_on": "2026-12-27",
+      "license": {
+        "identifier": "CC-BY-4.0 (provider-stated on Hugging Face dataset cards; verify exact dataset revision and conditions at admission)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. (2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages. Transactions on Machine Learning Research. https://openreview.net/forum?id=vfT4YuzAYA",
+      "record_identifier_field": "IN22-Gen: configuration/language-pair plus id",
+      "research_role": "Primary candidate for bounded Dravidian-language transformation evaluation using Tamil, Telugu, Kannada and Malayalam configurations; conditional admission only; independent semantic annotation required",
+      "status": "candidate",
+      "notes": "IN22-Gen contains 1,024 aligned sentences across 22 Indic languages and 506 translation directions. Candidate Dravidian configurations are Kannada, Malayalam, Tamil and Telugu. Dataset card states CC-BY-4.0 and requires acceptance of access conditions and sharing Hugging Face account information. No records downloaded or admitted. Translation alignment is not independent LENS semantic ground truth; annotation/adjudication required. Exact revision and file digests must be recorded at admission."
+    },
+    {
+      "source_id": "AI4BHARAT_IN22_CONV",
+      "source_type": "dataset",
+      "title": "AI4Bharat IN22-Conv conversational multilingual evaluation dataset",
+      "creator": "AI4Bharat",
+      "publisher": "AI4Bharat",
+      "publication_date": null,
+      "version": "Hugging Face dataset release; pin exact revision and file digests at admission",
+      "doi": null,
+      "url": "https://huggingface.co/datasets/ai4bharat/IN22-Conv",
+      "api_endpoint": null,
+      "query_parameters": {
+        "datasets": [
           "ai4bharat/IN22-Conv"
         ],
         "candidate_language_subset": [
@@ -61,10 +95,10 @@
         "assessment_status": "provider-stated"
       },
       "citation": "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. (2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages. Transactions on Machine Learning Research. https://openreview.net/forum?id=vfT4YuzAYA",
-      "record_identifier_field": "IN22-Gen: config/language-pair plus id; IN22-Conv: config/language-pair plus doc_id and sent_id",
+      "record_identifier_field": "IN22-Conv: configuration/language-pair plus doc_id, sent_id and id",
       "research_role": "Primary candidate for bounded Dravidian-language transformation evaluation using Tamil, Telugu, Kannada and Malayalam configurations; conditional admission only; independent semantic annotation required",
       "status": "candidate",
-      "notes": "Dataset cards report CC-BY-4.0 and require users to accept access conditions and share Hugging Face account information. No records downloaded or admitted. IN22 is a translation benchmark, not independent ground truth for LENS semantic invariants or enterprise generalisability. Preserve document/conversation grouping and all aligned language variants in partitions. Verify exact revision, access conditions, attribution, and institutional approval before acquisition."
+      "notes": "IN22-Conv contains 1,503 conversational sentences across 22 Indic languages and 506 translation directions, with document/conversation and turn metadata. Candidate Dravidian configurations are Kannada, Malayalam, Tamil and Telugu. Dataset card states CC-BY-4.0 and requires acceptance of access conditions and sharing Hugging Face account information. No records downloaded or admitted. Keep all turns for each doc_id in one partition. Translation alignment is not independent LENS semantic ground truth; annotation/adjudication required. Exact revision and file digests must be recorded at admission."
     },
     {
       "source_id": "CROSSREF_METADATA",
