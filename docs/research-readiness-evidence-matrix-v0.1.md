@@ -4,7 +4,7 @@
 
 **As-of date:** 2026-12-27  
 **Research repository:** `XXJanusXX/semantic-provenance`  
-**Integration candidate:** PR #11, `research/correctness-hardening-and-research-readiness-20261226` (ready for human technical review; unmerged). PR #12, `feat/knowledge-graph-visualization-v0.1`, is also ready for human review and depends on PR #11 integration.
+**Integration candidate:** PR #11, `research/correctness-hardening-and-research-readiness-20261226` (final sprint additions CI-verified; draft pending promotion to human review). Run #446: 181 tests passed, 89% aggregate coverage, Ruff/compilation/schema/source-register checks passed. PR #12, `feat/knowledge-graph-visualization-v0.1`, is ready for human review and depends on PR #11 integration.
 
 ## 1. Status vocabulary
 
@@ -117,7 +117,7 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 ## 9. Engineering integration and review
 
 - PR #10 is closed as superseded, not merged.
-- PR #11 is ready for human technical review; it has not been approved or merged into `main`.
+- PR #11 is awaiting promotion from draft after CI run #446; it has not been approved or merged into `main`.
 - PR #12 is ready for human technical review; it has not been approved or merged. Integrate only after the PR #11 dependency is resolved.
 - The development branch remains separate from `main`; verify its live ahead/behind count before any integration decision.
 - CI and local test results are engineering evidence only and must be associated with the exact commit SHA they validate.
