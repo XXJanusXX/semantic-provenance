@@ -44,6 +44,8 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [RQ2 cryptographic provenance increment v0.1](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
 - [RQ3 reproducible evaluation increment v0.1](docs/implementation/rq3-reproducible-evaluation-v0.1.md)
 - [IN22 Dravidian-language adapter](in22_adapter.py)
+- [Ollama transformation adapter](ollama_adapter.py)
+- [Ollama adapter condition and evidence notes](docs/implementation/ollama-adapter-v0.1.md)
 - [Replication package instructions](replication/README.md)
 - [Scientific metadata benchmark design](docs/benchmark-design-scientific-metadata-v0.1.md)
 - [Dataset eligibility register](docs/dataset-eligibility-register-v0.1.md)
