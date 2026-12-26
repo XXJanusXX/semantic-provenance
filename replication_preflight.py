@@ -11,6 +11,12 @@ from typing import Any
 
 from semantic_provenance import sha256_digest
 
+_PIN_PATTERN = re.compile(
+    r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?=="
+    r"[A-Za-z0-9][A-Za-z0-9.!+_-]*(?:\s|\\|$)"
+)
+_HASH_PATTERN = re.compile(r"--hash=([^\s\\]*)")
+
 
 def _load_hashed_json(path: Path, digest_key: str) -> tuple[dict[str, Any], str]:
     document = json.loads(path.read_text(encoding="utf-8"))
@@ -22,6 +28,47 @@ def _load_hashed_json(path: Path, digest_key: str) -> tuple[dict[str, Any], str]
     if not isinstance(declared, str) or sha256_digest(payload) != declared:
         raise ValueError(f"{path} digest verification failed")
     return document, declared
+
+
+def _validate_environment_lock(lock_text: str) -> None:
+    """Require exact pins and at least one well-formed SHA-256 per package."""
+    package_hashes: list[bool] = []
+    current_package: int | None = None
+
+    for line in lock_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        if line[0].isspace():
+            if current_package is None:
+                continue
+        else:
+            if not _PIN_PATTERN.match(stripped):
+                raise ValueError(
+                    "environment lock must contain exact package version pins"
+                )
+            package_hashes.append(False)
+            current_package = len(package_hashes) - 1
+
+        for match in _HASH_PATTERN.finditer(line):
+            hash_value = match.group(1)
+            algorithm, separator, digest = hash_value.partition(":")
+            if (
+                not separator
+                or algorithm != "sha256"
+                or re.fullmatch(r"[0-9a-fA-F]{64}", digest) is None
+            ):
+                raise ValueError("environment lock contains an invalid SHA-256 hash")
+            package_hashes[current_package] = True  # type: ignore[index]
+
+        if "--hash=" in line and not _HASH_PATTERN.search(line):
+            raise ValueError("environment lock contains an invalid SHA-256 hash")
+
+    if not package_hashes:
+        raise ValueError("environment lock must contain exact package version pins")
+    if not all(package_hashes):
+        raise ValueError("every pinned package must include at least one SHA-256 hash")
 
 
 def verify_replication_inputs(
@@ -50,22 +97,30 @@ def verify_replication_inputs(
         raise ValueError("a non-empty, committed environment lock file is required")
 
     if require_committed_lock:
-        root = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
+        try:
+            root = subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+        except subprocess.CalledProcessError as exc:
+            raise ValueError(
+                "committed-lock verification requires a Git repository"
+            ) from exc
         try:
             relative_lock = environment_lock.resolve().relative_to(Path(root))
         except ValueError as exc:
             raise ValueError("environment lock must be inside the Git repository") from exc
-        subprocess.run(
-            ["git", "ls-files", "--error-unmatch", "--", str(relative_lock)],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        try:
+            subprocess.run(
+                ["git", "ls-files", "--error-unmatch", "--", str(relative_lock)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        except subprocess.CalledProcessError as exc:
+            raise ValueError("environment lock must be tracked by Git") from exc
         clean = subprocess.run(
             ["git", "diff", "--quiet", "HEAD", "--", str(relative_lock)],
             check=False,
@@ -75,20 +130,7 @@ def verify_replication_inputs(
 
     lock_bytes = environment_lock.read_bytes()
     lock_text = lock_bytes.decode("utf-8")
-    package_hashes: list[bool] = []
-    for line in lock_text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        if line[0].isspace():
-            if package_hashes and "--hash=sha256:" in line:
-                package_hashes[-1] = True
-            continue
-        if re.match(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==\S+", line):
-            package_hashes.append("--hash=sha256:" in line)
-    if not package_hashes:
-        raise ValueError("environment lock must contain exact package version pins")
-    if not all(package_hashes):
-        raise ValueError("every pinned package must include at least one SHA-256 hash")
+    _validate_environment_lock(lock_text)
     lock_digest = hashlib.sha256(lock_bytes).hexdigest()
     return {
         "dataset_digest": dataset_digest,
