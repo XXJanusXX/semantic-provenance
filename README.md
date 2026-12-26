@@ -6,9 +6,9 @@ This repository is the public research and software home for investigating how t
 
 ## Research questions
 
-- **RQ1 — Semantic preservation:** To what extent can structured semantic-preservation measures detect and quantify preservation or loss of task-relevant information across AI-driven transformations?
-- **RQ2 — Cryptographic provenance and integrity:** To what extent can canonicalization, content addressing, digital signatures and provenance verification provide reproducible evidence of integrity and traceability across semantic transformation workflows?
-- **RQ3 — Reproducible evaluation:** How can reproducible datasets, benchmark protocols and experimental procedures evaluate the effectiveness, reliability and limitations of semantic-preservation and provenance mechanisms?
+- **RQ1 — Semantic preservation:** To what extent do the structured measures of semantic preservation capture the preservation or loss of task-related semantics across different types of AI-driven transformations?
+- **RQ2 — Cryptographic provenance and integrity:** To what extent do canonicalization, content addressing, and digital signatures enable the verification of semantic transformation workflows?
+- **RQ3 — Reproducible evaluation:** How should reproducible datasets and evaluation protocols be designed to assess and evaluate mechanisms for semantic preservation and provenance?
 
 ## Research hypotheses
 
@@ -22,7 +22,7 @@ Implementation is organised into three research workstreams:
 - [RQ2 — Cryptographic provenance](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq2-cryptographic-provenance)
 - [RQ3 — Reproducible evaluation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq3-reproducible-evaluation)
 
-The integrated research workstreams are maintained on `main`; subsequent validation milestones are developed on dedicated branches and reviewed through pull requests. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
+The workstreams are maintained on dedicated branches. PR #11 is the consolidated integration candidate and remains unmerged pending human technical review; PR #12 contains the knowledge-graph visualization increment and depends on the PR #11 integration decision. `main` remains the authoritative stable baseline. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
 
 ## Research status
 
