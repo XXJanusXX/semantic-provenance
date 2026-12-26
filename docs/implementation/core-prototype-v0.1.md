@@ -31,3 +31,8 @@ Records bind canonical input/output digests, activity, agent, UTC timestamp, met
 ## Evidence boundary
 
 Tests use synthetic in-memory data only. No model inference, pilot execution, confirmatory benchmark, oracle access, confirmatory analysis or scientific result is produced by this package.
+
+
+## Runtime and serialization contracts
+
+Invariant definitions and observations reject invalid identifiers, unsupported status values and malformed contract fields rather than silently coercing them. Provenance records expose a JSON-compatible dictionary representation. The test suite validates generated records against the published Draft 2020-12 schema, including the timestamp format.
