@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/semantic-representation.schema.json",
+  "title": "Semantic Representation",
+  "description": "Versioned, model-neutral structured representation for task-relevant semantic content. It is a data contract, not a claim of complete meaning capture.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "entities", "relations", "attributes", "constraints", "events", "temporal", "modality", "polarity", "quantities"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "record_id": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "minLength": 2, "description": "BCP-47 language tag where known." },
+    "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
+    "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
+    "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
+    "constraints": { "type": "array", "items": { "$ref": "#/$defs/constraint" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "temporal": { "type": "array", "items": { "$ref": "#/$defs/temporal" } },
+    "modality": { "type": "array", "items": { "$ref": "#/$defs/modality" } },
+    "polarity": { "type": "array", "items": { "$ref": "#/$defs/polarity" } },
+    "quantities": { "type": "array", "items": { "$ref": "#/$defs/quantity" } },
+    "extensions": { "type": "object", "description": "Namespaced extension data; consumers must preserve unknown namespaces when round-tripping." }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "minLength": 1 },
+    "entity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/identifier" },
+        "label": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "source_span": { "type": "object", "additionalProperties": false, "properties": { "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 0 } }, "required": ["start", "end"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "subject_id", "object_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/identifier" },
+        "subject_id": { "$ref": "#/$defs/identifier" },
+        "object_id": { "$ref": "#/$defs/identifier" },
+        "qualifiers": { "type": "object" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "owner_id", "name", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "owner_id": { "$ref": "#/$defs/identifier" },
+        "name": { "$ref": "#/$defs/identifier" },
+        "value": {},
+        "datatype": { "type": "string" },
+        "unit": { "type": "string" },
+        "criticality": { "enum": ["REQUIRED", "OPTIONAL"] }
+      }
+    },
+    "constraint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "subject_id", "operator", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/identifier" },
+        "subject_id": { "$ref": "#/$defs/identifier" },
+        "operator": { "enum": ["EQ", "NE", "LT", "LTE", "GT", "GTE", "IN", "NOT_IN", "CONTAINS", "CUSTOM"] },
+        "value": {},
+        "scope": { "type": "string" },
+        "criticality": { "enum": ["REQUIRED", "OPTIONAL"] }
+      }
+    },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/identifier" },
+        "participant_ids": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+        "time_ids": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+        "polarity_id": { "$ref": "#/$defs/identifier" },
+        "modality_id": { "$ref": "#/$defs/identifier" },
+        "attributes": { "type": "object" }
+      }
+    },
+    "temporal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["INSTANT", "INTERVAL", "DURATION", "RELATIVE", "RECURRENCE", "UNKNOWN"] },
+        "value": { "type": "string", "minLength": 1 },
+        "timezone": { "type": "string" },
+        "granularity": { "type": "string" },
+        "relation": { "enum": ["BEFORE", "AFTER", "DURING", "OVERLAPS", "STARTS", "ENDS", "EQUALS"] }
+      }
+    },
+    "modality": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["ASSERTED", "POSSIBLE", "NECESSARY", "PERMITTED", "PROHIBITED", "INTENDED", "CONDITIONAL", "REPORTED", "UNKNOWN"] },
+        "strength": { "type": "string" },
+        "scope": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "polarity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "value": { "enum": ["POSITIVE", "NEGATIVE", "NEUTRAL", "UNKNOWN"] },
+        "scope": { "type": "string" }
+      }
+    },
+    "quantity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "value": { "type": ["number", "string"] },
+        "unit": { "type": "string" },
+        "dimension": { "type": "string" },
+        "comparator": { "enum": ["EQ", "LT", "LTE", "GT", "GTE", "APPROX"] },
+        "uncertainty": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}
