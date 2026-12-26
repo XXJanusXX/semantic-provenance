@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -123,6 +123,9 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     assert verify_dataset_manifest([first, second], left, _source_register())
     modified = replace(first, source_record={"quantity": 99})
     assert not verify_dataset_manifest([modified, second], left, _source_register())
+    changed_register = _source_register()
+    changed_register["sources"][-1]["title"] = "Changed synthetic source metadata"
+    assert not verify_dataset_manifest([first, second], left, changed_register)
 
 
 def test_experiment_manifest_digest_is_reproducible_and_tamper_evident():
@@ -222,7 +225,17 @@ def test_rq3_json_schemas_are_valid_and_manifest_schemas_accept_examples():
     ):
         schema = json.loads((ROOT / "schemas" / name).read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-
+    dataset, _ = _manifests([_case("CASE-SCHEMA-001")])
+    dataset_schema = json.loads(
+        (ROOT / "schemas" / "dataset-manifest.schema.json").read_text(encoding="utf-8")
+    )
+    Draft202012Validator(dataset_schema).validate(json.loads(json.dumps(asdict(dataset))))
+    case_schema = json.loads(
+        (ROOT / "schemas" / "benchmark-case.schema.json").read_text(encoding="utf-8")
+    )
+    Draft202012Validator(case_schema).validate(
+        json.loads(json.dumps(asdict(_case("CASE-SCHEMA-001"))))
+    )
 
 
 def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_sources():
