@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-import pytest
-
 from b3_structured_output import B3StructuredOutputError, parse_b3_structured_output
+
+import pytest
 
 
 SCHEMA = json.loads(
