@@ -6,7 +6,7 @@
 
 ## 1. Decision summary
 
-OpenAlex standard API / standard snapshot remains the preferred candidate for a metadata-only feasibility benchmark, subject to investigator and institutional review at acquisition time.
+OpenAlex standard API / standard snapshot remains a supplementary candidate for a metadata-only feasibility benchmark, subject to investigator and institutional review at acquisition time. It is not the primary benchmark for the approved proposal's Dravidian-language evaluation focus and cannot establish enterprise generalisability.
 
 The standard OpenAlex data is stated by OpenAlex to be released under CC0. The legacy MAG-format snapshot is an explicit exception and is not in scope. The licence assigned to an underlying open-access copy of a scholarly work is a separate property of that location; it must not be confused with the licence under which OpenAlex releases its own aggregated metadata.
 
@@ -27,7 +27,7 @@ The following official documentation was reviewed on 2026-12-26:
 
 ## 3. Candidate query profile
 
-The current candidate acquisition profile remains:
+The supplementary candidate acquisition profile remains:
 
 - Endpoint: `https://api.openalex.org/works`
 - Work type: `article`
