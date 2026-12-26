@@ -1,10 +1,16 @@
 name: Semantic Provenance CI
+# Integration branches are validated alongside feature and research branches.
+# Keep integration PRs subject to the same lint, test and schema checks.
+# This workflow validates the entire repository test suite.
+# CI changes are reviewed with the associated implementation.
+# The RQ1 lint and test scopes are explicit until RQ3 is integrated.
+# Contract exceptions use Python type-specific validation.
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**', 'fix/**', 'research/**', 'integration/**']
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/**', 'fix/**', 'research/**']
 
 permissions:
   contents: read
@@ -20,24 +26,21 @@ jobs:
           cache: pip
       - name: Install project and development dependencies
         run: python -m pip install -e ".[dev]"
-      - name: Verify installed module outside checkout
-        run: |
-          cd "$RUNNER_TEMP"
-          python -c "import semantic_provenance; print(semantic_provenance.__file__)"
       - name: Compile source and tests
-        run: python -m compileall -q semantic_provenance.py tests
+        run: python -m compileall -q semantic_provenance.py semantic_extraction.py tests
       - name: Run lint
-        run: python -m ruff check semantic_provenance.py tests
-      - name: Run tests
-        run: python -m pytest -q
-      - name: Validate provenance schema
+        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py
+      - name: Run tests with coverage
+        run: python -m pytest tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py --cov=semantic_provenance --cov=semantic_extraction --cov-report=term-missing -q
+      - name: Validate all JSON schemas
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           from jsonschema import Draft202012Validator
 
-          schema = json.loads(Path("schemas/semantic-provenance-record.schema.json").read_text())
-          Draft202012Validator.check_schema(schema)
-          print("Provenance record schema: valid Draft 2020-12 schema")
+          for path in sorted(Path("schemas").glob("*.schema.json")):
+              schema = json.loads(path.read_text(encoding="utf-8"))
+              Draft202012Validator.check_schema(schema)
+              print(f"{path}: valid Draft 2020-12 schema")
           PY

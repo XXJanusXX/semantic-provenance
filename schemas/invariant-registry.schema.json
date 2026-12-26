@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/invariant-registry.schema.json",
+  "title": "Semantic Invariant Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "semantic_schema_version", "invariants"],
+  "properties": {
+    "registry_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "semantic_schema_version": { "const": "0.1.0" },
+    "registry_id": { "type": "string", "minLength": 1 },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invariant_id", "description", "semantic_path", "category", "criticality", "comparator", "applicability"],
+        "properties": {
+          "invariant_id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "semantic_path": { "type": "string", "pattern": "^\\$(\\.[A-Za-z_][A-Za-z0-9_]*)*$" },
+          "category": { "enum": ["ENTITY", "RELATION", "ATTRIBUTE", "CONSTRAINT", "EVENT", "TEMPORAL", "MODALITY", "POLARITY", "QUANTITY", "OTHER"] },
+          "criticality": { "enum": ["REQUIRED", "OPTIONAL"] },
+          "comparator": { "enum": ["EXACT", "SET_EQUAL", "NUMERIC_TOLERANCE"] },
+          "tolerance": { "type": "number", "minimum": 0 },
+          "applicability": { "enum": ["ALWAYS", "WHEN_PRESENT", "CONTEXTUAL"] },
+          "rationale": { "type": "string" },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+        },
+        "allOf": [
+          { "if": { "properties": { "comparator": { "const": "NUMERIC_TOLERANCE" } }, "required": ["comparator"] }, "then": { "required": ["tolerance"] } }
+        ]
+      }
+    }
+  }
+}
