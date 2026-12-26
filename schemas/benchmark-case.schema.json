@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/benchmark-case.schema.json",
+  "title": "Semantic Preservation Benchmark Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "condition_id", "split", "source_record", "transformed_record", "ground_truth", "metadata"],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "condition_id": { "type": "string", "minLength": 1 },
+    "split": { "enum": ["DEVELOPMENT", "VALIDATION", "HELD_OUT"] },
+    "source_record": { "type": "object" },
+    "transformed_record": { "type": "object" },
+    "ground_truth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invariant_id", "status", "adjudication_ref"],
+        "properties": {
+          "invariant_id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE", "INTRODUCED"] },
+          "adjudication_ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "metadata": { "type": "object" }
+  }
+}
