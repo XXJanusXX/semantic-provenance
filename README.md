@@ -45,6 +45,10 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [RQ3 reproducible evaluation increment v0.1](docs/implementation/rq3-reproducible-evaluation-v0.1.md)
 - [Replication package instructions](replication/README.md)
 - [Scientific metadata benchmark design](docs/benchmark-design-scientific-metadata-v0.1.md)
+- [Dataset eligibility register](docs/dataset-eligibility-register-v0.1.md)
+- [Research source citation and provenance policy](docs/research-source-citation-and-provenance-policy-v0.1.md)
+- [Machine-readable research source register](research/source-register.json)
+- [Research source register schema](schemas/research-source-register.schema.json)
 - [OpenAlex acquisition utility](openalex_acquisition.py)
 - [OpenAlex acquisition workflow](docs/implementation/openalex-acquisition-v0.1.md)
 - [OpenAlex source and API review (2026-12-26)](docs/implementation/openalex-source-review-2026-12-26.md)
@@ -59,8 +63,8 @@ The initial constrained canonical JSON profile remains available for compatibili
 
 ## Development
 
-Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only. CI validates Python compilation, Ruff, pytest coverage and all JSON schemas.
+Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only. CI validates Python compilation, Ruff, pytest coverage, JSON schemas and the machine-readable source register.
 
 ## Licensing and citation
 
-Original code and documentation are licensed under Apache-2.0, subject to rights and licence terms for third-party materials. Cite using [CITATION.cff](CITATION.cff).
+Original code and documentation are licensed under Apache-2.0, subject to rights and licence terms for third-party materials. Cite using [CITATION.cff](CITATION.cff). External research sources must also be registered and cited under the [source citation and provenance policy](docs/research-source-citation-and-provenance-policy-v0.1.md).
