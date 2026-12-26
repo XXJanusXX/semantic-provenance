@@ -145,3 +145,22 @@ def test_graph_rejects_conflicting_node_definitions():
     nodes = {"entity:E1": GraphNode("entity:E1", "entity", "Customer", {})}
     with pytest.raises(ValueError, match="conflicting graph node definition"):
         _add_node(nodes, "entity:E1", "entity", "Supplier")
+
+
+def test_semantic_graph_namespaces_identifiers_by_node_type():
+    record = {
+        "record_id": "case-cross-type-id",
+        "entities": [
+            {"id": "E1", "type": "PERSON", "label": "Customer"},
+            {"id": "E2", "type": "ACCOUNT", "label": "Account"},
+        ],
+        "relations": [
+            {"id": "E1", "type": "OWNS", "subject_id": "E1", "object_id": "E2"}
+        ],
+    }
+    graph = build_semantic_graph(record)
+    assert any(
+        edge.source == "relation:E1" and edge.target == "entity:E1"
+        and edge.relation == "subject"
+        for edge in graph.edges
+    )
