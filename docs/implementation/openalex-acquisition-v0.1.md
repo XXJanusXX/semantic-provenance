@@ -36,7 +36,7 @@ The sample size is restricted to 1–100 so the utility performs one bounded req
 
 The output directory contains:
 - `openalex-works-response.json`: exact raw API response;
-- `openalex-acquisition-manifest.json`: query parameters, provider/license references, retrieval timestamp, record IDs, raw-response SHA-256 and manifest SHA-256.
+- `openalex-acquisition-manifest.json`: query parameters, provider/license references, retrieval timestamp, record IDs, raw-response SHA-256 and manifest SHA-256. The manifest binds the acquisition to source-register entry `OPENALEX_API` and includes the provider citation.
 
 Do not commit the acquired response or derived records to the public repository by default. Retain the files in an approved research workspace and apply the applicable access, retention, backup and ethics requirements. The manifest may be shared only after review for unintended disclosure and institutional requirements.
 
