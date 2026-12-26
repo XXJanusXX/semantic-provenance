@@ -1,9 +1,8 @@
 import json
 from pathlib import Path
 
-import pytest
-
 from b3_structured_output import B3StructuredOutputError, parse_b3_structured_output
+import pytest
 
 SCHEMA = json.loads(
     (Path(__file__).parents[1] / "schemas" / "semantic-representation.schema.json").read_text(
