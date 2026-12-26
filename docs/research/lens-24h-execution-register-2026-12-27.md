@@ -1,0 +1,129 @@
+# LENS 24-hour execution register — 2026-12-27
+
+**Status:** Active sprint register; not a protocol amendment, ethics determination, SAP approval, or authorization to execute confirmatory research.
+**Repository:** XXJanusXX/semantic-provenance
+**Sprint branch:** research/lens-24h-execution-20261227
+**Baseline:** PR #11 head 21071bb0478c2d88510209b645504b3e699deee7
+**PR #12 head:** 1fa6bd2fe04e76cff9705e08f070f6d69a24083f
+
+## 1. Sprint objective
+
+Within 24 hours, complete the maximum technically feasible work across LENS research governance, implementation integration, benchmark readiness, experimental tooling, reproducibility and dissertation traceability. Preserve all institutional, supervisory, dataset-rights, independent-ground-truth, SAP-freeze and confirmatory-execution safeguards.
+
+This register distinguishes engineering completion (code, schemas, adapters, tests, CI and reproducible packaging), research readiness (approved scope, admitted data, independent labels, frozen endpoints/SAP and authorized conditions), and scientific completion (authorized execution, independent analysis/review, replication and evidence-bounded conclusions). These states are not interchangeable.
+
+## 2. Repository baseline verified on 2026-12-27
+
+| Item | Verified state | Evidence |
+|---|---|---|
+| PR #11 | Open, draft, 66 changed files, 182 commits; no submitted review; mergeable reported true | https://github.com/XXJanusXX/semantic-provenance/pull/11 |
+| PR #11 head CI | Successful | Run 52008840210 |
+| PR #11 earlier validation | 154 tests reported passing, 89% coverage; successful CI run #291 | https://github.com/XXJanusXX/semantic-provenance/actions/runs/51944822713 |
+| PR #11 later validation | Successful CI run #359; current head run #52008840210 successful | https://github.com/XXJanusXX/semantic-provenance/actions/runs/52007614735 |
+| PR #12 | Open, not draft, 5 changed files, 10 commits; no submitted review; mergeable reported true | https://github.com/XXJanusXX/semantic-provenance/pull/12 |
+| PR #12 head CI | Successful | Run 52006959500 |
+| Main branch | Unchanged by these PRs; integration requires review and approval | Repository integration policy |
+
+No PR was merged and no human review was recorded in the inspected review endpoints at baseline.
+
+## 3. Scope and architecture controls
+
+### 3.1 Public research architecture
+
+The public repository defines three RQs: RQ1 semantic preservation; RQ2 cryptographic provenance and integrity; RQ3 reproducible empirical evaluation. Its hypothesis hierarchy is one primary hypothesis (H1 semantic fidelity) and three secondary hypotheses (H2 reconciliation failures; H3 loss detection; H4 provenance continuity). RQ3 is methodological and has no separate confirmatory hypothesis.
+
+### 3.2 Historical DBA architecture
+
+The supplied LENS DSRM plan explicitly records a historical thesis architecture of six RQs and five hypotheses, materially different from the public three-RQ/four-hypothesis architecture. This is a G1 governance conflict, not a wording-only issue. Do not silently renumber, discard or equate the frameworks. Supervisor/protocol-owner decision and a signed crosswalk are required before confirmatory registration.
+
+### 3.3 Two gate systems must remain distinct
+
+The supplied DSRM programme gates G1–G8 govern scope/authority, artifact readiness, benchmark/ethics, pilot, freeze/authorization, held-out execution, analysis/replication and communication.
+
+The established dissertation governance architecture also has chapter gates (CH1–CH6) and LENS-specific gates LENS-G0–G20, including separate semantic-contract, benchmark/ground-truth, deterministic-validator, pilot, experiment-freeze, statistical-analysis, reproducibility and DLT gates.
+
+Do not collapse these into one numbered sequence. Maintain crosswalks and preserve each gate's own acceptance evidence. DSRM G6 confirmatory execution remains stopped until DSRM G1–G5 are completed and explicitly authorized; corresponding LENS and chapter gates must also be satisfied.
+
+## 4. Priority work register
+
+| ID | Priority | Work package | Current status | Completion evidence / stop condition |
+|---|---|---|---|---|
+| S01 | P0 | Reconcile historical DBA and public RQ/H architectures | BLOCKED — supervisor decision required | Signed precedence decision, exact wording and crosswalk; no unilateral scope change |
+| S02 | P0 | Technical review PR #11 | READY FOR HUMAN REVIEW | Review code, schemas, benchmark/data claims, security, statistical contracts and tests; CI alone is not approval |
+| S03 | P0 | Technical review PR #12 | READY FOR HUMAN REVIEW | Review graph referential integrity, deterministic exports, renderer bounds, packaging and CI |
+| S04 | P0 | Dependency-aware PR #12 integration | BLOCKED by PR #11 review/approval | Retarget/rebase onto approved integration base; inspect diff for only intended KG increment; rerun full CI |
+| S05 | P0 | Dataset choice and ethics/privacy update | BLOCKED | Current ethics assessment covers bounded OpenAlex metadata and synthetic fixtures only; it explicitly does not cover IN22. Update institutional review before IN22 access/download/processing/annotation |
+| S06 | P1 | Benchmark admission | NOT ADMITTED | Rights/access review, exact dataset revision, sample inspection, inclusion/exclusion, leakage controls, storage approval, digest and signed admission |
+| S07 | P1 | Independent annotations and ground truth | NOT AVAILABLE | Qualified independent annotators, codebook approval, blind labels, adjudication and agreement evidence |
+| S08 | P1 | B0–B4 adapter/manifest inventory | IN PROGRESS | Exact source paths, conformance tests, configuration/version records and capability gaps |
+| S09 | P1 | SAP reconciliation and freeze | NOT FROZEN | Controlled SAP located, reconciled to approved RQ/H wording, endpoints/methods/multiplicity/missingness defined, approval and digest recorded |
+| S10 | P1 | Statistical analysis implementation | PARTIAL FRAMEWORK | Implement only methods and endpoints specified by approved frozen SAP; do not select tests or estimands by convenience |
+| S11 | P1 | Reproducibility package | PARTIAL | Hash-pinned dependency lock, verified immutable container digest, deterministic adapter controls and independent rerun instructions |
+| S12 | P2 | Pilot | NOT AUTHORIZED / NOT READY | G1–G4 prerequisites, separate pilot cases, independent labels, documented feasibility and variance report |
+| S13 | P2 | Confirmatory execution | BLOCKED BY STOP RULE | Explicit G5 authorization plus all institutional/data/ground-truth/SAP/manifest prerequisites |
+| S14 | P2 | Independent replication and thesis claims | NOT STARTED | Independent operator, environment and reconciled outputs; claims linked to evidence |
+
+## 5. Dataset and validity controls
+
+PR #11 identifies AI4Bharat IN22-Gen/IN22-Conv as the preferred primary Dravidian-language candidate, with OpenAlex supplementary, Crossref secondary and S2ORC deferred. This is a source-level candidate assessment, not admission.
+
+The current investigator-prepared ethics/privacy assessment covers a bounded OpenAlex scholarly-metadata candidate and synthetic fixtures only; explicitly excludes IN22; requires an institutional update before any IN22 access, download, processing or annotation; and does not itself constitute ethics approval, exemption, legal opinion or acquisition authorization.
+
+IN22 translation alignment is not independent ground truth for LENS semantic invariants. Independent annotation/adjudication remains necessary. OpenAlex results do not automatically establish enterprise generalizability. The benchmark-to-enterprise applicability boundary must state the actual population, transformation mechanism, motivating enterprise context, target of inference and transfer limitations.
+
+## 6. Experiment portfolio status
+
+| Experiment | Technical readiness target | Scientific status at baseline |
+|---|---|---|
+| E0 | Component/integration test report on frozen candidate | Partial engineering validation; PR CI success is not full E0 closure |
+| E1 | Paired B3/B1 runner, case accounting and endpoint adapter | Not executed |
+| E2 | Reconciliation failure taxonomy and paired comparison adapter | Not executed |
+| E3 | Detector evaluation against independent oracle labels | Synthetic tests only; no independent held-out validation |
+| E4 | Provenance continuity capture and B4/B3 comparison | Software verification only; no empirical comparison |
+| E5 | Multi-stage/boundary runner and case grouping | Not executed |
+| E6 | Reproducibility package and practitioner-evaluation readiness | Infrastructure partial; independent replication/practitioner evidence pending |
+| E7 | DLT incremental comparison | Deferred unless separately approved |
+| E8 | Protocol interoperability | Exploratory/deferred unless separately approved |
+
+All H1–H4 remain scientifically untested in the confirmatory sense at this baseline. Do not infer support from CI, synthetic fixtures, graph projections, or cryptographic unit tests.
+
+## 7. 24-hour delivery acceptance
+
+### Engineering release candidate
+- PR #11 review issues resolved or explicitly documented.
+- PR #12 reviewed and integrated only through the approved dependency sequence.
+- Full suite, lint, schemas and packaging checks pass on the integrated candidate.
+- B0–B4 adapter/manifest capability matrix is evidence-linked.
+- E0–E8 technical readiness matrix is evidence-linked.
+- Benchmark/source-register and replication preflight fail closed on missing approvals, unadmitted data, stale digests and incomplete dependencies.
+- SAP tooling rejects draft/unapproved plans and runs only externally approved frozen plans.
+- No private data, credentials or gated dataset files are committed.
+
+### Research governance release
+- Exact architecture decision and crosswalk requested; if supervisor decision unavailable, G1 remains blocked.
+- Institutional ethics/privacy/data-management determination requested; if unavailable, G3 remains blocked.
+- Dataset admission and independent annotation status recorded truthfully.
+- SAP freeze and explicit G5 authorization recorded only if actual approval exists.
+- Confirmatory execution remains disabled otherwise.
+
+### Dissertation release
+- Chapters 1–3 aligned to the approved architecture, with open decisions clearly marked.
+- Chapter 4 separates engineering verification, demonstration, pilot and confirmatory results.
+- Chapters 5–6 contain no invented empirical conclusions; unresolved claims remain placeholders or limitations.
+- Claim-to-evidence register links every empirical statement to an authorized run and approved analysis.
+
+## 8. Evidence and decision log
+
+| Date | Event | Evidence |
+|---|---|---|
+| 2026-12-27 | PR #11 head metadata, changed-file inventory, reviews and CI inspected | PR #11; head SHA 21071bb0478c2d88510209b645504b3e699deee7; CI run 52008840210; no submitted reviews |
+| 2026-12-27 | PR #12 metadata, changed-file inventory, reviews and CI inspected | PR #12; head SHA 1fa6bd2fe04e76cff9705e08f070f6d69a24083f; CI run 52006959500; no submitted reviews |
+| 2026-12-27 | Research-plan and institutional-screening limitations reconciled | LENS DSRM Testing and Experimental Design Plan(2).md; PR #11 ethics assessment and dataset eligibility register |
+
+## 9. Release decision
+
+**Current decision: DEVELOPMENT / INTEGRATION CANDIDATE ONLY.**
+
+This sprint register does not authorize dataset acquisition, participant recruitment, pilot, confirmatory execution, statistical unblinding or public scientific claims. Each such action requires its own documented approval and gate evidence.
+
+**24-hour target:** deliver an integrated, CI-verified engineering release candidate and a complete, auditable map of any remaining externally controlled research dependencies. If external decisions or independent human work do not occur within the window, report those gates as blocked rather than claiming total research completion.
