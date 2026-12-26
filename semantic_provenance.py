@@ -27,12 +27,9 @@ class InvariantDefinition:
     criticality: str = "REQUIRED"
 
     def __post_init__(self) -> None:
-        if not all((
-            self.invariant_id.strip(),
-            self.description.strip(),
-            self.semantic_path.strip(),
-        )):
-            raise ValueError("invariant ID, description and semantic path must be non-empty")
+        fields = (self.invariant_id, self.description, self.semantic_path)
+        if not all(isinstance(value, str) and value.strip() for value in fields):
+            raise ValueError("invariant ID, description and semantic path must be non-empty strings")
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
 
@@ -45,6 +42,16 @@ class InvariantObservation:
     target_value: Any = None
     rationale: str = ""
     evidence_ref: str | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.invariant_id, str) or not self.invariant_id.strip():
+            raise ValueError("observation invariant ID must be a non-empty string")
+        if not isinstance(self.status, InvariantStatus):
+            raise ValueError("observation status must be an InvariantStatus value")
+        if not isinstance(self.rationale, str):
+            raise ValueError("observation rationale must be a string")
+        if self.evidence_ref is not None and not isinstance(self.evidence_ref, str):
+            raise ValueError("observation evidence_ref must be a string or None")
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,6 +172,10 @@ class ProvenanceRecord:
         content = asdict(self)
         content.pop("record_digest")
         return content
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the complete JSON-serializable provenance record."""
+        return asdict(self)
 
 
 def build_provenance_record(
