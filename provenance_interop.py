@@ -75,12 +75,12 @@ def export_provenance_jsonld(
                 {
                     "@id": input_id,
                     "@type": ["prov:Entity"],
-                    "prov:label": _literal("Input identified by SHA-256 digest"),
+                    "prov:label": _literal("Content identified by SHA-256 digest"),
                 },
                 {
                     "@id": output_id,
                     "@type": ["prov:Entity"],
-                    "prov:label": _literal("Output identified by SHA-256 digest"),
+                    "prov:label": _literal("Content identified by SHA-256 digest"),
                     "wasGeneratedBy": [activity_id],
                 },
                 {
