@@ -22,7 +22,7 @@ jobs:
       - name: Run lint
         run: python -m ruff check --ignore E501 semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py semantic_paths.py semantic_validation.py semantic_reconciliation.py canonicalization.py trust_store.py provenance_graph.py annotation.py synthetic_cases.py sap_contract.py replication_preflight.py tests
       - name: Run tests with coverage
-        run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=semantic_paths --cov=semantic_validation --cov=semantic_reconciliation --cov=canonicalization --cov=trust_store --cov=provenance_graph --cov=annotation --cov=synthetic_cases --cov=sap_contract --cov=replication_preflight --cov-report=term-missing -q
+        run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=semantic_paths --cov=semantic_validation --cov=semantic_reconciliation --cov=canonicalization --cov=trust_store --cov=provenance_graph --cov=annotation --cov=synthetic_cases --cov=sap_contract --cov=replication_preflight --cov=openalex_acquisition --cov-report=term-missing -q
       - name: Validate all JSON schemas
         run: |
           python - <<'PY'
