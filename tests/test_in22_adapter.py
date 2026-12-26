@@ -4,7 +4,7 @@ import pytest
 
 from in22_adapter import (
     IN22_CITATION,
-    IN22_SOURCE_ID,
+    IN22_SOURCE_IDS,
     In22Dataset,
     normalize_in22_record,
     normalize_in22_records,
@@ -40,7 +40,7 @@ def test_normalize_gen_paired_dravidian_record():
     assert record.num_words == 5
     assert record.bucket == "1 - 5"
     assert record.source_reference() == {
-        "source_id": IN22_SOURCE_ID,
+        "source_id": IN22_SOURCE_IDS[In22Dataset.GEN],
         "record_id": record.record_id,
         "citation": IN22_CITATION,
     }
