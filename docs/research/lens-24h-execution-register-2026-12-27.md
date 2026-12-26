@@ -93,7 +93,30 @@ Neither IN22 translation alignment nor OpenAlex scholarly metadata automatically
 
 All H1–H4 remain untested under the current confirmatory programme at this baseline. Historical SCI-10 fixture results are bounded prior engineering/evaluation evidence and must not be silently promoted into confirmatory support for H1–H4. Do not infer support from CI, synthetic fixtures, graph projections, or cryptographic unit tests.
 
-## 7. Historical SCI-10 / SCI-12 evidence reconciliation
+## 7. B0–B5 adapter and orchestration inventory
+
+This inventory is based on source inspection of the PR #11 integration candidate. A manifest validator is not an execution adapter, and reusable primitives are not an end-to-end condition implementation.
+
+| Condition | Intended treatment | Existing implementation | Gap / readiness |
+|---|---|---|---|
+| B0 | Direct/deterministic reference condition | No dedicated B0 execution adapter or runner identified in PR #11 | NOT IMPLEMENTED as a reproducible condition; the direct transformation semantics and output contract must be specified before implementation |
+| B1 | Ollama-mediated direct transformation | ollama_adapter.py provides one non-streaming /api/chat call, explicit generation options, request/response/output digests, no retries/fallbacks and injectable transport | ADAPTER IMPLEMENTED; local model/runtime identity, immutable model digest, prompt freeze and end-to-end run manifest still required |
+| B2 | Semantic/ontology-mediated comparator | condition_contract.py validates ontology ID/version, mapping-rule digest and adapter identity fields | CONTRACT ONLY; no ontology, mapping rules or executable adapter selected |
+| B3 | B1 plus LENS semantic contract, invariant validation and reconciliation | semantic representation schemas, semantic_extraction.py, semantic_paths.py, semantic_validation.py, semantic_reconciliation.py and B1 Ollama adapter | PRIMITIVES IMPLEMENTED; end-to-end B3 orchestration, isolated inputs and complete run evidence remain outstanding |
+| B4 | B3 plus conventional cryptographic integrity/provenance | canonicalization.py, semantic_provenance.py, semantic_provenance_crypto.py, trust_store.py and provenance_graph.py | PRIMITIVES IMPLEMENTED; end-to-end B4 wrapper, key-identity authority, trust-store admission and condition-level continuity evidence remain outstanding |
+| B5 | B4 plus DLT | No core DLT execution implementation in this PR set | DEFERRED / OPTIONAL; do not promote into core confirmatory scope without separate approval |
+
+### Required engineering sequence
+
+1. Specify B0's actual direct transformation semantics and deterministic reference behavior; do not infer it from B1.
+2. Freeze the B1 model/runtime/prompt identity and capture actual local execution metadata.
+3. Select B2 ontology and mapping authority only if B2 remains in the approved design; otherwise record it as diagnostic/unimplemented.
+4. Implement B3 orchestration using the same B1 model/input/task controls, with explicit LENS intervention and no access to ground truth.
+5. Implement B4 orchestration with signed provenance, key identity/trust evidence and tamper tests.
+6. Add one condition-level integration test per implemented condition, while keeping all such tests synthetic until the required gates are authorized.
+7. Keep B5 outside the core release unless the DLT extension is separately activated under its own gate and scope.
+
+## 8. Historical SCI-10 / SCI-12 evidence reconciliation
 
 The wider LENS project has prior evidence and governance artifacts outside the current semantic-provenance repository. They must be retained in the dissertation evidence lineage rather than erased, but they must not be conflated with the new repository's implementation or with confirmatory H1–H4 results.
 
@@ -123,7 +146,7 @@ The DSRM G1–G8 programme gates remain a separate sequence. A crosswalk must ma
 
 Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register/master-architecture precedence decision to the central traceability matrix. Until this is done, classify historical results as bounded prior evidence, SCI-12 as governance-blocked, and current PR #11/#12 as engineering candidates only.
 
-## 8. 24-hour delivery acceptance
+## 9. 24-hour delivery acceptance
 
 ### Engineering release candidate
 - PR #11 review issues resolved or explicitly documented.
@@ -148,7 +171,7 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 - Chapters 5–6 contain no invented empirical conclusions; unresolved claims remain placeholders or limitations.
 - Claim-to-evidence register links every empirical statement to an authorized run and approved analysis.
 
-## 9. Evidence and decision log
+## 10. Evidence and decision log
 
 | Date | Event | Evidence |
 |---|---|---|
@@ -163,7 +186,7 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 | 2026-12-27 | PR #13 updated to reflect reviewed November 2026 proposal and conditional Dravidian scope; CI passed | Head commit c13027dfb4fbdbdee0f2f449d7781d2715f52d92; run 52009473069 successful |
 | 2026-12-27 | PR #12 code review findings addressed; latest complete KG CI passed | PR #12 head 28f4bdd688814a4a686a256a49e96f265bbe37c2; 64 tests / 92% aggregate coverage |
 
-## 10. Release decision
+## 11. Release decision
 
 **Current decision: DEVELOPMENT / INTEGRATION CANDIDATE ONLY.**
 
