@@ -28,9 +28,9 @@ The approved proposal defines six conditions:
 | Condition | Definition | Role |
 |---|---|---|
 | B0 | Direct transformation | Reference/diagnostic |
-| B1 | Ollama-mediated direct transformation | Baseline for H1/H2 |
+| B1 | Ollama-mediated direct transformation | Baseline for H1/H2; `ollama_adapter.py` implemented, local runtime and model digest verification pending |
 | B2 | Semantic/ontological mediation | Diagnostic/supporting comparator |
-| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1/H2 |
+| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1/H2; end-to-end orchestration and matched-run validation pending |
 | B4 | B3 plus conventional integrity and provenance | Comparison for H4 |
 | B5 | B4 plus DLT | Optional/deferred; outside core confirmatory design |
 
