@@ -48,6 +48,12 @@ The runner executes sequentially in case-ID order, rejects duplicate IDs and con
 
 Synthetic tests cover stable dataset digests, content tampering, experiment manifest tampering, deterministic case ordering, ground-truth separation at the callback boundary, failed-case accounting and missing predictions. All RQ3 JSON schemas are checked as Draft 2020-12 schemas.
 
+## IN22 candidate adapter increment
+
+`in22_adapter.py` normalizes already-acquired IN22-Gen and IN22-Conv rows into a version-pinned, language-configured record contract. It retains source identifiers, domains and conversation grouping, produces the source-register citation reference, rejects missing paired-language fields and duplicate record IDs, and detects partition leakage across aligned source sentences or conversation `doc_id` groups. The adapter performs no network access, downloads no gated files, creates no semantic ground truth, assigns no experiment split and does not authorize execution. Its tests use synthetic fixtures only.
+
+The IN22 dataset remains a candidate and is not admitted. The current institutional ethics/privacy assessment does not yet cover IN22; update the institutional determination and verify the Hugging Face access conditions before any download or annotation.
+
 ## Remaining RQ3 work
 
 - Licensed dataset acquisition and source-level licence review.
