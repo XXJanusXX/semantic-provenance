@@ -17,7 +17,6 @@ from sap_contract import (
     freeze_sap_plan,
     run_sap_analysis,
 )
-
 from semantic_paths import parse_semantic_path, resolve_semantic_path
 from semantic_provenance import InvariantStatus, build_provenance_record, sha256_digest
 from semantic_provenance_crypto import generate_ed25519_keypair, sign_provenance_record
