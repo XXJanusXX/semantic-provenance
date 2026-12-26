@@ -143,3 +143,22 @@ def test_assertion_ledger_export_rejects_duplicate_assertion_introduction():
     _, event = _event()
     with pytest.raises(ValueError, match="introduced once"):
         export_assertion_ledger_jsonld([event, event], [_locator()])
+
+
+def test_assertion_ledger_export_rejects_tampered_event():
+    from dataclasses import replace
+
+    _, event = _event()
+    tampered = replace(event, rationale="rewritten")
+    with pytest.raises(ValueError, match="invalid temporal assertion ledger"):
+        export_assertion_ledger_jsonld([tampered], [_locator()])
+
+
+def test_assertion_ledger_export_rejects_tampered_assertion():
+    from dataclasses import replace
+
+    assertion, event = _event()
+    tampered_assertion = replace(assertion, object="rewritten")
+    tampered_event = replace(event, assertion=tampered_assertion)
+    with pytest.raises(ValueError, match="invalid semantic assertion"):
+        export_assertion_ledger_jsonld([tampered_event], [_locator()])
