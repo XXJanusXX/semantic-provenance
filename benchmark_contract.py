@@ -360,8 +360,18 @@ def run_benchmark(
     run_id: str,
     source_register: Mapping[str, Any],
 ) -> BenchmarkRun:
-    """Run sequentially in case-ID order; ground truth is withheld from evaluator."""
+    """Run development/validation fixtures only; held-out execution is prohibited.
+
+    This generic contract runner has no institutional authorization verifier and
+    must never be used for held-out or confirmatory cases. A separately reviewed
+    authorized execution pathway is required before those cases can run.
+    """
     _require_non_empty(run_id, "run_id")
+    if any(case.split is BenchmarkSplit.HELD_OUT for case in cases):
+        raise PermissionError(
+            "generic benchmark runner is development-only; HELD_OUT execution "
+            "requires a separately authorized execution pathway"
+        )
     if not verify_dataset_manifest(cases, dataset_manifest, source_register):
         raise ValueError("benchmark cases do not match the dataset manifest digest")
     if not verify_experiment_manifest(experiment_manifest):
