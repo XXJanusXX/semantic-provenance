@@ -23,3 +23,12 @@ The digest is reported by the local Ollama service. This probe establishes what 
 ## Validation boundary
 
 The accompanying tests use synthetic HTTP responses and exercise exact-match, duplicate, absent, malformed-digest, invalid-size and alias rejection. They are software tests only. They do not call a live Ollama service, acquire data, execute a LENS condition, or generate research observations.
+
+
+## Manifest binding update
+
+The adapter now accepts an `OllamaModelIdentity` resolved by the read-only identity probe. When supplied, it verifies that the resolved model name matches the adapter's requested model and carries the digest and full identity evidence into each `OllamaTransformResult`. The result also retains the generation parameters used for that call.
+
+`ollama_condition_manifest.build_model_condition_fields()` binds that identity and call evidence to the B1/B3 model-specific manifest fields. It rejects a mismatched model tag, response model, digest, or missing identity evidence. This helper does not build the complete execution manifest; common fields and B3 semantic-contract fields remain supplied by the caller and validated by `condition_contract.validate_condition_manifest()`.
+
+Regression tests cover both B1 and B3 field construction and mismatch rejection. All such tests are synthetic software verification only.
