@@ -130,6 +130,9 @@ def export_assertion_ledger_jsonld(
     locator_by_id = {item.locator_id: item for item in evidence_locators}
     if len(locator_by_id) != len(evidence_locators):
         raise ValueError("evidence locator IDs must be unique")
+    assertion_ids = [event.assertion.assertion_id for event in events]
+    if len(assertion_ids) != len(set(assertion_ids)):
+        raise ValueError("each assertion must be introduced once in an exported ledger")
     ledger_report = verify_temporal_ledger(events)
     if not ledger_report.valid:
         raise ValueError(f"invalid temporal assertion ledger: {ledger_report.errors}")
