@@ -53,7 +53,7 @@ _UNIT_FACTORS: dict[str, tuple[str, float]] = {
 _INVERSE_OPERATORS = {"EQ": "NE", "NE": "EQ", "LT": "GTE", "LTE": "GT", "GT": "LTE", "GTE": "LT"}
 
 
-def _by_id(value: Any, collection: str) -> dict[str, Mapping[str, Any]]:
+def _by_id(value: Any) -> dict[str, Mapping[str, Any]]:
     if not isinstance(value, list):
         return {}
     result: dict[str, Mapping[str, Any]] = {}
@@ -111,7 +111,7 @@ def reconcile_semantic_records(source: Mapping[str, Any], target: Mapping[str, A
     collections = ("entities", "relations", "attributes", "constraints", "events", "temporal", "modality", "polarity", "quantities")
     changes: list[SemanticChange] = []
     for collection in collections:
-        left, right = _by_id(source.get(collection), collection), _by_id(target.get(collection), collection)
+        left, right = _by_id(source.get(collection)), _by_id(target.get(collection))
         for item_id in sorted(set(left) | set(right)):
             before, after = left.get(item_id), right.get(item_id)
             if before is None:
