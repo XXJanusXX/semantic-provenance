@@ -108,7 +108,7 @@ def freeze_sap_plan(
     approval_reference: str,
     frozen_at: str,
 ) -> StatisticalAnalysisPlan:
-    """Freeze only when an external protocol/SAP approval reference is supplied."""
+    """Freeze the declared SAP payload; this does not authenticate approval.\n\n    ``approval_reference`` is a traceability pointer only. The referenced\n    institutional/protocol-owner decision and execution authorization must be\n    independently verified by the controlled release workflow.\n    """
     if plan.status is not SAPStatus.DRAFT:
         raise ValueError("only a DRAFT SAP can be frozen")
     if not approval_reference.strip() or not frozen_at.strip():
@@ -131,6 +131,7 @@ def freeze_sap_plan(
 
 
 def verify_frozen_sap_plan(plan: StatisticalAnalysisPlan) -> bool:
+    """Verify payload integrity and declared freeze fields, not approval authenticity."""
     if (
         plan.status is not SAPStatus.FROZEN
         or not plan.approval_reference
