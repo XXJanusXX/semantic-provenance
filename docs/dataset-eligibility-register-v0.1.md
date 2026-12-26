@@ -6,7 +6,8 @@
 
 | Candidate | Proposed role | Source-level license assessment | Decision |
 |---|---|---|---|
-| OpenAlex standard API / standard snapshot | Supplementary scholarly-metadata source for source-record fidelity and reproducibility tooling | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Preferred candidate; conditional admission only |
+| AI4Bharat IN22-Gen / IN22-Conv | Primary Dravidian-language parallel evaluation candidate (Tamil, Telugu, Kannada, Malayalam configurations) | Dataset cards state CC-BY-4.0; Hugging Face access is gated by acceptance of access conditions and sharing account information. | Preferred primary candidate for review; conditional admission only |
+| OpenAlex standard API / standard snapshot | Supplementary scholarly-metadata source for source-record fidelity and reproducibility tooling | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Supplementary candidate; conditional admission only |
 | Crossref bibliographic metadata | Secondary source / cross-check | Crossref states that most bibliographic metadata is reusable without restriction and Crossref-generated data is CC0. Abstracts retain publisher/author copyright. | Secondary candidate; exclude abstracts unless separately cleared |
 | Semantic Scholar Open Research Corpus (S2ORC) | Not selected | S2ORC is distributed under ODC-By 1.0, which introduces attribution and database-right obligations. | Defer; assess only if needed |
 
@@ -27,6 +28,20 @@ Proposed scope:
 - Exclude the legacy MAG-format snapshot; this assessment applies only to standard OpenAlex API / standard snapshot data.
 
 The proposed filter, sample size and field selection are design parameters, not a frozen sampling plan. The selected fields deliberately exclude authorships, author names, ORCIDs and institutional affiliations. Validate current API schema, filter syntax, selection behavior, rate limits and returned field availability before acquisition.
+
+## IN22 Dravidian-language benchmark candidate
+
+The preferred primary candidate for the approved proposal's Dravidian-language emphasis is the AI4Bharat IN22 evaluation suite:
+
+- **IN22-Gen:** 1,024 aligned sentences across 22 Indic languages and 506 translation directions, drawn from Wikipedia and web sources across multiple domains.
+- **IN22-Conv:** 1,503 conversational sentences across 22 Indic languages and 506 directions, with conversation/document identifiers, sentence order, speaker and turn metadata.
+- Candidate Dravidian configurations: Kannada (`kan_Knda`), Malayalam (`mal_Mlym`), Tamil (`tam_Taml`) and Telugu (`tel_Telu`), paired with English or other approved language configurations where justified.
+- The Hugging Face dataset cards state CC-BY-4.0. They also require acceptance of access conditions and sharing Hugging Face account information before file access. Treat that access condition as a separate gate; do not download until institutional review and authorization are recorded.
+- IN22 is a translation evaluation resource, not pre-adjudicated ground truth for LENS semantic invariants. Selected cases still require an approved codebook and independent annotations/adjudication.
+- Preserve all aligned translations of the same source sentence in one partition. For IN22-Conv, keep every turn from a `doc_id` in the same partition to prevent conversation leakage.
+- The initial candidate does not cover every Dravidian language (for example, Tulu) and does not by itself establish enterprise generalisability.
+
+Official dataset cards: [IN22-Gen](https://huggingface.co/datasets/ai4bharat/IN22-Gen) and [IN22-Conv](https://huggingface.co/datasets/ai4bharat/IN22-Conv). Source documentation: [AI4Bharat IndicTrans2](https://github.com/AI4Bharat/IndicTrans2). Accessed 2026-12-27. Record exact revision and file digests at admission.
 
 ## Crossref secondary-source scope
 
@@ -94,4 +109,4 @@ Important distinction: the CC0 statement applies to OpenAlex's own data release.
 - Crossref metadata licensing: https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/
 - S2ORC license statement: https://github.com/allenai/s2orc
 
-**Scope rule:** OpenAlex may support bounded scholarly-metadata transformation and provenance demonstrations only. The primary benchmark portfolio must separately operationalise the approved proposal's Dravidian-language emphasis and relevant semantic-transformation tasks. **Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
+**Scope rule:** IN22-Gen/IN22-Conv are the primary Dravidian-language dataset candidates, subject to institutional review, access conditions, annotation and admission. OpenAlex may support bounded supplementary scholarly-metadata transformation and provenance demonstrations only. Enterprise-style synthetic/anonymized cases remain a separate supporting layer and cannot be inferred from IN22 results. **Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
