@@ -110,7 +110,7 @@ def test_runner_sorts_cases_and_keeps_ground_truth_out_of_evaluator_arguments():
 
 
 def test_runner_records_failed_cases_instead_of_silently_dropping_them():
-    cases = [_case("CASE-001"), _case("CASE-002")]
+    cases = [_case("CASE-001"), _case("CASE-002", source_value=20)]
     dataset, experiment = _manifests(cases)
 
     def evaluator(source, transformed):
