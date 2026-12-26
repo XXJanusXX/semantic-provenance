@@ -29,7 +29,9 @@ class InvariantDefinition:
     def __post_init__(self) -> None:
         fields = (self.invariant_id, self.description, self.semantic_path)
         if not all(isinstance(value, str) and value.strip() for value in fields):
-            raise ValueError("invariant ID, description and semantic path must be non-empty strings")
+            raise ValueError(
+                "invariant ID, description and semantic path must be non-empty strings"
+            )
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
 
