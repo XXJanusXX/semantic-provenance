@@ -4,19 +4,21 @@
 **Status:** Draft evidence ledger; not a scientific analysis, SAP approval, ethics determination, or authorization to execute experiments.  
 **Purpose:** Establish an auditable boundary between historical bounded evidence, engineering verification, and the still-unexecuted confirmatory programme.
 
-## 1. Controlling research architecture
+## 1. Research architecture and unresolved crosswalk
 
-The investigator-designated controlling November 2026 proposal and the current public repository architecture use three research questions and four hypotheses:
+The source record contains two materially different research architectures:
 
-- RQ1: semantic preservation.
-- RQ2: cryptographic provenance and integrity.
-- RQ3: reproducible empirical evaluation.
-- H1 (primary): B3 versus B1 semantic fidelity.
-- H2 (secondary): B3 versus B1 reconciliation failure.
-- H3 (secondary): invariant detection on independent positive semantic-loss cases.
-- H4 (secondary): B4 versus B3 provenance continuity.
+- Historical dissertation architecture: six research questions and five hypotheses.
+- Current public repository mapping: three research questions and four hypotheses:
+  - RQ1: semantic preservation.
+  - RQ2: cryptographic provenance and integrity.
+  - RQ3: reproducible empirical evaluation.
+  - H1 (primary): B3 versus B1 semantic fidelity.
+  - H2 (secondary): B3 versus B1 reconciliation failure.
+  - H3 (secondary): invariant detection on independent positive semantic-loss cases.
+  - H4 (secondary): B4 versus B3 provenance continuity.
 
-RQ3 is methodological and has no separate confirmatory hypothesis. Older six-RQ/five-H or eight-RQ/four-H materials remain legacy drafts unless formally amended. The proposal approval/reference record and its exact approval provenance must still be indexed in the central evidence register. This document does not amend the proposal or protocol.
+These architectures are not treated as equivalent or silently reconciled in this ledger. The controlling proposal/version, supervisor or protocol-owner decision, approval provenance, and an explicit old-to-new RQ/hypothesis crosswalk must be indexed before the dissertation architecture is frozen. Until that governance record exists, use the three-RQ/four-hypothesis mapping only as the current public-repository mapping, not as proof that the historical dissertation architecture has been formally superseded. RQ3 is methodological in that public mapping and has no separate confirmatory hypothesis. This document does not amend the proposal, protocol, RQs or hypotheses.
 
 ## 2. Evidence classification rules
 
@@ -72,15 +74,9 @@ Required source bundle: case inventory, raw paired outputs, endpoint definition,
 
 ### 3.3 SCI-13 boundary evaluation
 
-| Boundary class | Current recorded outcome |
-|---|---|
-| A | Inconclusive |
-| B | Confirmed |
-| C | Confirmed |
-| D | Inconclusive |
-| E | Confirmed |
+The source fixture contains seven cases (B1–B7), with 7/7 recorded endpoint agreements and zero mismatches in the bounded execution record. The reconciliation classifies boundary families B (intermediate semantic loss), C (round-trip limitation), and E (integrity/semantic-equivalence distinction) as confirmed within this fixture. Families A (observation-insufficiency completeness) and D (strong scalar masking) remain inconclusive.
 
-This is bounded diagnostic evidence. The case inventory, operational class definitions, decision thresholds, raw outputs and adjudication basis must be linked before stronger claims are made. Inconclusive classes must remain visible and must not be recoded as negative or positive.
+These are boundary-family outcomes, not a five-case inventory. This is bounded diagnostic evidence only; it does not establish universal semantic equivalence, invariant completeness, observation sufficiency or scalar-metric validity. The source manifest records partial pre-registration evidence and pending measurement-provenance review. Preserve the distinction between the manifest execution commit and the separately cited reconciliation/package commit.
 
 ## 4. Engineering and provenance evidence — separate from experiment outcomes
 
