@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from typing import Any, Protocol
@@ -15,6 +16,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
+from ollama_model_identity import OllamaModelIdentity
 from semantic_provenance import sha256_digest
 
 
@@ -52,6 +54,12 @@ class UrllibJSONTransport:
 class OllamaTransformResult:
     model_requested: str
     model_returned: str
+    model_digest: str | None
+    model_identity_evidence: Mapping[str, Any] | None
+    seed: int
+    temperature: float
+    top_p: float
+    num_predict: int
     endpoint: str
     created_at: str | None
     content: str
@@ -88,6 +96,7 @@ class OllamaChatAdapter:
         timeout: float = 120.0,
         keep_alive: str | int = "5m",
         transport: JSONTransport | None = None,
+        model_identity: OllamaModelIdentity | None = None,
     ) -> None:
         if not isinstance(model, str) or not model.strip():
             raise ValueError("model must be a non-empty string")
@@ -107,6 +116,14 @@ class OllamaChatAdapter:
             raise ValueError("keep_alive must be a string or integer")
 
         self.model = model.strip()
+        if model_identity is not None:
+            if not isinstance(model_identity, OllamaModelIdentity):
+                raise TypeError("model_identity must be an OllamaModelIdentity")
+            if model_identity.resolved_model != self.model:
+                raise ValueError("model identity does not match the requested model")
+            if not re.fullmatch(r"[0-9a-f]{64}", model_identity.model_digest):
+                raise ValueError("model identity must contain a lowercase SHA-256 digest")
+        self.model_identity = model_identity
         self.base_url = base_url.rstrip("/") + "/"
         self.seed = seed
         self.temperature = float(temperature)
@@ -195,6 +212,12 @@ class OllamaChatAdapter:
         return OllamaTransformResult(
             model_requested=self.model,
             model_returned=model_returned,
+            model_digest=self.model_identity.model_digest if self.model_identity else None,
+            model_identity_evidence=self.model_identity.to_evidence_dict() if self.model_identity else None,
+            seed=self.seed,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            num_predict=self.num_predict,
             endpoint=self.endpoint,
             created_at=response.get("created_at") if isinstance(response.get("created_at"), str) else None,
             content=content,
