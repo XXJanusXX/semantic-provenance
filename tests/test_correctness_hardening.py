@@ -1,5 +1,6 @@
 import math
 from dataclasses import replace
+from datetime import UTC, datetime
 
 import pytest
 
@@ -20,8 +21,6 @@ from sap_contract import (
     freeze_sap_plan,
     run_sap_analysis,
 )
-from datetime import UTC, datetime
-
 from trust_store import KeyLifecycleStatus, change_key_status, create_trust_store
 
 
