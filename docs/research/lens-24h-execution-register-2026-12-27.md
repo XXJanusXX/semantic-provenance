@@ -206,3 +206,19 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 The investigator's execution authorization is recorded for bounded implementation and development validation. It does not authorize dataset acquisition, participant recruitment, pilot, confirmatory execution, statistical unblinding or public scientific claims. Each such action requires its own documented approval and gate evidence.
 
 **24-hour target:** deliver an integrated, CI-verified engineering release candidate and a complete, auditable map of any remaining externally controlled research dependencies. If external decisions or independent human work do not occur within the window, report those gates as blocked rather than claiming total research completion.
+
+## 12. Methodological control — DSRM is the approved methodology
+
+The investigator has expressly reaffirmed that Design Science Research Methodology (DSRM) is the approved overarching research methodology specified in the proposal. All programme planning, artifact development, demonstration, evaluation, evidence capture, iteration and communication must therefore be organized and reported strictly under the proposal's DSRM structure. Do not substitute an alternative methodology, relabel the work as a different research design, or treat implementation activity as a substitute for a DSRM phase deliverable.
+
+Operational rules:
+
+1. The proposal's DSRM phases and DSRM programme gates G1–G8 are the controlling methodology-level sequence for this programme. Preserve the proposal's exact phase names, ordering, definitions and acceptance criteria in the authoritative crosswalk; do not invent or rename phases.
+2. Every work package, commit, artifact, demonstration, evaluation, finding and thesis claim must map to its relevant DSRM phase/gate, with explicit inputs, outputs, evidence, acceptance status and unresolved dependencies.
+3. DSRM gate completion requires the evidence specified by that gate. A code commit, passing CI, manifest digest, synthetic fixture, investigator declaration or self-authored checklist cannot independently satisfy institutional approval, independent review, dataset admission, SAP freeze or other externally controlled criteria.
+4. DSRM G1–G8 remain distinct from CH1–CH6 dissertation chapter gates and LENS-G0–G20 technical/governance gates. Maintain a crosswalk between the systems; do not collapse, renumber, or allow one system's completion to imply another's.
+5. The DSRM sequence governs the research lifecycle. Engineering tasks may proceed in parallel only where they do not bypass a DSRM prerequisite or contaminate later evaluation (for example, synthetic development tests, adapter engineering, documentation and reproducibility tooling).
+6. Demonstration, pilot, evaluation and confirmatory execution must be classified using the proposal's DSRM definitions. Do not describe development tests as formal evaluation or claim scientific validation from engineering verification.
+7. If a DSRM phase/gate is blocked by an external decision or missing independent evidence, record the blocker and continue only with work permitted before that gate. Never infer approval or phase completion from schedule pressure.
+
+**Immediate control action:** establish a proposal-verbatim DSRM phase/gate crosswalk and make it the parent index for the sprint register, experiment portfolio, B0–B5 implementation, chapter traceability and evidence ledger. The exact proposal wording must be transcribed from the controlling proposal before phase labels or acceptance criteria are embedded in code or governance schemas.
