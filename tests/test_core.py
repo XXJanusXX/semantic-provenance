@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import json
 from dataclasses import replace
+from pathlib import Path
 from datetime import UTC, datetime
 
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker
 
 from semantic_provenance import (
     InvariantDefinition,
@@ -53,6 +56,13 @@ def test_invariant_evaluation_accounts_for_unknown_and_not_applicable():
     assert report.semantic_fidelity == 0.5
     assert report.semantic_loss == 0.5
     assert report.has_material_failure
+
+
+def test_invariant_contracts_reject_invalid_types():
+    with pytest.raises(ValueError, match="non-empty strings"):
+        InvariantDefinition(None, "Description", "$.path")
+    with pytest.raises(ValueError, match="InvariantStatus"):
+        InvariantObservation("INV-01", "PASS")
 
 
 def test_missing_observations_produce_undefined_metrics_not_zero():
@@ -114,6 +124,23 @@ def test_provenance_chain_detects_tampering_and_reordering():
 
 def test_empty_provenance_chain_fails_closed():
     assert verify_provenance_chain([]) == ["CHAIN_EMPTY"]
+
+
+def test_provenance_record_serialization_matches_schema():
+    record = build_provenance_record(
+        record_id="REC-SCHEMA",
+        activity="validate",
+        input_value={"text": "source"},
+        output_value={"text": "target"},
+        agent="test-agent",
+        created_at=datetime(2026, 1, 1, tzinfo=UTC),
+    )
+    schema_path = (
+        Path(__file__).parents[1] / "schemas" / "semantic-provenance-record.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    validator.validate(record.to_dict())
 
 
 def test_provenance_chain_detects_broken_data_flow_continuity():
