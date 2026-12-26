@@ -32,7 +32,9 @@ class InvariantDefinition:
             isinstance(value, str) and value.strip()
             for value in (self.invariant_id, self.description, self.semantic_path)
         ):
-            raise ValueError("invariant ID, description and semantic path must be non-empty strings")
+            raise ValueError(
+                "invariant ID, description and semantic path must be non-empty strings"
+            )
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
 
