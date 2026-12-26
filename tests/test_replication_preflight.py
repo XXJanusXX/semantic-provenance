@@ -24,12 +24,29 @@ def _write_hashed(path: Path, payload: dict, key: str) -> dict:
 
 
 def _fixtures(tmp_path: Path) -> tuple[Path, Path]:
+    source_register = {
+        "schema_version": "0.1.0",
+        "sources": [{
+            "source_id": "SYNTHETIC_FIXTURES",
+            "citation": "Synthetic fixtures generated for preflight tests.",
+            "status": "synthetic-fixture",
+        }],
+    }
+    (tmp_path / "source-register.json").write_text(
+        json.dumps(source_register), encoding="utf-8"
+    )
     dataset_payload = {
         "schema_version": "0.1.0",
         "dataset_id": "synthetic-dataset",
         "dataset_version": "1.0.0",
         "license_id": "CC-BY-4.0",
-        "source_citations": [],
+        "source_citations": ["Synthetic fixtures generated for preflight tests."],
+        "source_references": [{
+            "source_id": "SYNTHETIC_FIXTURES",
+            "record_id": "synthetic://preflight/case-1",
+            "citation": "Synthetic fixtures generated for preflight tests.",
+        }],
+        "source_registry_digest": sha256_digest(source_register),
         "case_ids": ["synthetic-case-1"],
         "case_digests": [["synthetic-case-1", "a" * 64]],
     }
@@ -91,6 +108,7 @@ def _verify(root: Path, lock: Path, **overrides):
         "environment_lock": lock,
         "container_image": IMAGE,
         "current_revision": REVISION,
+        "source_register": root / "source-register.json",
     }
     arguments.update(overrides)
     return verify_replication_inputs(**arguments)
@@ -271,3 +289,14 @@ def test_committed_lock_check_requires_git_repository(
     monkeypatch.chdir(root)
     with pytest.raises(ValueError, match="requires a Git repository"):
         _verify(root, lock, require_committed_lock=True)
+
+
+
+def test_replication_preflight_rejects_unregistered_or_changed_source_register(tmp_path: Path) -> None:
+    root, lock = _fixtures(tmp_path)
+    register_path = root / "source-register.json"
+    register = json.loads(register_path.read_text(encoding="utf-8"))
+    register["sources"][0]["source_id"] = "CHANGED_SOURCE"
+    register_path.write_text(json.dumps(register), encoding="utf-8")
+    with pytest.raises(ValueError, match="source register digest"):
+        _verify(root, lock)
