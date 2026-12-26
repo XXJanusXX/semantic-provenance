@@ -1,6 +1,7 @@
 """Typed, fail-closed semantic path parsing and resolution."""
 from __future__ import annotations
 
+import ast
 import json
 import re
 from collections.abc import Mapping
@@ -58,9 +59,7 @@ def parse_semantic_path(path: str) -> tuple[str | int, ...]:
                     raise SemanticPathError("unterminated quoted property")
                 literal = path[start : i + 1]
                 try:
-                    value = json.loads(literal) if quote == '"' else bytes(
-                        literal[1:-1], "utf-8"
-                    ).decode("unicode_escape")
+                    value = json.loads(literal) if quote == '"' else ast.literal_eval(literal)
                 except (ValueError, UnicodeDecodeError) as exc:
                     raise SemanticPathError("invalid quoted property") from exc
                 if not isinstance(value, str):
