@@ -104,9 +104,9 @@ The experiment portfolio and its gates are governed by the supplied *LENS DSRM T
 | Condition | Intended role | Minimum execution artefact | Current readiness |
 |---|---|---|---|
 | B0 | Direct transformation reference/diagnostic condition; not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
-| B1 | Ollama-mediated direct transformation baseline | Model/version, prompt/task, schema, runtime, seed/order, outputs, errors and resource use | Adapter/runtime execution capability requires inventory and reproducibility proof |
+| B1 | Ollama-mediated direct transformation baseline | Model/version and immutable model digest, prompt/task, schema, runtime, seed/options, outputs, errors and resource use | `ollama_adapter.py` implemented with injected-transport tests; local Ollama runtime, model digest and governed execution remain unverified |
 | B2 | Semantic/ontology-mediated comparator | Named ontology/version, mapping rules, adapter, failure policy and outputs | Availability/maturity not established; optional comparator |
-| B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Semantic contracts/evaluator exist; end-to-end governed condition execution not established |
+| B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Ollama adapter and semantic contracts/validator exist; end-to-end orchestration and matched condition execution not established |
 | B4 | B3 plus conventional provenance/integrity | B3 artefacts plus canonicalization profile, digest/signature, key/trust metadata and provenance verification | Crypto/provenance primitives exist; end-to-end condition execution not established |
 | B5 | B4 plus DLT | Ledger/network configuration, contract version, transaction/finality evidence and B4-matched workload | Deferred; outside core confirmatory scope |
 
@@ -117,6 +117,7 @@ B1/B3 comparisons must hold model version, task, input, schema, environment and 
 | Research component | Repository artefacts | Engineering position | Scientific evidence still needed |
 |---|---|---|---|
 | Semantic representation | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_extraction.py`; `semantic_paths.py` | Versioned contracts and deterministic adapter foundations | Registry/codebook approval; adapter performance against independent labels |
+| Ollama transformation | `ollama_adapter.py`; `docs/implementation/ollama-adapter-v0.1.md` | Non-streaming B1 model-call adapter; reusable model-call component for B3 | Live runtime/model-digest verification; B1/B3 orchestration; frozen prompt and environment; authorized execution |
 | Semantic validation/reconciliation | `semantic_validation.py`; `semantic_reconciliation.py` | Taxonomy and validation logic implemented in PR #11 candidate | Independent correctness audit; E1–E3 outcomes |
 | Canonicalization/content addressing | `canonicalization.py` | Legacy profile plus explicit JCS API and SHA-256 support | Frozen profile in manifests; cross-language/interoperability evidence for evaluated versions |
 | Signatures/trust | `semantic_provenance_crypto.py`; `trust_store.py` | Ed25519 and caller-managed in-memory lifecycle primitive | Key-to-identity assumptions; durable trust architecture if claimed; E4 end-to-end verification |
