@@ -70,6 +70,7 @@ def test_normalize_conv_uses_doc_id_as_leakage_group():
     assert record.leakage_group_id.endswith(":42")
     assert record.topic == "Travel"
     assert record.turn == "2"
+    assert record.source_reference()["source_id"] == IN22_SOURCE_IDS[In22Dataset.CONV]
 
 
 def test_single_language_sentence_field_is_supported():
