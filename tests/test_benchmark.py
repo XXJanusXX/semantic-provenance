@@ -33,32 +33,6 @@ def _source_register():
     register = json.loads(
         (ROOT / "research" / "source-register.json").read_text(encoding="utf-8")
     )
-    register["sources"].append(
-        {
-            "source_id": "SYNTHETIC_FIXTURES",
-            "source_type": "synthetic",
-            "title": "Semantic Provenance synthetic benchmark fixtures",
-            "creator": "Semantic Provenance research project",
-            "publisher": "Semantic Provenance",
-            "publication_date": None,
-            "version": "0.1.0",
-            "doi": None,
-            "url": "https://github.com/XXJanusXX/semantic-provenance",
-            "api_endpoint": None,
-            "query_parameters": None,
-            "accessed_on": "2026-12-26",
-            "license": {
-                "identifier": "Apache-2.0",
-                "url": "https://www.apache.org/licenses/LICENSE-2.0",
-                "assessment_status": "not-applicable",
-            },
-            "citation": SYNTHETIC_CITATION,
-            "record_identifier_field": None,
-            "research_role": "Synthetic software-engineering fixtures only",
-            "status": "synthetic-fixture",
-            "notes": "Not empirical observations or independent ground truth.",
-        }
-    )
     return register
 
 
