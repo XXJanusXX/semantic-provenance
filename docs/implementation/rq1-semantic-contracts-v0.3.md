@@ -60,3 +60,10 @@ The existing v0.1 provenance-record schema remains unchanged. New schemas are ad
 ## Evidence boundary
 
 The tests in this increment validate schemas and software contracts using synthetic examples. They do not constitute a benchmark, independent annotation, pilot, confirmatory experiment or evidence supporting H1-H4.
+
+
+## M1 semantic validation increment
+
+The validation-sequence branch introduces `semantic_paths.py`, `semantic_validation.py` and `semantic_reconciliation.py`. The path engine supports root, dotted properties, quoted bracket properties and non-negative array indices while preserving the distinction between an absent path and an explicit JSON null. The validator checks duplicate IDs and cross-record references for relations, attributes, constraints and events. Applicability rules distinguish ALWAYS, WHEN_PRESENT and CONTEXTUAL; contextual rules without an explicit decision return UNKNOWN. The reconciliation engine classifies observable structured changes including omission, introduction, substitution, polarity reversal, relation change, temporal shift, modality change, verified unit conversion, unit error and a limited constraint-operator contradiction pattern.
+
+The unit conversion table is deliberately finite and explicit (length, time and mass examples); unsupported conversions fail closed. The contradiction classifier detects only the declared inverse-operator patterns and is not a general theorem prover. These mechanisms validate structured representations; they do not parse arbitrary prose or establish semantic truth.

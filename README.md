@@ -16,21 +16,21 @@ H1 is the sole primary hypothesis (semantic fidelity). H2–H4 are secondary hyp
 
 ## Research workstreams
 
-Implementation is separated into three dedicated branches:
+Implementation is organised into three research workstreams:
 
 - [RQ1 — Semantic preservation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq1-semantic-preservation)
 - [RQ2 — Cryptographic provenance](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq2-cryptographic-provenance)
 - [RQ3 — Reproducible evaluation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq3-reproducible-evaluation)
 
-Each workstream is delivered through its own pull request. The PR dependency chain is stacked where shared contracts are required. `main` is reserved for reviewed, validated and explicitly approved integrated implementation. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
+The integrated workstreams are maintained on `main`; further validation milestones are developed on dedicated branches and reviewed through pull requests. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
 
 ## Research status
 
-An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system.
+An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system. The validation-sequence branch adds cross-record reference validation, typed semantic paths, contextual applicability and a structured reconciliation taxonomy; these additions remain subject to review before integration.
 
 Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
 
-The canonicalization profile is constrained and is not claimed as full RFC 8785/JCS compliance. Digital-signature authenticity is not yet implemented. A successful integrity or provenance check does not establish semantic correctness.
+The initial canonical JSON profile is constrained and is not claimed as full RFC 8785/JCS compliance; a separate JCS interoperability milestone remains planned. Ed25519 signing and verification are implemented, while production key lifecycle and secure storage remain external responsibilities. A successful integrity or provenance check does not establish semantic correctness.
 
 ## Repository map
 
