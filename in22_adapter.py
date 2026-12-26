@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
 
-
 IN22_CITATION = (
     "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. "
     "(2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation "
