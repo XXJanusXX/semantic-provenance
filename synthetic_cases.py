@@ -52,8 +52,8 @@ def generate_synthetic_boundary_cases() -> tuple[SyntheticBoundaryCase, ...]:
         ),
         SyntheticBoundaryCase(
             "SYN-RELATION-001", SemanticChangeType.RELATION_CHANGED,
-            _record(relations=[{"id": "r1", "type": "OWNS", "subject_id": "e1", "object_id": "e2"}]),
-            _record(relations=[{"id": "r1", "type": "KNOWS", "subject_id": "e1", "object_id": "e2"}]),
+            _record(entities=[{"id": "e1", "type": "PERSON", "label": "Alice"}, {"id": "e2", "type": "PERSON", "label": "Bob"}], relations=[{"id": "r1", "type": "OWNS", "subject_id": "e1", "object_id": "e2"}]),
+            _record(entities=[{"id": "e1", "type": "PERSON", "label": "Alice"}, {"id": "e2", "type": "PERSON", "label": "Bob"}], relations=[{"id": "r1", "type": "KNOWS", "subject_id": "e1", "object_id": "e2"}]),
         ),
         SyntheticBoundaryCase(
             "SYN-TEMPORAL-001", SemanticChangeType.TEMPORAL_SHIFT,
@@ -77,8 +77,8 @@ def generate_synthetic_boundary_cases() -> tuple[SyntheticBoundaryCase, ...]:
         ),
         SyntheticBoundaryCase(
             "SYN-CONTRADICTION-001", SemanticChangeType.CONTRADICTION,
-            _record(constraints=[{"id": "c1", "subject_id": "e1", "operator": "GTE", "value": 18}]),
-            _record(constraints=[{"id": "c1", "subject_id": "e1", "operator": "LT", "value": 18}]),
+            _record(entities=[entity], constraints=[{"id": "c1", "subject_id": "e1", "operator": "GTE", "value": 18}]),
+            _record(entities=[entity], constraints=[{"id": "c1", "subject_id": "e1", "operator": "LT", "value": 18}]),
         ),
     )
 
