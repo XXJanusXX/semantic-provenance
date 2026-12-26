@@ -3,8 +3,6 @@
 No model is invoked. These tests validate control parity, not semantic-fidelity
 outcomes or hypothesis evidence.
 """
-from copy import deepcopy
-
 import pytest
 
 from condition_contract import ConditionManifestError, validate_b1_b3_pair
