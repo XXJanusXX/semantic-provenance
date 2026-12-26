@@ -100,6 +100,7 @@ def build_manifest(
         "dataset_id": "openalex-scholarly-metadata-candidate",
         "dataset_version": "api-sample-seed-" + params["seed"],
         "provider": "OpenAlex",
+        "source_register_id": "OPENALEX_API",
         "endpoint": API_URL,
         "query_parameters": params,
         "retrieved_at_utc": retrieved_at,
