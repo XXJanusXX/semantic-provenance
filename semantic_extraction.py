@@ -10,10 +10,10 @@ from dataclasses import dataclass
 from typing import Any
 
 from semantic_provenance import (
+    EvaluationReport,
     InvariantDefinition,
     InvariantObservation,
     InvariantStatus,
-    EvaluationReport,
     canonical_bytes,
     evaluate_invariants,
 )
