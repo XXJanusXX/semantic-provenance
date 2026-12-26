@@ -287,3 +287,75 @@ The earlier Section 11 repository-availability conclusion is superseded. The SCI
 This repository recovery supersedes Section 11's statement that SCI raw source records were not found in the authoritative source tree. Section 11's uploaded-ZIP characterization remains valid, but its repository-tree search conclusion is obsolete and must not be relied upon.
 
 The current confirmatory programme remains separate: H1–H4 / E1–E4 are not established by SCI-10/11/13. The DSRM G1–G5 authorization stop remains in force before G6 confirmatory execution. No ethics determination, independent human review, dataset admission, SAP freeze, or execution authorization is created by this documentary reconciliation.
+
+
+## 13. Repository-reference reconciliation against `XXJanusXX/universal-language` — 2026-12-27
+
+The earlier Section 11 conclusion that SCI-10/11/13 case-level sources were not found in the inspected repository tree is superseded for the LENS evidence search. The reference repository `XXJanusXX/universal-language` contains the fixture, result, runner, analysis, measurement-manifest and bounded-closure records listed below. It is used strictly as a technical/historical reference; it does not replace the dissertation repository or alter the approved thesis proposal, research questions, hypotheses, SAP, ethics status or authorization state.
+
+### 13.1 SCI-10 v0.2 — bounded closure, not full original contract closure
+
+**Artifacts inspected in `universal-language`:**
+- `fixtures/lens/semantic-integrity-benchmark-v0.2.json`
+- `fixtures/lens/semantic-integrity-benchmark-v0.2.results.json`
+- `scripts/run_sci10_benchmark.py`
+- `docs/governance/lens/closure/LENS-MEASUREMENT-RUN-MANIFEST-SCI10-v0.2.json`
+- `docs/governance/lens/closure/reruns/LENS-SCI10-V02-RERUN-20260930.txt`
+- `docs/governance/lens/closure/reruns/LENS-SCI10-V02-RUNTIME-20260930.json`
+- `docs/governance/lens/closure/LENS-SCI10-BOUNDED-CLOSURE-DETERMINATION-v0.1.md`
+- `docs/governance/lens/closure/LENS-SCI10-DIAGNOSTIC-ANALYSIS-v0.1.json`
+- `docs/governance/lens/closure/LENS-GENUINE-GAP-REGISTER-v0.1.md`
+
+**Recorded facts:** 26 executed cases across 13 registered transformation families; 26/26 agreements with the declared fixture adjudications; 0 mismatches; EQ=6, NEQ=18, IND=2. The determinable binary subset is 24 cases (TP=6, TN=18, FP=0, FN=0); the two IND cases remain outside that binary denominator. The manifest records a fresh local rerun with byte-for-byte result match, execution commit `82e2a4d748f8a0f5f020595eb70c019f2ddbfbf5`, result SHA-256 `2f3110725c3d523ad0c284910a741f233eae5425977879c3102576fdd341b2b9`, and dependency-freeze SHA-256 `b8943a81de353318c21a57d87561baac34102178119c951743a50373583b5d81`.
+
+**Status qualification:** the reference repository accepts bounded closure only for the declared 26-case fixture and observation regime. The original #172 contract is explicitly not fully satisfied: the 39-case target and class balance were not met; external independent human review was not performed; closure-level contamination/leakage closure and prospective transformation/representation holdout were not established. The genuine-gap register preserves those as open requirements. No legacy split label is accepted as evidence of prospective untouched holdout.
+
+**Chapter 4 use:** a historical bounded executable/reproducible benchmark result against declared fixture truth. It is not a confirmatory H1–H4 result, not external human adjudication, and not population/generalization evidence.
+
+### 13.2 SCI-11 v0.1 — bounded transformation-chain evaluation
+
+**Artifacts inspected:**
+- `fixtures/lens/lens-sci11-transformation-chain-v0.1.json`
+- `fixtures/lens/lens-sci11-transformation-chain-v0.1.results.json`
+- `fixtures/lens/lens-sci11-transformation-chain-v0.1.analysis.json`
+- `results/sci11/sci11-case-level.csv`
+- `results/sci11/sci11-composition-residuals.csv`
+- `results/sci11/sci11-statistical-summary.json`
+- `scripts/run_sci11_transformation_chain.py`
+- `analysis/sci11/sci11_statistical_analysis.R`
+- `docs/governance/lens/closure/LENS-MEASUREMENT-RUN-MANIFEST-SCI11-v0.1.json`
+- `docs/governance/lens/closure/reruns/LENS-SCI11-INDEPENDENT-RERUN-20260928.md`
+- `docs/governance/lens/closure/LENS-SCI11-CLOSURE-RECONCILIATION-v0.1.md`
+
+**Recorded facts:** 11 controlled cases; endpoint agreement 11/11; 0 mismatches. The statistical protocol records 10,000 case-level bootstrap resamples with seed `20260927`; intervals are descriptive fixture summaries, not population confidence intervals. The measurement manifest binds execution commit `43f945951ac4640aed48a71f0b5a5422a6bc3baf`, provenance-capture commit `669c5e8f3e8c580022f31bca45e0f8997aa7781f`, fixture SHA-256 `e35d8798e7918ea5b1d815cfef7102e299706cf0541c5e0f133c2463e8e711da`, result SHA-256 `346707e6f2a41983b0225a9564f77dbed72894e1fda67ea1a3e19a53582a91b6`, and analysis SHA-256 `505345254938d5c99645c50cd04eb227333565dd61419a1fb9d007a08e87c284`. A recorded independent local computational rerun reproduced 11/11 endpoint agreements.
+
+The reconciliation supports fixture-bounded observations of loss accumulation, cancellation/recovery, overlap, path-trajectory variation and observation-dependent detectability. It expressly does not establish a universal additive composition law, universal monotonicity/stability, interaction completeness, adversarial breadth or mathematical novelty. A local computational rerun is not external human reproduction.
+
+**Chapter 4 use:** bounded historical transformation-chain diagnostics, not confirmatory H1/H2 or generalized E5 completion.
+
+### 13.3 SCI-13 v0.1 — bounded boundary/failure-mode programme
+
+**Artifacts inspected:**
+- `fixtures/lens/lens-sci13-boundary-v0.1.json`
+- `fixtures/lens/lens-sci13-boundary-v0.1.results.json`
+- `scripts/run_sci13_boundary.py`
+- `docs/governance/lens/closure/LENS-MEASUREMENT-RUN-MANIFEST-SCI13-v0.1.json`
+- `docs/governance/lens/closure/reruns/LENS-SCI13-INDEPENDENT-RERUN-20260929.md`
+- `docs/governance/lens/closure/LENS-SCI13-181-RECONCILIATION-v0.1.md`
+
+**Recorded facts:** seven cases B1–B7; endpoint agreement 7/7; 0 mismatches; a recorded local reproducibility rerun. The reconciliation classifies intermediate semantic loss (B), round-trip limitation (C), and integrity/semantic-equivalence distinction (E) as confirmed within the fixture; observation-insufficiency completeness (A) and stronger scalar masking (D) remain inconclusive. The manifest records pre-registration evidence as partial and measurement-provenance review as pending. It records fixture SHA-256 `2214be10ad40b6235258cbbc355e26fd33907d85edf3ea5740a8083d1092dd02` and result SHA-256 `cb304abf15eaa327fce7de87c6c435c515ae6d3230935f51d8b09ec840fe1feb`. The manifest execution commit `bfd1c936b78f39f4d3de5908e205bbc29a68fb19` and reconciliation package commit `6db53bd` are distinct references and must not be conflated.
+
+**Chapter 4 use:** bounded boundary and failure-mode observations; not proof of universal semantic equivalence, invariant completeness, observation sufficiency or scalar-metric validity.
+
+### 13.4 Updated source and claim disposition
+
+| Evidence stream | Reference-repository status | Permitted dissertation treatment |
+|---|---|---|
+| SCI-10 v0.2 | Executed/reproducible; bounded closure accepted; original #172 broader contract not fully satisfied | Historical bounded result with explicit limitations |
+| SCI-11 v0.1 | Executed; local computational rerun; #173 bounded empirical reconciliation | Historical fixture-bounded composition/recovery diagnostics |
+| SCI-13 v0.1 | Executed; local computational rerun; B/C/E confirmed, A/D inconclusive | Historical bounded failure-mode/boundary evidence |
+| H1–H4 / E1–E4 | Not executed under the current dissertation confirmatory programme | Pending; no hypothesis acceptance/rejection |
+| DSRM G6 | Authorization prerequisite remains separate from historical diagnostic records | Do not execute until G1–G5 and required institutional/research authorization are satisfied |
+
+The former Section 11 repository-tree search conclusion is obsolete. The uploaded ZIP remains literature-search/review material and does not supply these SCI execution records. The reference-repository inspection does not itself run the code or independently revalidate the recorded executions; it verifies the presence and internal consistency of repository-recorded artifacts and their declared hashes/statuses. The raw artifact bytes, not only summaries, must remain the source for any later recalculation or independent replication.
+
