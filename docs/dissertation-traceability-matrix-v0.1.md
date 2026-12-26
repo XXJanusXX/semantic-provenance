@@ -43,7 +43,7 @@ The proposal explicitly establishes:
 - RO2: cryptographic provenance and integrity;
 - RO3: reproducible empirical evaluation;
 - RQ1–RQ3 and H1–H4, with H1 the sole primary hypothesis;
-- B0 deterministic/direct, B1 Ollama-mediated direct, B2 semantic/ontology-mediated, B3 Ollama + LENS contract/semantic validation, B4 B3 + conventional provenance/integrity, and B5 B4 + DLT (optional/deferred);
+- B0 direct, B1 Ollama-mediated direct, B2 semantic/ontology-mediated, B3 Ollama + LENS contract/semantic validation, B4 B3 + conventional provenance/integrity, and B5 B4 + DLT (optional/deferred);
 - Dravidian languages as a principal evaluation focus, subject to dataset quality, annotation and approved protocol;
 - enterprise-style synthetic or appropriately anonymized scenarios as possible supporting empirical material;
 - interoperability, agent communication and DLT comparisons as supporting/exploratory unless separately approved.
@@ -103,7 +103,7 @@ The experiment portfolio and its gates are governed by the supplied *LENS DSRM T
 
 | Condition | Intended role | Minimum execution artefact | Current readiness |
 |---|---|---|---|
-| B0 | Deterministic/direct reference; instrumentation check, not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
+| B0 | Direct transformation reference/diagnostic condition; not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
 | B1 | Ollama-mediated direct transformation baseline | Model/version, prompt/task, schema, runtime, seed/order, outputs, errors and resource use | Adapter/runtime execution capability requires inventory and reproducibility proof |
 | B2 | Semantic/ontology-mediated comparator | Named ontology/version, mapping rules, adapter, failure policy and outputs | Availability/maturity not established; optional comparator |
 | B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Semantic contracts/evaluator exist; end-to-end governed condition execution not established |
