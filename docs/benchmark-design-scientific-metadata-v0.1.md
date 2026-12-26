@@ -53,10 +53,11 @@ Candidate selected fields:
 - display_name
 - publication_date
 - type
-- authorships
 - primary_location
 - topics
 - referenced_works only if the current response schema supports it and the field is needed.
+
+Author-level fields (authorships, author names, ORCIDs and institutional affiliations) are excluded from this benchmark profile, consistent with the data-minimisation assessment.
 
 Exclude abstract, full text, PDF content and publisher-hosted content from the initial benchmark. The standard OpenAlex API/standard snapshot is the candidate; do not use the legacy MAG-format snapshot under this plan.
 
