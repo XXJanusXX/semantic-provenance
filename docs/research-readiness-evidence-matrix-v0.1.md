@@ -48,10 +48,10 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 | D-09 | Benchmark inclusion/exclusion and leakage policy | Benchmark design draft | DRAFT | Freeze work-level partitioning, deduplication and exclusions |
 | D-10 | Independent access/reconstruction | Not tested | PENDING | Demonstrate lawful independent access to the same version |
 | C-01 | Central source register and citation schema | `research/source-register.json`; `schemas/research-source-register.schema.json` | COMPLETE — initial candidate register | Add every source actually used; validate citation and metadata against authoritative records |
-| C-02 | Record-level source ID and provider identifier | Citation/provenance policy | DRAFT — policy defined, runtime enforcement pending | Ensure every acquired record links to a registered source and retains provider ID/DOI where available |
-| C-03 | Dataset and experiment manifests reference source IDs and citations | Benchmark contract and acquisition manifest | PARTIAL — dataset manifest stores free-text citations; source IDs not yet linked | Extend manifests and validators to require registered source IDs and citations |
+| C-02 | Record-level source ID and provider identifier | `BenchmarkCase.metadata.source_reference`; `benchmark_contract.py` | COMPLETE — fail-closed construction | Every benchmark case resolves to a registered source and non-empty record ID |
+| C-03 | Dataset manifest binds source IDs, record IDs, citations and source-register digest | `benchmark_contract.py`; `schemas/dataset-manifest.schema.json` | COMPLETE — engineering contract | Rebuild/verify against the exact source-register document; no unregistered or non-admitted sources |
 | C-04 | Dissertation in-text/reference-list reconciliation | Dissertation citation audit not started | NOT STARTED | Reconcile all cited claims, data, methods, tables and figures against APA 7 references |
-| C-05 | Citation/source-register CI validation | JSON schema and CI instance validation | COMPLETE — register-level validation only | Add record-level completeness and manifest cross-reference tests before dataset release |
+| C-05 | Citation/source-register CI validation | JSON schemas; benchmark tests; replication preflight tests; CI | COMPLETE — engineering validation | Re-run CI after changes; validate real admitted source records before dataset release |
 
 **Current dataset decision:** OpenAlex standard API/standard snapshot is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire. The current source register is a candidate inventory, not evidence that these sources were used.
 
@@ -107,7 +107,7 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 | R-01 | Exact dependency lock with versions and SHA-256 hashes | `replication/requirements.in`; preflight checker | BLOCKED — lockfile absent |
 | R-02 | Lockfile tracked and clean at exact Git revision | `replication_preflight.py` | Implemented check; no qualifying lockfile |
 | R-03 | Immutable container image digest | `replication/Dockerfile` | BLOCKED — digest not recorded |
-| R-04 | Dataset and experiment manifest linkage | Contracts and preflight checker | Implemented; no admitted dataset/run |
+| R-04 | Dataset and experiment manifest linkage | Contracts and preflight checker | Source-register and record-citation checks implemented; no admitted dataset/run |
 | R-05 | Frozen SAP and exact code revision | SAP/preflight contracts | Implemented; no approved frozen SAP |
 | R-06 | Independent rerun | No evidence | NOT STARTED |
 | R-07 | Replication report and deviations | No report | NOT STARTED |
@@ -117,9 +117,8 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 - PR #10 is closed as superseded, not merged.
 - PR #11 remains the sole active integration candidate and remains a draft.
 - PR #11 has not been merged into `main`.
-- The development branch is 55 commits ahead of `main` and 0 behind at the time of this matrix.
-- The last recorded local test result before the latest documentation-only commits was 149 passing tests and 90% coverage.
-- CI run #216 passed for commit `57da886`; CI for the later source-review/documentation commits must be checked separately.
+- The development branch remains separate from `main`; verify its live ahead/behind count before any integration decision.
+- CI and local test results are engineering evidence only and must be associated with the exact commit SHA they validate.
 - Passing CI is engineering evidence only; independent review and explicit merge approval remain required.
 
 ## 10. Immediate next actions
@@ -131,7 +130,7 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 5. Finalise the annotation instrument and independent annotation arrangements.
 6. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
 7. Obtain explicit execution authorization before any pilot or confirmatory work.
-8. Extend dataset and experiment manifests to bind source-register IDs, record-level citations and source-record identifiers; add tests for missing or unresolved citations.
+8. Validate source-reference completeness and register integrity against real, independently admitted source records before dataset admission.
 9. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
 10. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
 
