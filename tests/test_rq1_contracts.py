@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 
 from semantic_extraction import (
     ExtractionStatus,
@@ -58,7 +58,7 @@ def test_semantic_representation_rejects_missing_semantic_dimensions():
     schema = json.loads(
         (ROOT / "schemas/semantic-representation.schema.json").read_text(encoding="utf-8")
     )
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         Draft202012Validator(schema).validate({"schema_version": "0.1.0", "record_id": "CASE"})
 
 
