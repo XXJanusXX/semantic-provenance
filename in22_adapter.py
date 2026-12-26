@@ -12,7 +12,10 @@ from enum import StrEnum
 from typing import Any
 
 
-IN22_SOURCE_ID = "AI4BHARAT_IN22"
+IN22_SOURCE_IDS = {
+    In22Dataset.GEN: "AI4BHARAT_IN22_GEN",
+    In22Dataset.CONV: "AI4BHARAT_IN22_CONV",
+}
 IN22_CITATION = (
     "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. "
     "(2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation "
@@ -53,7 +56,7 @@ class In22Record:
     def source_reference(self) -> dict[str, str]:
         """Return the exact source-register reference required by benchmark_contract."""
         return {
-            "source_id": IN22_SOURCE_ID,
+            "source_id": IN22_SOURCE_IDS[self.dataset],
             "record_id": self.record_id,
             "citation": IN22_CITATION,
         }
@@ -225,7 +228,7 @@ def validate_in22_partition_assignments(
 
 __all__ = [
     "IN22_CITATION",
-    "IN22_SOURCE_ID",
+    "IN22_SOURCE_IDS",
     "SUPPORTED_DRAVIDIAN_CONFIGS",
     "In22Dataset",
     "In22Record",
