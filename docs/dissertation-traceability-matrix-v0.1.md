@@ -1,0 +1,218 @@
+# Dissertation Traceability Matrix v0.1 — DRAFT
+
+**Status:** Central project-control document for supervisor, investigator and technical-review reconciliation. It is a traceability and progress instrument, not approval of the research architecture, SAP, dataset, ethics position, implementation release, or experiment execution.
+
+**Snapshot date:** 2026-12-27  
+**Authoritative public research repository:** `XXJanusXX/semantic-provenance`  
+**Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; open draft and unmerged at the last verified project snapshot.  
+**Knowledge-graph work:** PR #12 is reported by the investigator as a draft implementation; its current head, CI, review findings and integration status must be checked against GitHub before this matrix treats it as verified.
+
+## 1. How to read this matrix
+
+Status labels deliberately separate implementation from research evidence:
+
+- **ENGINEERING — implemented:** code or a software contract exists. It does not establish empirical validity.
+- **ENGINEERING — partial:** some components exist; integration, adapter coverage or operational proof remains.
+- **DOCUMENT — draft:** a protocol, codebook, plan or chapter artefact exists but is not approved/frozen.
+- **NOT EXECUTED:** no experiment execution evidence is recorded.
+- **BLOCKED:** a prerequisite prevents the next governed stage.
+- **DEFERRED / EXPLORATORY:** outside the current confirmatory core unless formally amended.
+- **APPROVED / FROZEN:** use only when a dated approval or immutable frozen artifact is actually recorded.
+
+A green CI run is software evidence, not ethics approval, independent ground truth, hypothesis support or authorization to run G6.
+
+## 2. Governing research architecture
+
+### 2.1 Public three-RQ / four-hypothesis structure
+
+| Objective | Public research question | Hypotheses | Evidence obligation |
+|---|---|---|---|
+| RO1 | RQ1 — Semantic preservation | H1 primary; H2 and H3 secondary | Independent invariant-level assessment, paired B3/B1 outcomes, reconciliation and loss-detection results |
+| RO2 | RQ2 — Cryptographic provenance and integrity | H4 secondary | B4/B3 provenance-continuity comparison and bounded claims about integrity, traceability and authenticity |
+| RO3 | RQ3 — Reproducible empirical evaluation | No separate confirmatory hypothesis | Reconstructable dataset, independent ground truth, frozen protocol/SAP, full accounting and independent reproduction |
+
+### 2.2 Historical six-RQ DBA chapter structure
+
+The supplied LENS experimental plan records a historical Chapter 2 architecture with six thesis questions, including DLT and protocol coexistence. The public repository has three RQs and four hypotheses. These are not interchangeable merely because some topics align.
+
+| Historical thesis question | Provisional public alignment | Treatment pending supervisor decision |
+|---|---|---|
+| Thesis RQ1 — semantic governance/fidelity | Public RQ1 / H1 / E1 | Candidate crosswalk; wording and endpoint must be reconciled |
+| Thesis RQ2 — reconciliation failures | Public RQ1 / H2 / E2 | Candidate crosswalk |
+| Thesis RQ3 — invariant-level detection | Public RQ1 / H3 / E3 | Candidate crosswalk |
+| Thesis RQ4 — provenance continuity | Public RQ2 / H4 / E4 | Candidate crosswalk |
+| Thesis RQ5 — incremental DLT assurance | E7; no public confirmatory hypothesis | Deferred; do not restore H5 without formal approval |
+| Thesis RQ6 — protocol coexistence | E8; no public confirmatory hypothesis | Supporting/exploratory only |
+
+**G1 decision required:** supervisor and investigator must approve the authoritative thesis architecture, exact wording, mapping to institutional DBA requirements, and any amendment to the historical thesis proposal. Record approver, date, document version and decision. Do not renumber hypotheses as a substitute for substantive reconciliation.
+
+## 3. Six-chapter dissertation traceability
+
+Chapter names below follow the current six-chapter DBA structure reflected in the supplied dissertation guidance. Detailed subheadings and required word counts must be reconciled with the institution's latest template.
+
+| Chapter | Purpose and required content | Research traceability | Implementation / experiment evidence | Current position | Closure evidence |
+|---|---|---|---|---|---|
+| **1 — Introduction** | Context, problem statement, research gap, aim, objectives, RQs, contribution, scope, definitions and chapter map | RO1–RO3; public RQ1–RQ3; H1–H4 | Architecture overview; problem/use-case evidence; RQ/hypothesis crosswalk | Developing; architecture alignment pending | Supervisor-approved research architecture; final RQ/hypothesis wording; bounded contribution and scope |
+| **2 — Literature Review** | Critical synthesis, theoretical foundations, prior art, comparator analysis, research gap, conceptual framework and novelty boundary | RO1–RO3; evidence base for H1–H4 | Literature/source register; comparator matrix; semantic-preservation and provenance prior art | Developing; synthesis and citation closure outstanding | Verified bibliographic metadata/DOIs; full-text appraisal; critical synthesis; defensible novelty boundary; complete APA 7 references |
+| **3 — Research Methodology** | Research philosophy/approach/design, DSRM, operational definitions, sampling, data sources, ethics, instrumentation, validity, reliability and SAP | RQ1–RQ3; H1–H4; G1–G5 | LENS DSRM plan; benchmark design; source register; annotation codebook; SAP contracts; ethics/privacy assessment | Partially developed; approval and freeze outstanding | Approved RQ crosswalk; institutional ethics/privacy determination; admitted dataset; approved codebook; frozen SAP; condition manifests; explicit G5 authorization |
+| **4 — Analysis and Interpretation** | Descriptive statistics, prespecified tests, effect estimates/intervals, hypothesis outcomes, failures, deviations, limitations and interpretation | H1–H4; E0–E6; E7/E8 only if separately authorized | Frozen run manifests; raw outputs; independent labels; adjudication records; analysis code; replication evidence | Preliminary only; no confirmatory outcomes | Authorized G6 execution; complete denominators; frozen-SAP analysis; independent reproduction; claim-to-evidence audit |
+| **5 — Recommendations** | Recommendations derived from observed findings, practical implications, implementation/governance implications, limitations and conditions of applicability | RQ1–RQ3; results for H1–H4 | E1–E6 findings; cost/latency/operational measures; practitioner evidence only if approved | Preliminary; no empirical basis yet | Recommendations mapped to actual results and uncertainty; no recommendation based solely on software capability or untested assumptions |
+| **6 — Conclusion** | Answers to RQs, contribution, theoretical/practical implications, limitations, generalisability boundary and future work | RO1–RO3; H1–H4; DSRM communication | Integrated evidence package; reproducibility release; final thesis crosswalk | Preliminary; dependent on Chapters 4–5 | Each conclusion traceable to evidence; unsupported claims removed; limitations and future work explicitly bounded |
+
+### Chapter completion accounting
+
+The investigator's latest dashboard reports normalized weighted completion of approximately **29.17%**, after correcting the chapter-weight denominator from 100% to 90%. This is retained as a reported planning estimate only. The underlying chapter-level completion inputs and evidence have not been independently re-scored in this matrix. Recalculate only after each chapter has a defined denominator of required sections/claims and an evidence-based completion assessment.
+
+## 4. Research-question and hypothesis traceability
+
+| ID | Question / hypothesis | Required evidence | Code / document trace | Current evidence state | Exit criterion |
+|---|---|---|---|---|---|
+| RO1 / RQ1 | Semantic preservation | Explicit representation, versioned invariants, independent assessment and bounded performance evidence | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts and synthetic tests exist; empirical validity untested | Approved registry/codebook; independent adjudication; authorized E1–E3 results |
+| H1 | B3 versus B1 semantic fidelity | Paired source-case outcomes, approved endpoint, estimand, effect estimate and uncertainty | RQ1 evaluator; benchmark runner; controlled SAP | **Not tested** | Reconciled primary endpoint (SF versus SL); approved SAP; independent labels; authorized E1; analysis/review |
+| H2 | B3 versus B1 reconciliation failure | Frozen failure definition, denominator, paired outcomes and uncertainty | `semantic_reconciliation.py`; benchmark/run contracts | **Not tested** | Approved rubric and SAP; independent paired E2 outcomes |
+| H3 | Invariant-level loss detection | Positive-case inventory, independent oracle labels, held-out predictions, prespecified metric/threshold and uncertainty | `synthetic_cases.py`; annotation contracts; validation/reconciliation modules | Synthetic engineering cases only; no independent held-out test | Approved codebook; independent ground truth; frozen detector; authorized E3 |
+| RO2 / RQ2 | Cryptographic provenance and integrity | Canonicalization, digest/signature verification, provenance-chain continuity, trust assumptions | `canonicalization.py`; `semantic_provenance_crypto.py`; `trust_store.py`; `provenance_graph.py`; RQ2 implementation note | Core primitives implemented; operational trust/integration and empirical comparison incomplete | Frozen canonical profile; threat/trust assumptions; end-to-end evidence; authorized E4 |
+| H4 | B4 versus B3 provenance continuity | Approved continuity endpoint and paired continuity outcomes | Provenance DAG, evidence bundles, signing/verification | Software verification only; **not tested scientifically** | Endpoint/estimand in approved SAP; B3/B4 manifests; authorized E4; analysis/review |
+| RO3 / RQ3 | Reproducible empirical evaluation | Admitted dataset, source provenance, independent labels, frozen SAP, reproducible manifests and independent rerun | `benchmark_contract.py`; `sap_contract.py`; `replication_preflight.py`; source register; replication package | Contracts/scaffold implemented; full empirical package pending | Complete G3–G7 evidence and independent reconstruction/re-run |
+
+**Scientific interpretation rule:** H1–H4 remain untested. Unit tests, integration tests, synthetic cases, cryptographic known-answer checks and CI success are engineering evidence only. No hypothesis may be marked supported, rejected or inconclusive until its prespecified empirical analysis is authorized and completed.
+
+## 5. Experiment portfolio E0–E8
+
+| Experiment | Purpose / RQ link | Main condition or evidence | Current progress | Required next milestone | Gate |
+|---|---|---|---|---|---|
+| **E0** | Component and integration readiness; supports RQ1–RQ3 | Frozen candidate artifact, schema/edge-case tests, evidence replay, known-answer crypto tests and integration report | Partial engineering validation; tests/CI exist, but complete frozen release-candidate evidence is not established | Inventory critical tests, adapters, manifests and defects; produce versioned E0 report | G2 |
+| **E1** | Primary semantic-fidelity comparison; RQ1/H1 | Paired B3 vs B1 on same source cases, independently annotated | Not executed | Reconcile SF versus SL endpoint; freeze controls, independent labels and SAP | G6 after G1–G5 |
+| **E2** | Reconciliation-failure comparison; RQ1/H2 | Paired B3 vs B1 failure outcomes using independent rubric | Not executed; reconciliation software exists | Freeze failure unit, denominator, repair rules and SAP | G6 after G1–G5 |
+| **E3** | Invariant-level loss detection; RQ1/H3 | Detector versus independent oracle on positive loss cases and relevant controls | Synthetic tests only; no independent held-out evaluation | Freeze positive-case definition, codebook, threshold/metric and adjudicated inventory | G4–G6 |
+| **E4** | Provenance continuity; RQ2/H4 | B4 vs B3 using approved continuity endpoint; distinguish integrity, traceability and authenticity | Software verification only | Freeze endpoint and condition manifests; verify trust/key assumptions and end-to-end evidence | G6 after G1–G5 |
+| **E5** | Multi-stage and boundary evaluation; RQ1/RQ2 supporting | Multi-stage transformations including intermediate loss, apparent endpoint restoration and incorrect-but-intact provenance | Not executed | Define case families, stage-level oracle labels and boundary coverage; initially exploratory unless SAP-approved | G4–G7 |
+| **E6** | Reproducibility and practitioner usefulness; RQ3 | Independent reproduction; optional practitioner task/interview component | Infrastructure partial; no independent rerun or practitioner evaluation | Separate technical rerun from human-participant evaluation; ethics amendment if people recruited | G3–G7 |
+| **E7** | Incremental DLT comparison; historical thesis RQ5/H5 | B5 vs B4 | Deferred | Only proceed after explicit scope amendment, working B5, separate approved protocol and resource justification | Separate approval |
+| **E8** | Protocol interoperability; historical thesis RQ6 | Direct versus protocol-adapter route | Exploratory/deferred | Define protocol version, adapter and bounded interoperability claims; no confirmatory hypothesis implied | Supporting/exploratory |
+
+The experiment portfolio and its gates are governed by the supplied *LENS DSRM Testing and Experimental Design Plan*. E0 is formative engineering evidence. E1–E4 carry the core H1–H4 evaluation obligations. E5/E6 support boundary and reproducibility/practitioner questions. E7/E8 remain outside the public confirmatory core unless formally amended.
+
+## 6. Condition-to-implementation traceability
+
+| Condition | Intended role | Minimum execution artefact | Current readiness |
+|---|---|---|---|
+| B0 | Deterministic/direct reference; instrumentation check, not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
+| B1 | Ollama-mediated direct transformation baseline | Model/version, prompt/task, schema, runtime, seed/order, outputs, errors and resource use | Adapter/runtime execution capability requires inventory and reproducibility proof |
+| B2 | Semantic/ontology-mediated comparator | Named ontology/version, mapping rules, adapter, failure policy and outputs | Availability/maturity not established; optional comparator |
+| B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Semantic contracts/evaluator exist; end-to-end governed condition execution not established |
+| B4 | B3 plus conventional provenance/integrity | B3 artefacts plus canonicalization profile, digest/signature, key/trust metadata and provenance verification | Crypto/provenance primitives exist; end-to-end condition execution not established |
+| B5 | B4 plus DLT | Ledger/network configuration, contract version, transaction/finality evidence and B4-matched workload | Deferred; outside core confirmatory scope |
+
+B1/B3 comparisons must hold model version, task, input, schema, environment and permitted resources constant where possible. Any extra calls, retries, tokens, latency or human repair in B3 must be measured. If budgets differ, the estimand is the whole governance package, not an isolated validator effect.
+
+## 7. Implementation-module traceability
+
+| Research component | Repository artefacts | Engineering position | Scientific evidence still needed |
+|---|---|---|---|
+| Semantic representation | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_extraction.py`; `semantic_paths.py` | Versioned contracts and deterministic adapter foundations | Registry/codebook approval; adapter performance against independent labels |
+| Semantic validation/reconciliation | `semantic_validation.py`; `semantic_reconciliation.py` | Taxonomy and validation logic implemented in PR #11 candidate | Independent correctness audit; E1–E3 outcomes |
+| Canonicalization/content addressing | `canonicalization.py` | Legacy profile plus explicit JCS API and SHA-256 support | Frozen profile in manifests; cross-language/interoperability evidence for evaluated versions |
+| Signatures/trust | `semantic_provenance_crypto.py`; `trust_store.py` | Ed25519 and caller-managed in-memory lifecycle primitive | Key-to-identity assumptions; durable trust architecture if claimed; E4 end-to-end verification |
+| Provenance graph/evidence | `provenance_graph.py`; evidence bundle code | Hash-linked graph and bundle integrity mechanisms | Continuity endpoint and B4/B3 empirical evidence; avoid equating integrity with truth |
+| Annotation/adjudication | `annotation.py`; codebook draft | Agreement and adjudication contracts; synthetic examples | Approved manual, qualified independent annotators, blind labels and adjudication |
+| Benchmark/dataset | `benchmark_contract.py`; `openalex_acquisition.py`; dataset register; source register | Candidate acquisition and manifest scaffold | Institutional determination, dataset admission, inspection, leakage/partition plan and independent access |
+| SAP/analysis orchestration | `sap_contract.py` | Contract validation and analysis interfaces | Approved/frozen SAP; selected methods, estimands, thresholds, missingness and multiplicity decisions |
+| Replication | `replication_preflight.py`; `replication/README.md` | Preflight and environment scaffold | Complete hash-pinned lockfile, immutable image digest, data permissions and independent rerun |
+| Knowledge graph | PR #12, as reported; exact branch/files/CI to be verified | Draft integration status unverified in this snapshot | Technical review, Ruff/CI pass, schema/security review, provenance alignment and explicit integration decision |
+
+## 8. DSRM gate traceability
+
+| Gate | DSRM relationship | Required deliverables | Current position | Exit condition |
+|---|---|---|---|---|
+| **G1 — Scope and authority** | Problem identification, objectives and research architecture | Supervisor-approved three-RQ/four-H architecture; crosswalk to historical six-RQ structure; document precedence | Partially reconciled; approval pending | Dated written supervisor decision and frozen crosswalk |
+| **G2 — Artifact readiness** | Design and development | PR #11 technical review; PR #12 review; integrated CI/test/schema report; B0–B4 capability inventory; E0 report | PR #11 draft candidate; PR #12 draft reported; integration review pending | Approved integration candidate with known limitations and reproducible E0 evidence |
+| **G3 — Benchmark and ethics** | Evaluation preparation | Institutional ethics/privacy determination; approved data handling; admitted source/dataset; codebook and annotator plan | Assessment document drafted; institutional determination and dataset admission pending | Signed governance decision, approved workspace/retention and admitted benchmark |
+| **G4 — Pilot** | Demonstration/formative evaluation | Development/pilot runs, independent labels where applicable, feasibility, variance and operational-cost report | Not authorized / not executed | Explicit pilot authorization and documented pilot scope; no confirmatory claims |
+| **G5 — Freeze and authorization** | Evaluation design lock | Frozen benchmark, SAP, endpoints, hypotheses, condition versions, stop rules and approval references | Not frozen | Dated protocol/SAP approval and explicit named-programme authorization |
+| **G6 — Held-out execution** | Formal evaluation | Locked inputs/outputs, independent annotations, manifests, deviations and full denominator | Not authorized / not executed | G1–G5 complete and explicit authorization before start |
+| **G7 — Analysis and independent review** | Evaluation and reproducibility | Frozen-SAP analysis, uncertainty, null/negative results, independent reproduction and review | Not started | Reproducibility package and independent review signed off |
+| **G8 — Communication** | Communication | Thesis Chapters 4–6, claims/evidence audit, release package | Preliminary only | Supervisor-approved reporting and claims bounded by evaluated population |
+
+**Stop rule:** G6 must not begin until G1–G5 are complete and explicitly authorized. If independent labels, frozen SAP, artifact versions, dataset permissions or approvals are missing, continue only approved engineering, documentation, demonstration or explicitly authorized pilot preparation. Do not treat a draft document or a passing CI workflow as authorization.
+
+## 9. Dataset scope and external-validity boundary
+
+The proposed OpenAlex dataset and the LENS enterprise scenario answer different questions and must not be conflated.
+
+| Dimension | OpenAlex scholarly-metadata benchmark | Enterprise transformation scenario |
+|---|---|---|
+| Primary role | Public, bounded, source-grounded metadata transformation benchmark | Demonstrate/evaluate task-relevant transformations in a defined operational context |
+| Data access | Public provider API, subject to institutional determination and terms review | Requires a named data owner, authorization, confidentiality and privacy assessment |
+| Semantic content | Bibliographic fields and relationships; source-record fidelity | Domain-specific entities, relations, constraints, events, quantities, policies and workflow semantics |
+| Ground truth | Expected transformation outcomes plus independent review/adjudication; provider metadata is not ground truth about scholarly truth | Domain-expert rubric and independent adjudication; source/system-of-record authority must be explicit |
+| Generalisation | Supports claims about the sampled scholarly-metadata tasks and tested transformations | Supports bounded claims about the selected enterprise domain/tasks only |
+| Limitations | Not representative of all enterprise workflows, languages, domains or transformation risks | Access, representativeness, confidentiality and domain-specific transfer limitations |
+
+**Required design decision before G3 freeze:** explicitly classify OpenAlex as (a) the primary empirical benchmark for the three RQs, (b) a development/feasibility benchmark supplemented by an enterprise benchmark, or (c) a bounded methodological case study. The current plan most safely supports a source-grounded metadata benchmark; it does not, by itself, establish enterprise generalisability. If enterprise generalisability is a central dissertation claim, define an authorized enterprise task/data pathway and independent domain-expert ground truth before freezing the benchmark.
+
+Do not infer that a scholarly-metadata transformation is equivalent to an enterprise information-exchange transformation. State the transfer argument and its limits.
+
+## 10. Governance, dataset and evidence blockers
+
+| Priority | Dependency | Blocks | Current state | Evidence required |
+|---|---|---|---|---|
+| P0 | Supervisor approval of research architecture and crosswalk | G1 | Pending | Dated approval, document precedence and exact RQ/H wording |
+| P0 | PR #11 technical review and integration decision | G2 | Open draft; unmerged at last verified snapshot | Human technical review, review-thread resolution, final CI and explicit merge authorization |
+| P0 | PR #12 knowledge-graph technical review | G2 / additional implementation | Reported draft; exact state not verified here | Branch/PR audit, Ruff/CI, tests, schema/security review and graph semantics |
+| P0 | Institutional ethics/privacy/data-management determination | G3 | Investigator assessment drafted; institutional decision pending | Written determination, storage/retention/access and transfer decision |
+| P1 | Dataset selection and admission | G3–G4 | OpenAlex candidate only; no acquisition/admission | Scope decision, terms verification, authorized acquisition, sample inspection, signed admission |
+| P1 | Independent annotators and ground truth | G3–G6 | Not established | Qualifications, independence, blinding, approved codebook, adjudication and label provenance |
+| P1 | Frozen and approved SAP | G5–G7 | Contract exists; approved/frozen SAP not evidenced | Approved estimands, endpoints, tests, thresholds, sample-size rationale, missingness and multiplicity |
+| P1 | B0–B4 adapters and execution manifests | G2–G6 | Partial; actual end-to-end condition capability not evidenced | Condition-by-condition executable inventory, matched controls, versioned manifests and smoke tests |
+| P2 | Held-out execution and analysis | G6–G7 | Not authorized/not executed | Explicit authorization, complete case accounting and frozen-SAP outputs |
+| P2 | Independent replication | G7 | Pending | Independent operator, environment, lockfile, image digest, data access and rerun report |
+| P2 | Evidence-backed recommendations/conclusion | Chapters 5–6 | Preliminary | Results-to-recommendation and results-to-conclusion traceability |
+
+## 11. Progress dashboard baseline
+
+| Area | Baseline status | Next milestone |
+|---|---|---|
+| Research architecture | Partially reconciled | G1 supervisor-approved crosswalk |
+| Chapter 1 | Developing | Final RQ/objective/contribution alignment |
+| Chapter 2 | Developing | Critical synthesis, full-text appraisal and citation closure |
+| Chapter 3 | Partially developed | Approved methodology, ethics decision and frozen SAP |
+| Chapter 4 | Preliminary; no confirmatory results | Authorized E1–E6 execution and analysis |
+| Chapter 5 | Preliminary | Recommendations derived from findings |
+| Chapter 6 | Preliminary | Evidence-bounded synthesis and contribution |
+| RQ1 implementation | Integrated engineering candidate | E0 closure and E1–E3 evaluation adapters |
+| RQ2 implementation | Integrated engineering candidate | Trust assumptions and E4 continuity evaluation |
+| RQ3 implementation | Integrated engineering candidate | Admitted dataset, independent benchmark and replication |
+| Knowledge graph | Draft PR reported | Verify PR #12 and complete technical review |
+| Experimental readiness | Incomplete | G1–G5 closure; G6 remains blocked |
+
+The reported normalized weighted chapter completion of 29.17% is carried forward as an **investigator-reported planning estimate**, not independently validated completion. It must not be interpreted as experiment readiness or scientific progress.
+
+## 12. Change control and audit protocol
+
+For each subsequent audit:
+1. Record audit date, repository branch, commit SHA and PR state.
+2. Inspect actual GitHub files, workflow runs, test results, review threads and merge state.
+3. Link each claimed implementation to exact paths and commit versions.
+4. Link each empirical claim to a case inventory, raw-output manifest, annotation/adjudication record and approved analysis.
+5. Record deviations, failures, exclusions, unknowns and missing evidence; never convert absence of evidence into a pass.
+6. Update chapter status only against predefined chapter section/claim inventories.
+7. Update RQ/H/E/gate statuses only when their closure evidence is present.
+8. Preserve prior matrix versions and decision history; do not overwrite approval history.
+
+## 13. Controlling references
+
+- `docs/research/research-objectives.md`
+- `docs/research/research-questions.md`
+- `docs/research/research-hypotheses.md`
+- `docs/research-readiness-evidence-matrix-v0.1.md`
+- `docs/benchmark-design-scientific-metadata-v0.1.md`
+- `docs/dataset-eligibility-register-v0.1.md`
+- `docs/ethics-privacy-data-management-assessment-v0.1.md`
+- `docs/implementation/rq1-semantic-contracts-v0.3.md`
+- `docs/implementation/rq2-cryptographic-provenance-v0.1.md`
+- `docs/implementation/rq3-reproducible-evaluation-v0.1.md`
+- Supplied `LENS DSRM Testing and Experimental Design Plan(2).md`
+- Supplied DBA Dissertation Guidelines
+
+**Document control:** v0.1 is the first consolidated traceability baseline. Supervisor approval, SAP approval, dataset admission, institutional ethics determination, and experimental authorization remain separate controlled decisions.
