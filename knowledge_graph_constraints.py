@@ -229,7 +229,7 @@ def validate_knowledge_graph(
                 ))
             else:
                 for locator_id in refs:
-                    if locator_id not in available_locators:
+                    if not isinstance(locator_id, str) or locator_id not in available_locators:
                         violations.append(ConstraintViolation(
                             "EVIDENCE_LOCATOR_UNRESOLVED", location, str(locator_id)
                         ))
