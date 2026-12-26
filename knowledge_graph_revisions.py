@@ -217,6 +217,18 @@ def verify_graph_revision(revision: GraphRevision) -> GraphRevisionVerification:
     if revision.schema_version != "0.1.0":
         errors.append("UNSUPPORTED_REVISION_SCHEMA")
     try:
+        if _utc_timestamp(revision.created_at) != revision.created_at:
+            errors.append("NON_CANONICAL_TIMESTAMP")
+        _required_text(revision.graph_id, "graph_id")
+        _required_text(revision.graph_schema_version, "graph_schema_version")
+        _required_text(revision.author, "author")
+        if len(revision.parent_revision_ids) != len(set(revision.parent_revision_ids)):
+            errors.append("DUPLICATE_PARENT_REVISION")
+        for parent in revision.parent_revision_ids:
+            if not isinstance(parent, str) or len(parent) != 64 or any(
+                char not in "0123456789abcdef" for char in parent
+            ):
+                errors.append("INVALID_PARENT_REVISION_ID")
         canonical_payload = _canonical_graph_payload(revision.graph_payload)
         expected_graph_digest = jcs_sha256_digest(canonical_payload)
         if expected_graph_digest != revision.graph_digest:
@@ -374,7 +386,11 @@ def verify_signed_graph_revision(
     binding_valid = (
         record.record_id == expected_record_id
         and record.activity == "knowledge_graph_revision"
+        and record.input_digest == sha256_digest(
+            {"parent_revision_ids": list(revision.parent_revision_ids)}
+        )
         and record.output_digest == sha256_digest(revision.to_dict())
+        and record.created_at == revision.created_at
         and record.metadata.get("graph_id") == revision.graph_id
         and record.metadata.get("graph_revision_digest") == revision.revision_digest
         and record.metadata.get("graph_schema_version") == revision.graph_schema_version
