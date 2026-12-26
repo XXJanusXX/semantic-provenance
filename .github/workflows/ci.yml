@@ -30,7 +30,7 @@ jobs:
       - name: Compile source and tests
         run: python -m compileall -q semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py semantic_paths.py semantic_validation.py semantic_reconciliation.py tests
       - name: Run lint
-        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py tests/test_semantic_validation.py tests/test_semantic_reconciliation.py
+        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py tests/test_semantic_validation.py tests/test_semantic_reconciliation.py tests/test_canonicalization.py tests/test_trust_store.py
       - name: Run tests with coverage
         run: python -m pytest tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py tests/test_semantic_validation.py tests/test_semantic_reconciliation.py --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=semantic_paths --cov=semantic_validation --cov=semantic_reconciliation --cov-report=term-missing -q
       - name: Validate all JSON schemas
