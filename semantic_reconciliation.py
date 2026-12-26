@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from typing import Any
 
@@ -52,10 +53,18 @@ _UNIT_FACTORS: dict[str, tuple[str, float]] = {
 _INVERSE_OPERATORS = {"EQ": "NE", "NE": "EQ", "LT": "GTE", "LTE": "GT", "GT": "LTE", "GTE": "LT"}
 
 
-def _by_id(value: Any) -> dict[str, Mapping[str, Any]]:
+def _by_id(value: Any, collection: str) -> dict[str, Mapping[str, Any]]:
     if not isinstance(value, list):
         return {}
-    return {item["id"]: item for item in value if isinstance(item, Mapping) and isinstance(item.get("id"), str)}
+    result: dict[str, Mapping[str, Any]] = {}
+    for index, item in enumerate(value):
+        if not isinstance(item, Mapping) or not isinstance(item.get("id"), str) or not item["id"].strip():
+            raise ValueError(f"semantic collection item at index {index} requires a non-empty string ID")
+        identifier = item["id"]
+        if identifier in result:
+            raise ValueError(f"duplicate semantic item ID in collection: {identifier}")
+        result[identifier] = item
+    return result
 
 
 def _classify(collection: str, source: Mapping[str, Any], target: Mapping[str, Any]) -> tuple[SemanticChangeType, str]:
@@ -74,8 +83,14 @@ def _classify(collection: str, source: Mapping[str, Any], target: Mapping[str, A
         source_spec, target_spec = _UNIT_FACTORS.get(source_unit), _UNIT_FACTORS.get(target_unit)
         if source_spec and target_spec and source_spec[0] == target_spec[0] and source.get("dimension") == target.get("dimension"):
             try:
-                equivalent = float(source["value"]) * source_spec[1] == float(target["value"]) * target_spec[1]
-            except (KeyError, TypeError, ValueError, OverflowError):
+                source_value = Decimal(str(source["value"]))
+                target_value = Decimal(str(target["value"]))
+                source_factor = Decimal(str(source_spec[1]))
+                target_factor = Decimal(str(target_spec[1]))
+                if not source_value.is_finite() or not target_value.is_finite():
+                    raise InvalidOperation
+                equivalent = source_value * source_factor == target_value * target_factor
+            except (KeyError, TypeError, ValueError, OverflowError, InvalidOperation):
                 equivalent = False
             if equivalent:
                 return SemanticChangeType.UNIT_CONVERSION, "Values are equivalent under the built-in unit conversion table."
@@ -96,7 +111,7 @@ def reconcile_semantic_records(source: Mapping[str, Any], target: Mapping[str, A
     collections = ("entities", "relations", "attributes", "constraints", "events", "temporal", "modality", "polarity", "quantities")
     changes: list[SemanticChange] = []
     for collection in collections:
-        left, right = _by_id(source.get(collection)), _by_id(target.get(collection))
+        left, right = _by_id(source.get(collection), collection), _by_id(target.get(collection), collection)
         for item_id in sorted(set(left) | set(right)):
             before, after = left.get(item_id), right.get(item_id)
             if before is None:
