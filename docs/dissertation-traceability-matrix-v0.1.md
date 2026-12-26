@@ -5,8 +5,8 @@
 **Snapshot date:** 2026-12-27  
 **Controlling proposal:** `Updated_LENS_DBA_Research_Proposal_Reviewed.docx` (18-page proposal rendered in the uploaded PDF; 5,410 words).  
 **Authoritative public research repository:** `XXJanusXX/semantic-provenance`  
-**Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; open draft and unmerged at the last verified project snapshot.  
-**Knowledge-graph work:** PR #12 is reported by the investigator as a draft implementation; its current head, CI, review findings and integration status must be checked against GitHub before this matrix treats it as verified.
+**Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; ready for human technical review, unmerged; latest CI run #364 is in progress at this snapshot.  
+**Knowledge-graph work:** PR #12, branch `feat/knowledge-graph-visualization-v0.1`; ready for human technical review, unmerged; CI run #323 passed after Ruff import-order correction. It must be integrated only after PR #11's dependency is resolved.
 
 ## 1. How to read this matrix
 
@@ -28,9 +28,9 @@ A green CI run is software evidence, not ethics approval, independent ground tru
 
 | Objective | Public research question | Hypotheses | Evidence obligation |
 |---|---|---|---|
-| RO1 | RQ1 — Semantic preservation | H1 primary; H2 and H3 secondary | Independent invariant-level assessment, paired B3/B1 outcomes, reconciliation and loss-detection results |
-| RO2 | RQ2 — Cryptographic provenance and integrity | H4 secondary | B4/B3 provenance-continuity comparison and bounded claims about integrity, traceability and authenticity |
-| RO3 | RQ3 — Reproducible empirical evaluation | No separate confirmatory hypothesis | Reconstructable dataset, independent ground truth, frozen protocol/SAP, full accounting and independent reproduction |
+| RO1 | To what extent do the structured measures of semantic preservation capture the preservation or loss of task-related semantics across different types of AI-driven transformations? | H1 primary; H2 and H3 secondary | Independent invariant-level assessment, paired B3/B1 outcomes, reconciliation and loss-detection results |
+| RO2 | To what extent do canonicalization, content addressing, and digital signatures enable the verification of semantic transformation workflows? | H4 secondary | B4/B3 provenance-continuity comparison and bounded claims about integrity, traceability and authenticity |
+| RO3 | How should reproducible datasets and evaluation protocols be designed to assess and evaluate mechanisms for semantic preservation and provenance? | No separate confirmatory hypothesis | Reconstructable dataset, independent ground truth, frozen protocol/SAP, full accounting and independent reproduction |
 
 ### 2.2 Approved-proposal scope and precedence
 
