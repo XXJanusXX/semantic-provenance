@@ -69,7 +69,7 @@ def test_invariant_contracts_reject_invalid_types():
 def test_exact_comparator_uses_canonical_structured_values():
     definition = InvariantDefinition("INV-EXACT", "Entity", "$.entity")
     observation = compare_invariant_values(
-        definition, {"name": "cafe\\u0301", "id": 7}, {"id": 7, "name": "café"}
+        definition, {"name": "cafe\u0301", "id": 7}, {"id": 7, "name": "café"}
     )
     assert observation.status is InvariantStatus.PASS
 
