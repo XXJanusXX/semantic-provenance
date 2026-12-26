@@ -103,7 +103,7 @@ def test_response_rejects_missing_or_invalid_doi(doi) -> None:
         acquisition.validate_response(_payload([_record(doi=doi)]))
 
 
-@pytest.mark.parametrize("field", ["abstract", "fulltext", "content"])
+@pytest.mark.parametrize("field", ["abstract", "abstract_inverted_index", "fulltext", "content"])
 def test_response_rejects_excluded_content(field: str) -> None:
     record = _record()
     record[field] = {"synthetic": "content"}
