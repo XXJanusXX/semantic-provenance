@@ -245,6 +245,7 @@ class AdjudicationLedgerVerification:
 def verify_adjudication_ledger(
     ledger: Sequence[AdjudicationEvent],
     conflict_sets: Sequence[ConflictSet],
+    known_assertion_ids: Sequence[str],
     known_evidence_locator_ids: Sequence[str],
 ) -> AdjudicationLedgerVerification:
     """Verify unique IDs, digest integrity, conflict/evidence closure and linear chronology."""
@@ -254,6 +255,10 @@ def verify_adjudication_ledger(
         if conflict.conflict_id in conflicts:
             errors.append(f"DUPLICATE_CONFLICT_ID:{conflict.conflict_id}")
         conflicts[conflict.conflict_id] = conflict
+        conflict_errors = verify_conflict_set(
+            conflict, known_assertion_ids, known_evidence_locator_ids
+        )
+        errors.extend(f"INVALID_CONFLICT_SET:{conflict.conflict_id}:{item}" for item in conflict_errors)
     event_ids: set[str] = set()
     latest_by_conflict: dict[str, AdjudicationEvent] = {}
     for index, event in enumerate(ledger):
@@ -289,11 +294,14 @@ def append_adjudication_event(
     ledger: Sequence[AdjudicationEvent],
     event: AdjudicationEvent,
     conflict_sets: Sequence[ConflictSet],
+    known_assertion_ids: Sequence[str],
     known_evidence_locator_ids: Sequence[str],
 ) -> tuple[AdjudicationEvent, ...]:
     """Append an event only to a valid ledger and the latest event for its conflict."""
     existing = tuple(ledger)
-    report = verify_adjudication_ledger(existing, conflict_sets, known_evidence_locator_ids)
+    report = verify_adjudication_ledger(
+        existing, conflict_sets, known_assertion_ids, known_evidence_locator_ids
+    )
     if not report.valid:
         raise ValueError(f"cannot append to invalid adjudication ledger: {report.errors}")
     if event.event_id in {item.event_id for item in existing}:
