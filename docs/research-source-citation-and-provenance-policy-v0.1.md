@@ -10,11 +10,13 @@ A citation is not a substitute for licence permission, privacy/ethics review, co
 
 ## 2. Source-register requirements
 
-Each source must have a stable source_id and a record in research/source-register.json that validates against schemas/research-source-register.schema.json. Required fields include source type, title, creator, publisher, canonical URL, access date, citation, licence assessment, research role and status.
+Each source must have a stable source_id and a record in research/source-register.json that validates against schemas/research-source-register.schema.json. Required fields include source type, title, creator, publisher, canonical URL, access date, citation, licence assessment, research role and status. A source with status candidate, excluded or reference-only cannot be used to construct a benchmark dataset. Benchmark use requires status admitted; synthetic-fixture is permitted only for explicitly labelled software fixtures, never empirical analysis.
 
 For sources that are datasets or APIs, retain a record-identifier field. API-derived releases must additionally capture the exact endpoint, query/filter parameters, selected fields, sample seed, pagination, retrieval timestamp, response metadata and raw-response digest in the acquisition manifest. Do not put credentials or access tokens in the register, query manifest, logs or committed files.
 
 ## 3. Record-level provenance
+
+Every benchmark case must contain `metadata.source_reference` with the source-register ID, provider or stable local record identifier, and citation copied exactly from the register. Dataset manifests must contain the deduplicated source references, matching citation inventory and a digest of the complete source-register document. Manifest construction and replication preflight must fail closed for missing, unregistered, non-admitted or citation-mismatched references.
 
 Every acquired record must retain, where supplied by the provider:
 - provider/source ID and canonical record URL;
@@ -53,7 +55,7 @@ Before a dataset is admitted:
 6. dissertation citations and reference-list entries are reconciled;
 7. independent reconstruction instructions identify the source version and access conditions.
 
-A release must fail validation when a required source citation, source ID, record identifier or acquisition provenance field is missing. Exceptions must be explicitly documented and approved; do not silently substitute inferred metadata.
+A release must fail validation when a required source citation, source ID, record identifier or acquisition provenance field is missing, when a citation differs from its registered citation, when the source is not admitted, or when the source-register digest does not match. Exceptions must be explicitly documented and approved; do not silently substitute inferred metadata.
 
 ## 7. Current scope and limitations
 
