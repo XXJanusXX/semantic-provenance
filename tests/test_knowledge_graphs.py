@@ -28,7 +28,7 @@ def test_semantic_graph_maps_entities_relations_and_attributes():
     graph = build_semantic_graph(record)
     assert graph.graph_id == "KG01"
     assert {node.node_type for node in graph.nodes} >= {
-        "semantic_record", "entitie", "relation", "attribute"
+        "semantic_record", "entity", "relation", "attribute"
     }
     assert any(edge.relation == "subject" for edge in graph.edges)
     assert any(edge.relation == "object" for edge in graph.edges)
