@@ -190,9 +190,12 @@ def detect_semantic_changes(
     for field in declared:
         original = source_values[field.field_id]
         transformed = target_values[field.field_id]
-        if not original.present:
+        if not original.present and transformed.present:
+            status = InvariantStatus.INTRODUCED
+            rationale = "Field is introduced in the transformed target but absent from the source."
+        elif not original.present:
             status = InvariantStatus.NOT_APPLICABLE
-            rationale = "Field is absent from the source; no preservation claim is evaluated."
+            rationale = "Field is absent from both source and target; no preservation claim is evaluated."
         elif not transformed.present:
             status = InvariantStatus.FAIL
             rationale = "Source field is absent from the transformed target."
