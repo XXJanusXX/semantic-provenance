@@ -15,6 +15,9 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "jsonschema>=4.23"]
 
+[tool.setuptools]
+py-modules = ["semantic_provenance", "semantic_extraction"]
+
 [tool.setuptools.packages.find]
 include = ["semantic_provenance*"]
 
