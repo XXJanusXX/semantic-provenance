@@ -6,10 +6,10 @@ trusted timestamp authority or persistent database.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Iterable
 
 from semantic_provenance import sha256_digest
 

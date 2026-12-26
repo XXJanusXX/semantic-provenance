@@ -55,3 +55,16 @@ Synthetic tests cover stable dataset digests, content tampering, experiment mani
 - Environment/container digest capture and adapter-specific seed controls.
 - Statistical analysis implementation strictly from the approved frozen SAP.
 - Replication package, reporting tables and independent rerun procedures.
+
+
+## M4 annotation and synthetic boundary dataset increment
+
+The validation-sequence branch adds independent annotation vote contracts, two-rater Cohen's kappa, and explicit adjudicator decisions. The adjudication function requires two distinct annotators and a separate adjudicator; it does not silently apply majority voting. A deterministic synthetic boundary generator covers preservation, omission, introduction, substitution, polarity reversal, relation changes, temporal shifts, modality changes, unit conversion/error and a limited constraint contradiction pattern. These generated cases are engineering fixtures, not external data or empirical ground truth.
+
+## M5 SAP-governed analysis orchestration increment
+
+`sap_contract.py` adds endpoint specifications, draft/frozen SAP states, approval-reference gating, plan digest verification, method-pluggable endpoint execution and NONE/BONFERRONI/HOLM p-value adjustment within declared multiplicity families. It deliberately does not select tests, estimands, thresholds, populations or missing-data policies. Statistical methods must be registered and named in an externally approved frozen SAP. No live LENS/SCI-12 experiment is launched by this module.
+
+## M6 replication preflight scaffold
+
+`replication_preflight.py` verifies dataset and experiment manifest digests, dataset linkage, exact code revision, frozen SAP status, a non-empty dependency lock and immutable container image reference. `replication/` documents the lock-generation and container-build process. A complete release still requires the generated hash-pinned lock, verified base-image digest, licensed dataset and externally approved frozen SAP.
