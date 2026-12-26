@@ -192,7 +192,7 @@ def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
         "schema_version": "0.1.0",
         "dataset_id": "dataset-1",
         "dataset_version": "1.0.0",
-        "license_id": "CC-BY-4.0",
+        "license_id": "Apache-2.0",
         "source_citations": ["Synthetic fixtures for correctness-hardening preflight."],
         "source_references": [{
             "source_id": "SYNTHETIC_FIXTURES",
