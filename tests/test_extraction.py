@@ -3,9 +3,9 @@ from __future__ import annotations
 import pytest
 
 from semantic_extraction import (
+    SemanticField,
     detect_semantic_changes,
     extract_semantic_fields,
-    SemanticField,
 )
 from semantic_provenance import InvariantStatus
 
