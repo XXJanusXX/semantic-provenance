@@ -126,6 +126,7 @@ def verify_replication_inputs(
     declared_citations = dataset.get("source_citations")
     if (
         not isinstance(declared_citations, list)
+        or not all(isinstance(item, str) and item.strip() for item in declared_citations)
         or len(declared_citations) != len(set(declared_citations))
         or sorted(reference_citations) != sorted(declared_citations)
     ):
