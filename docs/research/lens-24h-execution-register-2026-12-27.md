@@ -78,16 +78,45 @@ IN22 translation alignment is not independent ground truth for LENS semantic inv
 | E0 | Component/integration test report on frozen candidate | Partial engineering validation; PR CI success is not full E0 closure |
 | E1 | Paired B3/B1 runner, case accounting and endpoint adapter | Not executed |
 | E2 | Reconciliation failure taxonomy and paired comparison adapter | Not executed |
-| E3 | Detector evaluation against independent oracle labels | Synthetic tests only; no independent held-out validation |
+| E3 | Detector evaluation against independent oracle labels | This repository contains synthetic boundary tests. Separate historical SCI-10 v0.2 records report bounded fixture agreement (26/26 in the project baseline); this is not external human adjudication or a new independent held-out H3 evaluation |
 | E4 | Provenance continuity capture and B4/B3 comparison | Software verification only; no empirical comparison |
 | E5 | Multi-stage/boundary runner and case grouping | Not executed |
 | E6 | Reproducibility package and practitioner-evaluation readiness | Infrastructure partial; independent replication/practitioner evidence pending |
 | E7 | DLT incremental comparison | Deferred unless separately approved |
 | E8 | Protocol interoperability | Exploratory/deferred unless separately approved |
 
-All H1–H4 remain scientifically untested in the confirmatory sense at this baseline. Do not infer support from CI, synthetic fixtures, graph projections, or cryptographic unit tests.
+All H1–H4 remain untested under the current confirmatory programme at this baseline. Historical SCI-10 fixture results are bounded prior engineering/evaluation evidence and must not be silently promoted into confirmatory support for H1–H4. Do not infer support from CI, synthetic fixtures, graph projections, or cryptographic unit tests.
 
-## 7. 24-hour delivery acceptance
+## 7. Historical SCI-10 / SCI-12 evidence reconciliation
+
+The wider LENS project has prior evidence and governance artifacts outside the current semantic-provenance repository. They must be retained in the dissertation evidence lineage rather than erased, but they must not be conflated with the new repository's implementation or with confirmatory H1–H4 results.
+
+### 7.1 SCI-10 v0.2
+
+- Existing project records designate SCI-10 v0.2 as eligible bounded benchmark authority for SCI-12, with a frozen benchmark/semantic-truth version.
+- The project baseline reports 26 cases (13 pilot, 7 expansion and 6 held-out) and 26/26 detector/ground-truth agreements. Before this result is used in a thesis claim, link the exact source-repository commit, benchmark JSON, result JSON, reconciliation audit and digests.
+- The authority is explicitly bounded. It does not imply generalization beyond its declared benchmark domain.
+- Historical limitations remain: balanced benchmark promotion, the earlier 39-case target, external human independent review, closure-level contamination/leakage audit, and prospective held-out transformation and representation families.
+- Computational independence from the detector is not equivalent to external human independent adjudication.
+
+### 7.2 SCI-12
+
+- The historical SCI-12 benchmark-authority artifact marks SCI-10 v0.2 eligible as bounded authority, subject to the remaining freeze-readiness requirements.
+- The controlled LENS SAP v0.1 is recorded as DRAFT / NOT FROZEN. A proposed amendment is also explicitly NOT APPROVED / NOT FROZEN.
+- The SCI-12 preflight reconciliation records GOVERNANCE_BLOCKED while the SAP is not frozen; actual B0–B4 manifests, adapter/input-isolation evidence, applicable gate decisions and explicit researcher authorization remain outstanding.
+- Therefore no formal SCI-12 comparative execution is authorized by the existence of the benchmark, schema, condition definitions or code. Do not execute formal B0 or later conditions until the controlling SAP and all applicable gates are satisfied.
+
+### 7.3 LENS-specific and dissertation gate status
+
+The established master dissertation architecture retains LENS-G0–G20 and separate CH1–CH6 gates. Its recorded baseline identifies G0/G1 as locked; G2–G11 and G14–G19 as open; and G12/G13/G20 as activated evidence paths that remain open and require their own evidence. G12 (LLM-judge secondary validation) and G13 (human adjudication) are strengthening evidence paths, not substitutes for deterministic ground truth. G20 is a bounded DLT transaction-integrity extension; its activation does not make B5 a mandatory primary condition or justify a semantic-correctness claim from ledger integrity.
+
+The DSRM G1–G8 programme gates remain a separate sequence. A crosswalk must map them to, but must not overwrite, the chapter and LENS-specific gates.
+
+### 7.4 Required reconciliation action
+
+Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register/master-architecture precedence decision to the central traceability matrix. Until this is done, classify historical results as bounded prior evidence, SCI-12 as governance-blocked, and current PR #11/#12 as engineering candidates only.
+
+## 8. 24-hour delivery acceptance
 
 ### Engineering release candidate
 - PR #11 review issues resolved or explicitly documented.
@@ -112,7 +141,7 @@ All H1–H4 remain scientifically untested in the confirmatory sense at this bas
 - Chapters 5–6 contain no invented empirical conclusions; unresolved claims remain placeholders or limitations.
 - Claim-to-evidence register links every empirical statement to an authorized run and approved analysis.
 
-## 8. Evidence and decision log
+## 9. Evidence and decision log
 
 | Date | Event | Evidence |
 |---|---|---|
@@ -120,7 +149,7 @@ All H1–H4 remain scientifically untested in the confirmatory sense at this bas
 | 2026-12-27 | PR #12 metadata, changed-file inventory, reviews and CI inspected | PR #12; head SHA 1fa6bd2fe04e76cff9705e08f070f6d69a24083f; CI run 52006959500; no submitted reviews |
 | 2026-12-27 | Research-plan and institutional-screening limitations reconciled | LENS DSRM Testing and Experimental Design Plan(2).md; PR #11 ethics assessment and dataset eligibility register |
 
-## 9. Release decision
+## 10. Release decision
 
 **Current decision: DEVELOPMENT / INTEGRATION CANDIDATE ONLY.**
 
