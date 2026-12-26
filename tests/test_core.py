@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -75,7 +75,7 @@ def test_duplicate_and_undeclared_invariants_are_rejected():
 
 
 def test_provenance_chain_builds_and_verifies():
-    timestamp = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    timestamp = datetime(2026, 1, 1, tzinfo=UTC)
     first = build_provenance_record(
         record_id="REC-001", activity="normalise",
         input_value={"text": "hello"}, output_value={"text": "Hello"},
