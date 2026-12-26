@@ -14,11 +14,21 @@ This repository is the public research and software home for investigating how t
 
 H1 is the sole primary hypothesis (semantic fidelity). H2–H4 are secondary hypotheses (reconciliation failure rate, detection performance on positive semantic-loss boundary cases, and provenance continuity). RQ3 is methodological and has no separate confirmatory hypothesis. These statements are research propositions, not established findings.
 
+## Research workstreams
+
+Implementation is separated into three dedicated branches:
+
+- [RQ1 — Semantic preservation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq1-semantic-preservation)
+- [RQ2 — Cryptographic provenance](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq2-cryptographic-provenance)
+- [RQ3 — Reproducible evaluation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq3-reproducible-evaluation)
+
+Each workstream is delivered through its own pull request. The PR dependency chain is stacked where shared contracts are required. `main` is reserved for reviewed, validated and explicitly approved integrated implementation. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
+
 ## Research status
 
-An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, deterministic comparators for structured values (`EXACT`, `SET_EQUAL` and `NUMERIC_TOLERANCE`), a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. Provenance records can be serialized as JSON-compatible dictionaries and checked against the published schema. Its implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability.
+An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system.
 
-Confirmatory evaluation remains subject to the controlled protocol, new benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation. No confirmatory result should be inferred from code, tests, fixtures or documentation.
+Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
 
 The canonicalization profile is constrained and is not claimed as full RFC 8785/JCS compliance. Digital-signature authenticity is not yet implemented. A successful integrity or provenance check does not establish semantic correctness.
 
@@ -30,12 +40,15 @@ The canonicalization profile is constrained and is not claimed as full RFC 8785/
 - [Research contributions](docs/research/research-contributions.md)
 - [Research boundaries and limitations](docs/research/research-boundaries.md)
 - [Core prototype notes](docs/implementation/core-prototype-v0.1.md)
+- [RQ1 semantic contract increment v0.3](docs/implementation/rq1-semantic-contracts-v0.3.md)
+- [Semantic representation schema](schemas/semantic-representation.schema.json)
+- [Invariant registry schema](schemas/invariant-registry.schema.json)
 - [LENS architecture](docs/architecture/figure-1-lens-high-level-architecture.mmd)
 - [Experimental design](docs/architecture/figure-2-experimental-conditions-hypothesis-mapping.mmd)
 
 ## Development
 
-Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only.
+Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only. CI validates Python compilation, Ruff, pytest coverage and all JSON schemas.
 
 ## Licensing and citation
 
