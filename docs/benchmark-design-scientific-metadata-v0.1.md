@@ -19,9 +19,9 @@ The approved proposal defines the following conditions. The condition labels and
 | Condition | Definition | Role in the approved design |
 |---|---|---|
 | B0 | Direct transformation | Reference/diagnostic condition |
-| B1 | Ollama-mediated direct transformation | Direct baseline for H1 and H2 |
+| B1 | Ollama-mediated direct transformation | Direct baseline for H1 and H2; adapter implemented, live runtime validation pending |
 | B2 | Semantic/ontological mediation | Diagnostic/supporting comparator |
-| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1 and H2 |
+| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1 and H2; end-to-end orchestration and matched-run validation pending |
 | B4 | B3 plus conventional integrity and provenance mechanisms | Comparison condition for H4 |
 | B5 | B4 plus distributed-ledger technology | Optional and deferred; outside the core four-hypothesis confirmatory design |
 
