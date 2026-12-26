@@ -35,7 +35,8 @@ The repository does not bundle third-party datasets. Confirm licence rights, cit
       --experiment-manifest path/to/experiment-manifest.json \
       --sap-plan path/to/frozen-sap.json \
       --environment-lock replication/requirements.lock.txt \
-      --container-image 'python:3.13-slim@sha256:<verified-digest>' \\\n      --source-register research/source-register.json
+      --container-image 'python:3.13-slim@sha256:<verified-digest>' \
+      --source-register research/source-register.json
 
 Preflight verifies manifest digests, source-register digest, registered source IDs, record identifiers, exact citation matches and source admission status, dataset/experiment linkage, exact code revision, frozen SAP status, lock-file presence and immutable container pinning. It does not authorise an experiment or validate dataset licensing.
 
