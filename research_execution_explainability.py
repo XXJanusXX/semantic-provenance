@@ -111,7 +111,11 @@ def _trace_payload(
         "execution_id": execution_id,
         "runner_id": runner_id,
         "runner_version": runner_version,
-        "steps": [asdict(step) | {"status": step.status.value} for step in steps],
+        "steps": [
+            asdict(step)
+            | {"status": step.status.value, "error_codes": list(step.error_codes)}
+            for step in steps
+        ],
         "input_manifest_digest": input_manifest_digest,
         "output_manifest_digest": output_manifest_digest,
     }
