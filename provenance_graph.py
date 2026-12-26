@@ -138,7 +138,14 @@ def _bundle_payload(
     return {
         "schema_version": "0.1.0",
         "bundle_id": bundle_id,
-        "nodes": [asdict(node) for node in nodes],
+        "nodes": [
+            {
+                "record_id": node.record_id,
+                "record_digest": node.record_digest,
+                "parent_digests": list(node.parent_digests),
+            }
+            for node in nodes
+        ],
         "evidence": [
             {
                 "record_id": item.record.record_id,

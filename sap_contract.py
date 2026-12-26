@@ -141,6 +141,7 @@ def verify_frozen_sap_plan(plan: StatisticalAnalysisPlan) -> bool:
         "schema_version": plan.schema_version,
         "plan_id": plan.plan_id,
         "version": plan.version,
+        "status": SAPStatus.FROZEN.value,
         "endpoints": [asdict(item) for item in plan.endpoints],
         "multiplicity_method": plan.multiplicity_method,
         "approval_reference": plan.approval_reference,
