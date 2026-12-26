@@ -136,6 +136,7 @@ def test_replication_preflight_accepts_consistent_synthetic_inputs(
 ) -> None:
     root, lock = _fixtures(tmp_path)
     result = _verify(root, lock)
+    assert result["preflight_scope"] == "integrity-and-reproducibility-checks-only-not-research-authorization"
     assert result["dataset_digest"]
     assert result["environment_lock_sha256"]
     assert result["code_revision"] == REVISION
