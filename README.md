@@ -47,6 +47,7 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [Scientific metadata benchmark design](docs/benchmark-design-scientific-metadata-v0.1.md)
 - [Dataset eligibility register](docs/dataset-eligibility-register-v0.1.md)
 - [Research source citation and provenance policy](docs/research-source-citation-and-provenance-policy-v0.1.md)
+- [Preliminary ethics, privacy and data-management assessment](docs/ethics-privacy-data-management-assessment-v0.1.md)
 - [Machine-readable research source register](research/source-register.json)
 - [Research source register schema](schemas/research-source-register.schema.json)
 - [OpenAlex acquisition utility](openalex_acquisition.py)
