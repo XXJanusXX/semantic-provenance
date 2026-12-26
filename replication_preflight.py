@@ -139,7 +139,7 @@ def verify_replication_inputs(
     if experiment.get("code_revision") != current_revision:
         raise ValueError("experiment code revision does not match the checked-out revision")
     if sap.get("status") != "FROZEN" or not sap.get("approval_reference"):
-        raise ValueError("replication requires a frozen, externally approved SAP")
+        raise ValueError("replication requires a frozen SAP declaration and approval reference; reference authenticity and execution authorization must be verified externally")
     if not re.fullmatch(r".+@sha256:[0-9a-f]{64}", container_image):
         raise ValueError("container image must be pinned by immutable sha256 digest")
     if not environment_lock.is_file() or not environment_lock.read_bytes().strip():
@@ -182,6 +182,7 @@ def verify_replication_inputs(
     _validate_environment_lock(lock_text)
     lock_digest = hashlib.sha256(lock_bytes).hexdigest()
     return {
+        "preflight_scope": "integrity-and-reproducibility-checks-only-not-research-authorization",
         "dataset_digest": dataset_digest,
         "experiment_digest": experiment["manifest_digest"],
         "sap_digest": sap["plan_digest"],
