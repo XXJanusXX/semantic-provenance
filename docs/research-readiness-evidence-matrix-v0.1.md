@@ -39,10 +39,10 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 
 | Gate ID | Required evidence | Existing artifact | Status | Must be true before acquisition/admission |
 |---|---|---|---|---|
-| D-01 | Candidate source and scope identified | Approved LENS DBA proposal; `docs/dataset-eligibility-register-v0.1.md` | DRAFT | Define primary multilingual/Dravidian and enterprise-style benchmark portfolio; treat OpenAlex as supplementary only |
-| D-02 | Dated source/licence review | `docs/implementation/openalex-source-review-2026-12-26.md` | COMPLETE — desk review only | Re-verify authoritative terms immediately before acquisition |
+| D-01 | Candidate source and scope identified | Approved LENS DBA proposal; `docs/dataset-eligibility-register-v0.1.md` | DRAFT | IN22-Gen/IN22-Conv identified as primary Dravidian-language candidate (four major Dravidian configurations); update institutional review/access terms and formally admit; enterprise-style synthetic/anonymized scenarios remain a separate supporting layer; OpenAlex supplementary only |
+| D-02 | Dated source/licence review | OpenAlex desk review; IN22 dataset cards accessed 2026-12-27 | PARTIAL — source-level only | Re-verify OpenAlex terms; review exact IN22 revision, CC-BY-4.0 conditions and Hugging Face access gate immediately before acquisition |
 | D-03 | Scope excludes uncleared full text/abstracts/PDFs | Dataset register; benchmark design; acquisition utility | COMPLETE — design constraint | Verify actual response contains no excluded content |
-| D-04 | Institutional privacy/ethics assessment | Not yet recorded | PENDING | Document applicable determination and approval/reference |
+| D-04 | Institutional privacy/ethics assessment | `docs/ethics-privacy-data-management-assessment-v0.1.md` | PENDING — current screening excludes IN22 | Obtain written institutional determination covering IN22 access conditions, language data processing, storage, annotation and publication |
 | D-05 | Storage, retention, access, backup and redistribution decisions | Not yet recorded | PENDING | Approve research workspace and handling plan |
 | D-06 | Frozen acquisition query and sampling rationale | Acquisition utility and workflow note | DRAFT | Approve filter, fields, date range, seed and feasibility-sample rationale |
 | D-07 | Acquisition record and raw response digest | No acquired records | NOT STARTED | Acquire only after authorization; preserve raw bytes and manifest |
@@ -55,7 +55,7 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 | C-04 | Dissertation in-text/reference-list reconciliation | Dissertation citation audit not started | NOT STARTED | Reconcile all cited claims, data, methods, tables and figures against APA 7 references |
 | C-05 | Citation/source-register CI validation | JSON schemas; benchmark tests; replication preflight tests; CI | COMPLETE — engineering validation | Re-run CI after changes; validate real admitted source records before dataset release |
 
-**Current dataset decision:** OpenAlex standard API/standard snapshot (supplementary benchmark only) is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire. The current source register is a candidate inventory, not evidence that these sources were used.
+**Current dataset decision:** IN22-Gen/IN22-Conv are the primary Dravidian-language benchmark candidates, conditional on institutional review, exact access-term verification, revision pinning and formal admission. The initial candidate language subset is Tamil, Telugu, Kannada and Malayalam. OpenAlex is supplementary only. No records have been downloaded, acquired, admitted, frozen or annotated. The source register is a candidate inventory, not evidence that these sources were used.
 
 ## 5. Annotation and ground-truth gate
 
@@ -125,10 +125,11 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 
 ## 10. Immediate next actions
 
-1. Complete technical review of PR #11 as the consolidated implementation candidate; resolve any review findings before merge.
-2. Obtain investigator/institutional decisions for dataset use, privacy/ethics, storage and retention.
-3. After those decisions, recheck OpenAlex terms and authorize a bounded feasibility acquisition.
-4. Inspect the acquired sample and record its eligibility decision before benchmark construction.
+1. Complete human technical review of PR #11; resolve findings before merge.
+2. Obtain institutional decisions for IN22 access, privacy/ethics, storage, retention and Hugging Face access conditions.
+3. Pin the exact IN22 revision and verify CC-BY-4.0 terms, attribution and the account-information access gate before authorized acquisition.
+4. Inspect the acquired IN22 language subset and record its eligibility decision before benchmark construction.
+5. Retain OpenAlex only as a supplementary source-grounded metadata benchmark, subject to its separate admission gate.
 5. Finalise the annotation instrument and independent annotation arrangements.
 6. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
 7. Obtain explicit execution authorization before any pilot or confirmatory work.
