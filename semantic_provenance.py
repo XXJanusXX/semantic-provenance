@@ -17,6 +17,7 @@ class InvariantStatus(StrEnum):
     FAIL = "FAIL"
     UNKNOWN = "UNKNOWN"
     NOT_APPLICABLE = "NOT_APPLICABLE"
+    INTRODUCED = "INTRODUCED"
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +69,7 @@ class EvaluationReport:
     semantic_loss: float | None
     observations: tuple[InvariantObservation, ...]
     critical_failed: int = 0
+    introduced: int = 0
 
     @property
     def has_material_failure(self) -> bool:
@@ -76,6 +78,10 @@ class EvaluationReport:
     @property
     def has_critical_failure(self) -> bool:
         return self.critical_failed > 0
+
+    @property
+    def has_introduced_information(self) -> bool:
+        return self.introduced > 0
 
 
 def _normalise(value: Any, path: str = "$") -> Any:
@@ -150,6 +156,7 @@ def evaluate_invariants(
     failed = sum(item.status is InvariantStatus.FAIL for item in reconciled)
     unknown = sum(item.status is InvariantStatus.UNKNOWN for item in reconciled)
     not_applicable = sum(item.status is InvariantStatus.NOT_APPLICABLE for item in reconciled)
+    introduced = sum(item.status is InvariantStatus.INTRODUCED for item in reconciled)
     critical_failed = sum(
         item.status is InvariantStatus.FAIL
         and definition_by_id[item.invariant_id].criticality == "REQUIRED"
@@ -158,7 +165,7 @@ def evaluate_invariants(
     denominator = passed + failed
     return EvaluationReport(
         total=len(defs),
-        applicable=denominator + unknown,
+        applicable=denominator + unknown + introduced,
         passed=passed,
         failed=failed,
         unknown=unknown,
@@ -167,6 +174,7 @@ def evaluate_invariants(
         semantic_loss=failed / denominator if denominator else None,
         observations=reconciled,
         critical_failed=critical_failed,
+        introduced=introduced,
     )
 
 
