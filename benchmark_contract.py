@@ -75,6 +75,7 @@ class DatasetManifest:
     license_id: str
     source_citations: tuple[str, ...]
     source_references: tuple[tuple[str, str, str], ...]
+    source_registry_digest: str
     case_ids: tuple[str, ...]
     case_digests: tuple[tuple[str, str], ...]
     manifest_digest: str
@@ -129,6 +130,8 @@ def _validated_source_registry(
     source_register: Mapping[str, Any],
 ) -> dict[str, Mapping[str, Any]]:
     """Validate a parsed source-register document and index entries by source_id."""
+    if not isinstance(source_register, Mapping):
+        raise TypeError("source_register must be a mapping")
     if source_register.get("schema_version") != "0.1.0":
         raise ValueError("source register schema_version must be 0.1.0")
     entries = source_register.get("sources")
@@ -236,6 +239,7 @@ def build_dataset_manifest(
         "license_id": license_id,
         "source_citations": resolved_citations,
         "source_references": [list(item) for item in source_references],
+        "source_registry_digest": _digest_payload(source_register),
         "case_ids": ids,
         "case_digests": [list(item) for item in case_digests],
     }
@@ -246,6 +250,7 @@ def build_dataset_manifest(
         license_id=license_id,
         source_citations=tuple(payload["source_citations"]),
         source_references=tuple(source_references),
+        source_registry_digest=payload["source_registry_digest"],
         case_ids=tuple(ids),
         case_digests=tuple(case_digests),
         manifest_digest=_digest_payload(payload),
