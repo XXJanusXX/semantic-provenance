@@ -164,3 +164,20 @@ def test_semantic_graph_namespaces_identifiers_by_node_type():
         and edge.relation == "subject"
         for edge in graph.edges
     )
+
+
+
+def test_provenance_graph_resolves_predecessor_when_records_are_out_of_order():
+    records = [
+        {"record_id": "p2", "activity": "transform", "record_digest": "r2",
+         "previous_record_digest": "r1"},
+        {"record_id": "p1", "activity": "extract", "record_digest": "r1",
+         "previous_record_digest": None},
+    ]
+    graph = build_provenance_graph(records)
+    assert any(
+        edge.source == "provenance:p1"
+        and edge.target == "provenance:p2"
+        and edge.relation == "precedes"
+        for edge in graph.edges
+    )
