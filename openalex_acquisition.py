@@ -75,7 +75,7 @@ def validate_response(payload: Any) -> None:
     for index, record in enumerate(results):
         if not isinstance(record, dict):
             raise ValueError(f"OpenAlex result {index} must be an object")
-        if "abstract" in record or "fulltext" in record or "content" in record:
+        if any(field in record for field in ("abstract", "abstract_inverted_index", "fulltext", "content")):
             raise ValueError(
                 f"OpenAlex result {index} contains excluded abstract/full-text content"
             )
