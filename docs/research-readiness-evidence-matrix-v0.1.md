@@ -1,6 +1,6 @@
-# Research readiness and evidence matrix v0.1 — DRAFT
+# Research readiness and evidence matrix v0.2 — DRAFT
 
-**Status:** Project-control artifact for investigator review. This matrix tracks engineering, dataset, annotation, statistical, authorization and replication evidence. It is not protocol approval, dataset admission, SAP approval, or permission to execute a pilot or confirmatory experiment.
+**Status:** Project-control artifact for investigator review. This matrix tracks engineering, dataset, citation, annotation, statistical, authorization and replication evidence. It is not protocol approval, dataset admission, SAP approval, or permission to execute a pilot or confirmatory experiment.
 
 **As-of date:** 2026-12-26  
 **Research repository:** `XXJanusXX/semantic-provenance`  
@@ -33,7 +33,7 @@
 
 RQ3 remains methodological and has no separate confirmatory hypothesis. The matrix intentionally does not select tests, thresholds, sample size, effect sizes, alpha allocation or missing-data handling.
 
-## 4. Dataset admission gate
+## 4. Dataset admission and source-citation gate
 
 | Gate ID | Required evidence | Existing artifact | Status | Must be true before acquisition/admission |
 |---|---|---|---|---|
@@ -47,8 +47,13 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 | D-08 | Sample quality and duplicate/missingness inspection | No sample | BLOCKED | Inspect acquired candidate after D-04/D-05 authorization |
 | D-09 | Benchmark inclusion/exclusion and leakage policy | Benchmark design draft | DRAFT | Freeze work-level partitioning, deduplication and exclusions |
 | D-10 | Independent access/reconstruction | Not tested | PENDING | Demonstrate lawful independent access to the same version |
+| C-01 | Central source register and citation schema | `research/source-register.json`; `schemas/research-source-register.schema.json` | COMPLETE — initial candidate register | Add every source actually used; validate citation and metadata against authoritative records |
+| C-02 | Record-level source ID and provider identifier | Citation/provenance policy | DRAFT — policy defined, runtime enforcement pending | Ensure every acquired record links to a registered source and retains provider ID/DOI where available |
+| C-03 | Dataset and experiment manifests reference source IDs and citations | Benchmark contract and acquisition manifest | PARTIAL — dataset manifest stores free-text citations; source IDs not yet linked | Extend manifests and validators to require registered source IDs and citations |
+| C-04 | Dissertation in-text/reference-list reconciliation | Dissertation citation audit not started | NOT STARTED | Reconcile all cited claims, data, methods, tables and figures against APA 7 references |
+| C-05 | Citation/source-register CI validation | JSON schema and CI instance validation | COMPLETE — register-level validation only | Add record-level completeness and manifest cross-reference tests before dataset release |
 
-**Current dataset decision:** OpenAlex standard API/standard snapshot is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire.
+**Current dataset decision:** OpenAlex standard API/standard snapshot is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire. The current source register is a candidate inventory, not evidence that these sources were used.
 
 ## 5. Annotation and ground-truth gate
 
@@ -126,6 +131,8 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 5. Finalise the annotation instrument and independent annotation arrangements.
 6. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
 7. Obtain explicit execution authorization before any pilot or confirmatory work.
-8. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
+8. Extend dataset and experiment manifests to bind source-register IDs, record-level citations and source-record identifiers; add tests for missing or unresolved citations.
+9. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
+10. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
 
 **Change control:** Update this matrix only when a traceable artifact, decision, approval or execution record exists. Do not change a status based solely on intention or code availability.
