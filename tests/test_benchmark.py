@@ -62,7 +62,7 @@ def _manifests(cases):
         cases,
         dataset_id="SYNTHETIC-001",
         dataset_version="0.1.0",
-        license_id="CC0-1.0",
+        license_id="Apache-2.0",
         source_citations=(SYNTHETIC_CITATION,),
         source_register=_source_register(),
     )
@@ -84,12 +84,12 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     first = _case("CASE-002")
     second = _case("CASE-001")
     left = build_dataset_manifest(
-        [first, second], dataset_id="D", dataset_version="1", license_id="CC0",
+        [first, second], dataset_id="D", dataset_version="1", license_id="Apache-2.0",
         source_citations=(SYNTHETIC_CITATION,),
         source_register=_source_register(),
     )
     right = build_dataset_manifest(
-        [second, first], dataset_id="D", dataset_version="1", license_id="CC0",
+        [second, first], dataset_id="D", dataset_version="1", license_id="Apache-2.0",
         source_citations=(SYNTHETIC_CITATION,),
         source_register=_source_register(),
     )
@@ -218,7 +218,7 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
     with pytest.raises(ValueError, match="missing metadata.source_reference"):
         build_dataset_manifest(
             [replace(case, metadata={"task": "no-source"})],
-            dataset_id="D", dataset_version="1", license_id="CC0",
+            dataset_id="D", dataset_version="1", license_id="Apache-2.0",
             source_citations=(SYNTHETIC_CITATION,), source_register=_source_register(),
         )
 
@@ -235,7 +235,7 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
     )
     with pytest.raises(ValueError, match="unregistered source"):
         build_dataset_manifest(
-            [unknown], dataset_id="D", dataset_version="1", license_id="CC0",
+            [unknown], dataset_id="D", dataset_version="1", license_id="Apache-2.0",
             source_citations=(SYNTHETIC_CITATION,), source_register=_source_register(),
         )
 
@@ -252,7 +252,7 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
     )
     with pytest.raises(ValueError, match="not admitted"):
         build_dataset_manifest(
-            [candidate], dataset_id="D", dataset_version="1", license_id="CC0",
+            [candidate], dataset_id="D", dataset_version="1", license_id="Apache-2.0",
             source_citations=("OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/",),
             source_register=_source_register(),
         )
@@ -269,7 +269,7 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
     )
     with pytest.raises(ValueError, match="does not match source register"):
         build_dataset_manifest(
-            [wrong_citation], dataset_id="D", dataset_version="1", license_id="CC0",
+            [wrong_citation], dataset_id="D", dataset_version="1", license_id="Apache-2.0",
             source_citations=("A different citation.",), source_register=_source_register(),
         )
 
@@ -277,6 +277,6 @@ def test_dataset_manifest_rejects_missing_unregistered_candidate_and_mismatched_
 def test_dataset_manifest_rejects_empty_case_inventory():
     with pytest.raises(ValueError, match="at least one benchmark case"):
         build_dataset_manifest(
-            [], dataset_id="EMPTY", dataset_version="1", license_id="CC0",
+            [], dataset_id="EMPTY", dataset_version="1", license_id="Apache-2.0",
             source_citations=(), source_register=_source_register(),
         )
