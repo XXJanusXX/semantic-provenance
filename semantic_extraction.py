@@ -7,7 +7,8 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Any
+from enum import StrEnum
+from typing import Any, Protocol
 
 from semantic_provenance import (
     EvaluationReport,
@@ -29,8 +30,11 @@ class SemanticField:
     criticality: str = "REQUIRED"
 
     def __post_init__(self) -> None:
-        if not all((self.field_id.strip(), self.description.strip(), self.semantic_path.strip())):
-            raise ValueError("field ID, description and semantic path must be non-empty")
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (self.field_id, self.description, self.semantic_path)
+        ):
+            raise ValueError("field ID, description and semantic path must be non-empty strings")
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
         _path_segments(self.semantic_path)
@@ -44,6 +48,70 @@ class ExtractedSemanticField:
     semantic_path: str
     present: bool
     value: Any = None
+
+
+class ExtractionStatus(StrEnum):
+    COMPLETE = "COMPLETE"
+    PARTIAL = "PARTIAL"
+    FAILED = "FAILED"
+
+
+@dataclass(frozen=True, slots=True)
+class ExtractionResult:
+    """Adapter-neutral result; it does not imply independent ground truth."""
+
+    adapter_id: str
+    adapter_version: str
+    status: ExtractionStatus
+    fields: tuple[ExtractedSemanticField, ...]
+    errors: tuple[str, ...] = ()
+
+
+class SemanticExtractor(Protocol):
+    """Contract for deterministic, ontology-backed or model-backed adapters."""
+
+    adapter_id: str
+    adapter_version: str
+
+    def extract(
+        self,
+        payload: Mapping[str, Any],
+        fields: Iterable[SemanticField],
+    ) -> ExtractionResult: ...
+
+
+class StructuredRecordExtractor:
+    """Reference adapter for explicitly declared paths in structured records."""
+
+    adapter_id = "structured-record-paths"
+    adapter_version = "0.1.0"
+
+    def extract(
+        self,
+        payload: Mapping[str, Any],
+        fields: Iterable[SemanticField],
+    ) -> ExtractionResult:
+        try:
+            extracted = extract_semantic_fields(payload, fields)
+        except (TypeError, ValueError) as exc:
+            return ExtractionResult(
+                adapter_id=self.adapter_id,
+                adapter_version=self.adapter_version,
+                status=ExtractionStatus.FAILED,
+                fields=(),
+                errors=(f"{type(exc).__name__}: {exc}",),
+            )
+        status = (
+            ExtractionStatus.COMPLETE
+            if all(item.present for item in extracted)
+            else ExtractionStatus.PARTIAL
+        )
+        return ExtractionResult(
+            adapter_id=self.adapter_id,
+            adapter_version=self.adapter_version,
+            status=status,
+            fields=extracted,
+        )
 
 
 def _path_segments(path: str) -> tuple[str, ...]:
@@ -148,8 +216,12 @@ def detect_semantic_changes(
 
 
 __all__ = [
+    "ExtractionResult",
+    "ExtractionStatus",
     "ExtractedSemanticField",
+    "SemanticExtractor",
     "SemanticField",
+    "StructuredRecordExtractor",
     "detect_semantic_changes",
     "extract_semantic_fields",
 ]
