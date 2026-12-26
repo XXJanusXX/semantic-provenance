@@ -62,6 +62,9 @@ class OllamaTransformResult:
     total_duration_ns: int | None
     load_duration_ns: int | None
     prompt_digest: str
+    system_instruction_digest: str
+    task_instruction_digest: str
+    source_input_digest: str
     request_digest: str
     response_digest: str
     output_digest: str
@@ -194,6 +197,9 @@ class OllamaChatAdapter:
             total_duration_ns=optional_nonnegative_int("total_duration"),
             load_duration_ns=optional_nonnegative_int("load_duration"),
             prompt_digest=sha256_digest({"system": system_instruction, "task": task_instruction, "source": source_text}),
+            system_instruction_digest=sha256_digest({"system": system_instruction}),
+            task_instruction_digest=sha256_digest({"task": task_instruction.strip()}),
+            source_input_digest=sha256_digest({"source": source_text}),
             request_digest=sha256_digest(payload),
             response_digest=sha256_digest(dict(response)),
             output_digest=sha256_digest({"content": content}),
