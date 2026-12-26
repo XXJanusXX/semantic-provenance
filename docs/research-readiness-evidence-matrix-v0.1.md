@@ -1,6 +1,6 @@
 # Research readiness and evidence matrix v0.2 — DRAFT
 
-**Status:** Project-control artifact for investigator review. This matrix tracks engineering, dataset, citation, annotation, statistical, authorization and replication evidence. It is not protocol approval, dataset admission, SAP approval, or permission to execute a pilot or confirmatory experiment.
+**Status:** Project-control artifact aligned to the investigator-designated approved LENS DBA proposal. It tracks engineering, dataset, citation, annotation, statistical, authorization and replication evidence. Proposal approval is not dataset admission, SAP approval, institutional ethics determination, or permission to execute a pilot or confirmatory experiment.
 
 **As-of date:** 2026-12-26  
 **Research repository:** `XXJanusXX/semantic-provenance`  
@@ -15,6 +15,8 @@
 - **NOT STARTED:** no execution evidence exists.
 
 ## 2. Research-question traceability
+
+The approved proposal is the controlling research-scope reference. It establishes three RQs, four hypotheses (H1 primary; H2–H4 secondary), B0–B5 conditions, and a principal Dravidian-language evaluation emphasis subject to data quality, licensed resources and annotation feasibility. OpenAlex scholarly metadata is supplementary and cannot alone operationalize the approved language/enterprise transformation scope. See `docs/dissertation-traceability-matrix-v0.1.md` for the full chapter, experiment and gate crosswalk.
 
 | Research question | Required research evidence | Software / document trace | Current status | Closure criterion |
 |---|---|---|---|---|
@@ -37,7 +39,7 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 
 | Gate ID | Required evidence | Existing artifact | Status | Must be true before acquisition/admission |
 |---|---|---|---|---|
-| D-01 | Candidate source and scope identified | `docs/dataset-eligibility-register-v0.1.md` | DRAFT | Investigator confirms source and research relevance |
+| D-01 | Candidate source and scope identified | Approved LENS DBA proposal; `docs/dataset-eligibility-register-v0.1.md` | DRAFT | Define primary multilingual/Dravidian and enterprise-style benchmark portfolio; treat OpenAlex as supplementary only |
 | D-02 | Dated source/licence review | `docs/implementation/openalex-source-review-2026-12-26.md` | COMPLETE — desk review only | Re-verify authoritative terms immediately before acquisition |
 | D-03 | Scope excludes uncleared full text/abstracts/PDFs | Dataset register; benchmark design; acquisition utility | COMPLETE — design constraint | Verify actual response contains no excluded content |
 | D-04 | Institutional privacy/ethics assessment | Not yet recorded | PENDING | Document applicable determination and approval/reference |
@@ -53,7 +55,7 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 | C-04 | Dissertation in-text/reference-list reconciliation | Dissertation citation audit not started | NOT STARTED | Reconcile all cited claims, data, methods, tables and figures against APA 7 references |
 | C-05 | Citation/source-register CI validation | JSON schemas; benchmark tests; replication preflight tests; CI | COMPLETE — engineering validation | Re-run CI after changes; validate real admitted source records before dataset release |
 
-**Current dataset decision:** OpenAlex standard API/standard snapshot is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire. The current source register is a candidate inventory, not evidence that these sources were used.
+**Current dataset decision:** OpenAlex standard API/standard snapshot (supplementary benchmark only) is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire. The current source register is a candidate inventory, not evidence that these sources were used.
 
 ## 5. Annotation and ground-truth gate
 
