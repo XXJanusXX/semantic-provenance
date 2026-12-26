@@ -10,10 +10,6 @@ from provenance_graph import (
     build_signed_evidence_bundle,
     verify_signed_evidence_bundle,
 )
-from semantic_paths import parse_semantic_path, resolve_semantic_path
-from semantic_provenance import InvariantStatus, build_provenance_record, sha256_digest
-from semantic_provenance_crypto import generate_ed25519_keypair, sign_provenance_record
-from semantic_reconciliation import SemanticChangeType, reconcile_semantic_records
 from sap_contract import (
     EndpointSpec,
     EndpointStatistic,
@@ -21,6 +17,11 @@ from sap_contract import (
     freeze_sap_plan,
     run_sap_analysis,
 )
+
+from semantic_paths import parse_semantic_path, resolve_semantic_path
+from semantic_provenance import InvariantStatus, build_provenance_record, sha256_digest
+from semantic_provenance_crypto import generate_ed25519_keypair, sign_provenance_record
+from semantic_reconciliation import SemanticChangeType, reconcile_semantic_records
 from trust_store import KeyLifecycleStatus, change_key_status, create_trust_store
 
 
