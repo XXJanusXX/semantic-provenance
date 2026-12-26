@@ -16,7 +16,7 @@
         "filter": "type:article,from_publication_date:2020-01-01,to_publication_date:2025-12-31,has_doi:true",
         "sample": "1-100",
         "seed": "20261226",
-        "select": "id,doi,display_name,publication_date,type,authorships,primary_location,topics,referenced_works"
+        "select": "id,doi,display_name,publication_date,type,primary_location,topics,referenced_works"
       },
       "accessed_on": "2026-12-26",
       "license": {
@@ -26,9 +26,9 @@
       },
       "citation": "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/",
       "record_identifier_field": "id (OpenAlex Work ID); DOI retained where present",
-      "research_role": "Preferred candidate source for structured scholarly metadata; conditional admission only",
+      "research_role": "Preferred candidate source for non-author-level scholarly metadata; conditional admission only",
       "status": "candidate",
-      "notes": "No records acquired. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
+      "notes": "No records acquired. Author names, ORCIDs, authorship details and institutional affiliations are excluded from the selected fields. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
     },
     {
       "source_id": "CROSSREF_METADATA",
