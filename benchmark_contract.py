@@ -147,10 +147,8 @@ def _validated_source_registry(
             raise ValueError(f"duplicate source register ID: {source_id}")
         if not isinstance(citation, str) or not citation.strip():
             raise ValueError(f"source register entry {source_id} is missing citation")
-        if status not in {"admitted", "synthetic-fixture"}:
-            raise ValueError(
-                f"source {source_id} is not admitted for benchmark use (status={status!r})"
-            )
+        if status not in {"candidate", "admitted", "excluded", "synthetic-fixture", "reference-only"}:
+            raise ValueError(f"source register entry {source_id} has invalid status: {status!r}")
         indexed[source_id] = entry
     return indexed
 
@@ -172,6 +170,10 @@ def _resolve_case_source_reference(
     registered = source_registry.get(source_id)
     if registered is None:
         raise ValueError(f"case {case.case_id} references unregistered source: {source_id}")
+    if registered["status"] not in {"admitted", "synthetic-fixture"}:
+        raise ValueError(
+            f"source {source_id} is not admitted for benchmark use (status={registered['status']!r})"
+        )
     if registered["citation"] != citation:
         raise ValueError(
             f"case {case.case_id} citation does not match source register entry {source_id}"
