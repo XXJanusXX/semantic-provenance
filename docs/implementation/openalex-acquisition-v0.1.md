@@ -15,7 +15,7 @@ Defaults:
 - DOI: required
 - Sample: 100 records maximum in one request
 - Seed: 20261226
-- Selected fields: work ID, DOI, title, publication date, type, authorships, primary location, topics and referenced-work IDs
+- Selected fields: work ID, DOI, title, publication date, type, primary location, topics and referenced-work IDs; author names, ORCIDs, authorship details and institutional affiliations are not selected
 - Excluded fields: abstracts, full text, content and PDFs
 
 The sample seed makes the API sample reproducible for a given provider dataset state. It does not guarantee that a future API call will return identical records after OpenAlex updates its underlying data. The raw response and its digest are therefore the authoritative record of a particular acquisition.
@@ -50,7 +50,7 @@ A matching digest establishes consistency with the captured bytes; it does not e
 
 Before this candidate is used as an empirical benchmark:
 1. verify current OpenAlex terms and retain dated evidence;
-2. complete investigator/institutional privacy and ethics review as applicable;
+2. obtain the institution’s written ethics-review or exemption determination, and confirm the data-management controls below;
 3. inspect the acquired sample for schema suitability, missingness, duplicates and known limitations;
 4. approve the invariant codebook and annotation plan;
 5. freeze the acquisition manifest and benchmark inclusion rules;
