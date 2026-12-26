@@ -89,7 +89,7 @@ def test_rejects_identity_not_bound_to_transform():
         resolved_at="2026-12-27T00:00:00+00:00",
         endpoint="http://localhost:11434/api/tags",
     )
-    with pytest.raises(ValueError, match="does not match|digest mismatch"):
+    with pytest.raises(ValueError, match="does not match|digest mismatch|not bound"):
         build_model_condition_fields(
             condition_id="B1",
             comparison_pair_id="pair-001",
