@@ -15,7 +15,7 @@ from typing import Any
 from semantic_provenance import ProvenanceRecord, build_provenance_record, sha256_digest
 
 
-_DIGEST = re.compile(r"[0-9a-f]{64}\\Z")
+_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 
 class ExecutionStatus(StrEnum):
