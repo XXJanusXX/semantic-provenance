@@ -10,7 +10,7 @@ This reconciliation distinguishes (a) component/software verification, (b) bound
 
 ## 2. E0 — Component and integration readiness
 
-**Status: PARTIAL — expanded synthetic engineering coverage; CI validation pending for this update.**
+**Status: PARTIAL — expanded synthetic engineering coverage; CI passed on commit `a37536c055768fcc9ae7cc40bdd10bd430e2bdd1`.**
 
 Evidence available:
 - Existing semantic record validation and structured reconciliation components.
@@ -18,7 +18,9 @@ Evidence available:
 - B1/B3 manifest-field binding helper and matched-condition contract validator.
 - New `b3_synthetic_development.py`: fail-closed harness accepting only unchanged repository-generated synthetic fixtures; validates source and target records before reconciliation; emits input/output digests and explicit `SYNTHETIC_DEVELOPMENT_ONLY` / `confirmatory=false` labels.
 - New `b4_synthetic_provenance.py`: two-stage synthetic provenance chain, input/output digest binding, chain verification and tamper-detection tests.
-- New tests for all 11 registered synthetic boundary fixtures, matched B1/B3 controls and B4 tampering.
+- New tests for all 11 registered synthetic boundary fixtures, matched B1/B3 controls, matched B3/B4 controls and B4 provenance/trust-store tampering.
+- CI push run #690 and PR run #691 passed on commit `a37536c055768fcc9ae7cc40bdd10bd430e2bdd1`, including compilation, Ruff, tests with coverage, and JSON Schema/source-register validation.
+- `docs/research/b3-condition-level-integration-design-v0.1.md` now specifies the fail-closed synthetic B3 condition-level integration boundary and explicit prerequisites. This is an engineering design, not an approved protocol amendment.
 
 Limits:
 - B3 harness is not a complete Ollama-to-LENS end-to-end condition runner. It exercises the semantic validation/reconciliation stage against fixed synthetic targets.
@@ -80,9 +82,9 @@ The uploaded Chapter 4 assessment (27 December 2026) records that independent em
 
 ## 7. Next closure actions
 
-1. Confirm latest CI result for the B3/B4 additions; correct any implementation/test defects.
-2. Review B3's fixture-only boundary and define a separately governed end-to-end B3 runner only after approved condition and protocol requirements are settled.
-3. Complete B4 condition manifest integration with approved canonicalization, provenance schema and trust-store identity evidence; do not claim signer authenticity from hash-chain verification.
+1. Obtain independent technical review of PR #11 and the B3/B4 implementation; passing CI is not code approval.
+2. Resolve the approved semantic-contract and invariant-registry artifact authority, B3 intervention wording, and contextual-applicability policy before implementing a condition-level runner.
+3. Define B4 signer/key-authentication requirements and an independently managed trust root; do not claim signer authenticity from hash-chain verification or a placeholder fingerprint.
 4. Record B0 semantic definition decision and B2 ontology/admission decision, or retain both as blocked.
 5. Define the E5 stage-level evidence inventory and the E6 independent operator/environment reproduction protocol without executing gated research.
 6. Keep all confirmatory claims blocked pending G1–G5 closure and explicit authorization.
