@@ -2,7 +2,7 @@
 
 **Semantic Preservation, Cryptographic Provenance and Reproducible Evaluation in AI-Driven Information Transformations**
 
-This repository is the public research and software home for investigating how task-relevant meaning can be measured across AI-driven information transformations, how transformation evidence can be made verifiable, and how the mechanisms can be evaluated reproducibly.
+This repository is the public research and software home for investigating how task-relevant meaning can be measured across AI-driven information transformations, how transformation evidence can be made verifiable, and how these mechanisms can be evaluated reproducibly.
 
 ## Research questions
 
