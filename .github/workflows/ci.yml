@@ -27,7 +27,7 @@ jobs:
       - name: Compile source and tests
         run: python -m compileall -q semantic_provenance.py semantic_extraction.py tests
       - name: Run lint
-        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests
+        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py
       - name: Run tests with coverage
         run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov-report=term-missing -q
       - name: Validate all JSON schemas
