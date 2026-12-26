@@ -8,8 +8,8 @@ import json
 import pytest
 
 from openalex_acquisition import (
-    build_query_params,
     build_manifest,
+    build_query_params,
     canonical_json_bytes,
     validate_response,
 )
