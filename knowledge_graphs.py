@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import html
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -64,24 +64,64 @@ def _add_node(
     label: str,
     **attributes: Any,
 ) -> None:
-    if node_id in nodes:
+    candidate = GraphNode(node_id, node_type, label, attributes)
+    existing = nodes.get(node_id)
+    if existing is not None:
+        if existing != candidate:
+            raise ValueError(f"conflicting graph node definition: {node_id}")
         return
-    nodes[node_id] = GraphNode(node_id, node_type, label, attributes)
+    nodes[node_id] = candidate
+
+
+def _validated_semantic_items(
+    record: Mapping[str, Any], collection: str
+) -> tuple[Mapping[str, Any], ...]:
+    items = record.get(collection, [])
+    if not isinstance(items, list):
+        raise TypeError(f"{collection} must be a list")
+    indexed: list[Mapping[str, Any]] = []
+    identifiers: set[str] = set()
+    for item in items:
+        if not isinstance(item, Mapping):
+            raise TypeError(f"every {collection} item must be an object")
+        item_id = item.get("id")
+        if not isinstance(item_id, str) or not item_id.strip():
+            raise ValueError(f"every {collection} item requires a non-empty string id")
+        if item_id in identifiers:
+            raise ValueError(f"duplicate {collection} item identifier: {item_id}")
+        identifiers.add(item_id)
+        indexed.append(item)
+    return tuple(indexed)
 
 
 def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
     """Build KG01 from a semantic-representation record (schema v0.1.0)."""
+    if not isinstance(record, Mapping):
+        raise TypeError("semantic record must be an object")
+    record_id = record.get("record_id")
+    if not isinstance(record_id, str) or not record_id.strip():
+        raise ValueError("semantic record requires a non-empty record_id")
+    singular = {
+        "entities": "entity",
+        "relations": "relation",
+        "attributes": "attribute",
+        "constraints": "constraint",
+        "events": "event",
+        "temporal": "temporal",
+        "modality": "modality",
+        "polarity": "polarity",
+        "quantities": "quantity",
+    }
+    collections = {
+        name: _validated_semantic_items(record, name) for name in singular
+    }
     nodes: dict[str, GraphNode] = {}
     edges: list[GraphEdge] = []
-    record_id = str(record.get("record_id", "semantic-record"))
     root = f"semantic-record:{record_id}"
     _add_node(nodes, root, "semantic_record", record_id,
               schema_version=record.get("schema_version"))
-    singular = {"entities": "entity", "relations": "relation", "attributes": "attribute",
-                "constraints": "constraint", "events": "event", "temporal": "temporal",
-                "modality": "modality", "polarity": "polarity", "quantities": "quantity"}
     for collection, node_type in singular.items():
-        for item in record.get(collection, []):
+        for item in collections[collection]:
             item_id = str(item["id"])
             node_id = f"{node_type}:{item_id}"
             label = str(item.get("label") or item.get("type") or item.get("name")
@@ -96,19 +136,32 @@ def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
         str(node.attributes.get("source_id")): node.node_id
         for node in nodes.values() if node.attributes.get("source_id") is not None
     }
-    for relation in record.get("relations", []):
+    entity_ids = {str(item["id"]) for item in collections["entities"]}
+    for relation in collections["relations"]:
         relation_node = id_to_node[str(relation["id"])]
         for role in ("subject_id", "object_id"):
-            endpoint = id_to_node.get(str(relation.get(role)))
-            if endpoint:
-                edges.append(GraphEdge(
-                    relation_node, endpoint, role.removesuffix("_id"), {}
-                ))
-    for attribute in record.get("attributes", []):
-        owner = id_to_node.get(str(attribute.get("owner_id")))
+            reference = relation.get(role)
+            if reference is None:
+                continue
+            if not isinstance(reference, str) or reference not in entity_ids:
+                raise ValueError(
+                    f"relation {relation['id']} has unresolved {role}: {reference!r}"
+                )
+            endpoint = id_to_node[f"entity:{reference}"]
+            edges.append(
+                GraphEdge(relation_node, endpoint, role.removesuffix("_id"), {})
+            )
+    for attribute in collections["attributes"]:
+        owner_id = attribute.get("owner_id")
         attr_node = id_to_node[str(attribute["id"])]
-        if owner:
-            edges.append(GraphEdge(owner, attr_node, "has_attribute", {}))
+        if owner_id is None:
+            continue
+        if not isinstance(owner_id, str) or owner_id not in entity_ids:
+            raise ValueError(
+                f"attribute {attribute['id']} has unresolved owner_id: {owner_id!r}"
+            )
+        owner = id_to_node[f"entity:{owner_id}"]
+        edges.append(GraphEdge(owner, attr_node, "has_attribute", {}))
     graph = KnowledgeGraph("KG01", "Semantic representation knowledge graph",
                            tuple(nodes.values()), tuple(edges))
     graph.validate()
@@ -117,10 +170,30 @@ def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
 
 def build_provenance_graph(records: Iterable[dict[str, Any]]) -> KnowledgeGraph:
     """Build KG03 from hash-linked provenance record dictionaries."""
+    materialized = tuple(records)
+    record_ids: set[str] = set()
+    record_digests: set[str] = set()
+    for record in materialized:
+        if not isinstance(record, Mapping):
+            raise TypeError("every provenance record must be an object")
+        record_id = record.get("record_id")
+        if not isinstance(record_id, str) or not record_id.strip():
+            raise ValueError("every provenance record requires a non-empty record_id")
+        if record_id in record_ids:
+            raise ValueError(f"duplicate provenance record identifier: {record_id}")
+        record_ids.add(record_id)
+        digest = record.get("record_digest")
+        if digest is not None:
+            if not isinstance(digest, str) or not digest.strip():
+                raise ValueError("record_digest must be non-empty text or null")
+            if digest in record_digests:
+                raise ValueError(f"duplicate provenance record digest: {digest}")
+            record_digests.add(digest)
+
     nodes: dict[str, GraphNode] = {}
     edges: list[GraphEdge] = []
     previous_by_digest: dict[str, str] = {}
-    for record in records:
+    for record in materialized:
         record_id = str(record["record_id"])
         record_node = f"provenance:{record_id}"
         _add_node(nodes, record_node, "provenance_record", record_id,
@@ -131,8 +204,7 @@ def build_provenance_graph(records: Iterable[dict[str, Any]]) -> KnowledgeGraph:
             digest = record.get(role)
             if digest:
                 digest_node = f"content:{digest}"
-                _add_node(nodes, digest_node, "content_digest", str(digest),
-                          digest_role=role)
+                _add_node(nodes, digest_node, "content_digest", str(digest))
                 edges.append(GraphEdge(
                     record_node, digest_node, role.removesuffix("_digest"), {}
                 ))
@@ -158,6 +230,18 @@ def build_evidence_graph(
     benchmark_case, execution_id and evidence_ref. Missing fields are omitted.
     This function does not infer relationships or create evidence.
     """
+    materialized = tuple(evidence_records)
+    record_ids: set[str] = set()
+    for record in materialized:
+        if not isinstance(record, Mapping):
+            raise TypeError("every evidence record must be an object")
+        record_id = record.get("record_id")
+        if not isinstance(record_id, str) or not record_id.strip():
+            raise ValueError("every evidence record requires a non-empty record_id")
+        if record_id in record_ids:
+            raise ValueError(f"duplicate evidence record identifier: {record_id}")
+        record_ids.add(record_id)
+
     nodes: dict[str, GraphNode] = {}
     edges: list[GraphEdge] = []
     fields = (
@@ -168,7 +252,7 @@ def build_evidence_graph(
         ("execution_id", "execution", "produced_by"),
         ("evidence_ref", "evidence", "supported_by"),
     )
-    for record in evidence_records:
+    for record in materialized:
         record_id = str(record["record_id"])
         evidence_node = f"evidence_record:{record_id}"
         _add_node(nodes, evidence_node, "evidence_record", record_id,
