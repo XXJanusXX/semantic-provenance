@@ -2,7 +2,7 @@
 
 **Status:** Investigator-prepared screening for supervisor/institutional review. This is not an ethics approval, exemption certificate, legal opinion, or authorization to acquire data or conduct research.
 
-**Scope assessed:** The current `semantic-provenance` RQ1–RQ3/H1–H4 computational study and its proposed bounded OpenAlex scholarly-metadata source. This does not automatically cover wider LENS activities, enterprise deployments, interviews, surveys, practitioner panels, employee data or other human-participant research.
+**Scope assessed:** This version screens the proposed bounded OpenAlex scholarly-metadata source and synthetic software fixtures only. The IN22-Gen/IN22-Conv candidate was identified after this assessment and is **not covered by the current determination request**. It must be added to an institutional review/update before any IN22 access, download, processing or annotation. This assessment does not automatically cover wider LENS activities, enterprise deployments, interviews, surveys, practitioner panels, employee data or other human-participant research.
 
 ## 1. Determination sought
 
@@ -93,7 +93,7 @@ These are qualitative investigator estimates, not an institutional risk classifi
 
 ## 9. Conditions precedent to acquisition
 
-Do not execute `openalex_acquisition.py` until all are recorded:
+Do not execute `openalex_acquisition.py` until all are recorded. Do not access or download IN22-Gen/IN22-Conv until the IN22-specific review and access conditions have also been approved:
 - [ ] Supervisor confirms the RQ1–RQ3 baseline excludes human-participant activities.
 - [ ] Institution issues a written ethics review, exemption or non-human-participant determination.
 - [ ] Institution confirms the required privacy/data-management review route.
@@ -102,6 +102,7 @@ Do not execute `openalex_acquisition.py` until all are recorded:
 - [ ] Current provider terms and exact API response fields are checked.
 - [ ] Sample inspection and exclusion procedure is ready.
 - [ ] Dataset admission decision is signed and entered in the source register.
+- [ ] For IN22 specifically: institutional review has been updated to include the dataset, its Hugging Face access gate and account-information sharing condition; exact CC-BY-4.0 terms and attribution have been checked; the exact revision and selected language configurations are recorded; and the dataset is formally admitted before download/annotation.
 
 ## 10. Relationship to supplied research documents
 
