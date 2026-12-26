@@ -5,8 +5,8 @@ import hashlib
 import json
 import math
 import unicodedata
-from dataclasses import asdict, dataclass
 from collections.abc import Iterable
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
@@ -204,6 +204,7 @@ def verify_provenance_chain(records: Iterable[ProvenanceRecord]) -> list[str]:
         return ["CHAIN_EMPTY"]
     errors: list[str] = []
     expected_previous: str | None = None
+    previous_record: ProvenanceRecord | None = None
     seen: set[str] = set()
     for record in chain:
         if record.record_id in seen:
@@ -211,9 +212,12 @@ def verify_provenance_chain(records: Iterable[ProvenanceRecord]) -> list[str]:
         seen.add(record.record_id)
         if record.previous_record_digest != expected_previous:
             errors.append(f"PREVIOUS_DIGEST_MISMATCH:{record.record_id}")
+        if previous_record is not None and previous_record.output_digest != record.input_digest:
+            errors.append(f"DATA_FLOW_MISMATCH:{record.record_id}")
         if sha256_digest(record.payload()) != record.record_digest:
             errors.append(f"RECORD_DIGEST_MISMATCH:{record.record_id}")
         expected_previous = record.record_digest
+        previous_record = record
     return errors
 
 
