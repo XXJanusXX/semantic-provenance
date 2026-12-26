@@ -5,11 +5,11 @@ perform confirmatory statistical analysis or authorise experiment execution.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
-import re
 from typing import Any
 
 from semantic_provenance import InvariantStatus, sha256_digest
@@ -208,7 +208,10 @@ def build_experiment_manifest(
         raise ValueError("dataset_digest must be a 64-character lowercase SHA-256 digest")
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
         raise ValueError("seed must be a non-negative integer")
-    if not all(isinstance(key, str) and isinstance(value, str) for key, value in environment.items()):
+    if not all(
+        isinstance(key, str) and isinstance(value, str)
+        for key, value in environment.items()
+    ):
         raise TypeError("environment must map string keys to string values")
     timestamp = created_at or datetime.now(UTC)
     if timestamp.tzinfo is None:
