@@ -39,7 +39,7 @@ def _fixtures(tmp_path: Path) -> tuple[Path, Path]:
         "schema_version": "0.1.0",
         "dataset_id": "synthetic-dataset",
         "dataset_version": "1.0.0",
-        "license_id": "CC-BY-4.0",
+        "license_id": "Apache-2.0",
         "source_citations": ["Synthetic fixtures generated for preflight tests."],
         "source_references": [{
             "source_id": "SYNTHETIC_FIXTURES",
