@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -97,13 +99,10 @@ def test_signing_rejects_tampered_record_before_signing():
 
 
 def test_signature_envelope_schema_is_valid_and_accepts_signed_record():
-    from pathlib import Path
-    import json
-
     schema_path = Path(__file__).resolve().parents[1] / "schemas/signature-envelope.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    private_pem, public_pem = generate_ed25519_keypair()
+    private_pem, _ = generate_ed25519_keypair()
     envelope = sign_provenance_record(_record(), private_key_pem=private_pem, key_id="key-1")
     Draft202012Validator(schema).validate({
         "schema_version": envelope.schema_version,
