@@ -303,14 +303,14 @@ def append_temporal_event(
     report = verify_temporal_ledger(existing)
     if not report.valid:
         raise ValueError(f"cannot append to invalid temporal ledger: {report.errors}")
-    if event.event_id in {item.event_id for item in existing}:
-        raise ValueError("duplicate temporal event ID")
     known_assertions = {item.assertion.assertion_id for item in existing}
     parent = event.supersedes_assertion_id
     if parent is not None and parent not in known_assertions:
         raise ValueError("superseded assertion must already exist in the ledger")
     if event.assertion.assertion_id in known_assertions:
         raise ValueError("an assertion may be introduced only once; append a new assertion for corrections")
+    if event.event_id in {item.event_id for item in existing}:
+        raise ValueError("duplicate temporal event ID")
     return (*existing, event)
 
 
