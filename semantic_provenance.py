@@ -25,6 +25,8 @@ class InvariantDefinition:
     description: str
     semantic_path: str
     criticality: str = "REQUIRED"
+    comparison: str = "EXACT"
+    tolerance: float | None = None
 
     def __post_init__(self) -> None:
         fields = (self.invariant_id, self.description, self.semantic_path)
@@ -34,6 +36,18 @@ class InvariantDefinition:
             )
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
+        if self.comparison not in {"EXACT", "SET_EQUAL", "NUMERIC_TOLERANCE"}:
+            raise ValueError("comparison must be EXACT, SET_EQUAL or NUMERIC_TOLERANCE")
+        if self.comparison == "NUMERIC_TOLERANCE":
+            if (
+                isinstance(self.tolerance, bool)
+                or not isinstance(self.tolerance, (int, float))
+                or not math.isfinite(self.tolerance)
+                or self.tolerance < 0
+            ):
+                raise ValueError("NUMERIC_TOLERANCE requires a finite non-negative tolerance")
+        elif self.tolerance is not None:
+            raise ValueError("tolerance is only valid with NUMERIC_TOLERANCE")
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,6 +124,63 @@ def canonical_bytes(value: Any) -> bytes:
 
 def sha256_digest(value: Any) -> str:
     return hashlib.sha256(canonical_bytes(value)).hexdigest()
+
+
+def compare_invariant_values(
+    definition: InvariantDefinition,
+    source_value: Any,
+    target_value: Any,
+    *,
+    source_present: bool = True,
+    target_present: bool = True,
+    evidence_ref: str | None = None,
+) -> InvariantObservation:
+    """Compare structured values without inferring natural-language equivalence."""
+    if not source_present or not target_present:
+        return InvariantObservation(
+            definition.invariant_id,
+            InvariantStatus.UNKNOWN,
+            source_value=source_value,
+            target_value=target_value,
+            rationale="Source or target value is unavailable.",
+            evidence_ref=evidence_ref,
+        )
+
+    if definition.comparison == "EXACT":
+        equivalent = canonical_bytes(source_value) == canonical_bytes(target_value)
+    elif definition.comparison == "SET_EQUAL":
+        if not isinstance(source_value, list) or not isinstance(target_value, list):
+            equivalent = False
+        else:
+            equivalent = {
+                canonical_bytes(item) for item in source_value
+            } == {canonical_bytes(item) for item in target_value}
+    else:
+        numeric_values = (source_value, target_value)
+        if any(
+            isinstance(value, bool) or not isinstance(value, (int, float))
+            for value in numeric_values
+        ):
+            equivalent = False
+        else:
+            equivalent = (
+                math.isfinite(source_value)
+                and math.isfinite(target_value)
+                and abs(source_value - target_value) <= definition.tolerance
+            )
+
+    return InvariantObservation(
+        definition.invariant_id,
+        InvariantStatus.PASS if equivalent else InvariantStatus.FAIL,
+        source_value=source_value,
+        target_value=target_value,
+        rationale=(
+            f"Values satisfy {definition.comparison} comparison."
+            if equivalent
+            else f"Values do not satisfy {definition.comparison} comparison."
+        ),
+        evidence_ref=evidence_ref,
+    )
 
 
 def evaluate_invariants(
@@ -242,6 +313,7 @@ __all__ = [
     "ProvenanceRecord",
     "build_provenance_record",
     "canonical_bytes",
+    "compare_invariant_values",
     "evaluate_invariants",
     "sha256_digest",
     "verify_provenance_chain",
