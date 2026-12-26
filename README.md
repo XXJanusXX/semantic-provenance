@@ -46,6 +46,7 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [Replication package instructions](replication/README.md)
 - [Scientific metadata benchmark design](docs/benchmark-design-scientific-metadata-v0.1.md)
 - [OpenAlex acquisition utility](openalex_acquisition.py)
+- [OpenAlex acquisition workflow](docs/implementation/openalex-acquisition-v0.1.md)
 - [M1 semantic validation and reconciliation](docs/implementation/rq1-semantic-contracts-v0.3.md)
 - [M2/M3 canonicalization, trust lifecycle and provenance DAG](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
 - [M4/M5/M6 annotation, SAP orchestration and replication preflight](docs/implementation/rq3-reproducible-evaluation-v0.1.md)
