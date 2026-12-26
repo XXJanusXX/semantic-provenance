@@ -79,16 +79,16 @@ def verify_replication_inputs(
     environment_lock: Path,
     container_image: str,
     current_revision: str,
+    source_register: Path = Path("research/source-register.json"),
     require_committed_lock: bool = False,
 ) -> dict[str, str]:
     dataset, dataset_digest = _load_hashed_json(dataset_manifest, "manifest_digest")
-    source_register_path = Path("research/source-register.json")
-    source_register = json.loads(source_register_path.read_text(encoding="utf-8"))
-    if not isinstance(source_register, dict) or source_register.get("schema_version") != "0.1.0":
+    source_register_document = json.loads(source_register.read_text(encoding="utf-8"))
+    if not isinstance(source_register_document, dict) or source_register_document.get("schema_version") != "0.1.0":
         raise ValueError("source register must be a version 0.1.0 JSON object")
-    if dataset.get("source_registry_digest") != sha256_digest(source_register):
+    if dataset.get("source_registry_digest") != sha256_digest(source_register_document):
         raise ValueError("dataset manifest source register digest does not match the supplied register")
-    entries = source_register.get("sources")
+    entries = source_register_document.get("sources")
     if not isinstance(entries, list):
         raise ValueError("source register must contain a sources array")
     indexed: dict[str, dict[str, Any]] = {}
@@ -187,6 +187,7 @@ def main() -> int:
     parser.add_argument("--sap-plan", type=Path, required=True)
     parser.add_argument("--environment-lock", type=Path, required=True)
     parser.add_argument("--container-image", required=True)
+    parser.add_argument("--source-register", type=Path, default=Path("research/source-register.json"))
     args = parser.parse_args()
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
@@ -198,6 +199,7 @@ def main() -> int:
         environment_lock=args.environment_lock,
         container_image=args.container_image,
         current_revision=revision,
+        source_register=args.source_register,
         require_committed_lock=True,
     )
     print(json.dumps({"ready": True, **result}, indent=2, sort_keys=True))
