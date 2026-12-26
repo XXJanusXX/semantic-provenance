@@ -109,6 +109,8 @@ def normalize_in22_record(
     source_split_value = _required_text(source_split, "source_split")
     config = _required_text(language_config, "language_config")
     language_codes = _language_codes(config)
+    if not SUPPORTED_DRAVIDIAN_CONFIGS.intersection(language_codes):
+        raise ValueError("language_config must include a supported Dravidian language")
     row_id = _required_text(row.get("id"), "id")
 
     sentences: dict[str, str] = {}
