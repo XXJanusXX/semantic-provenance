@@ -56,7 +56,6 @@ _COMMON_FIELDS = (
     "configuration_digest",
     "started_at",
     "status",
-    "confirmatory",
 )
 _MODEL_FIELDS = (
     "model_id",
@@ -131,7 +130,7 @@ def validate_condition_manifest(manifest: Mapping[str, Any]) -> ConditionId:
 
     if manifest["status"] not in {"COMPLETED", "FAILED", "NOT_RUN"}:
         raise ConditionManifestError("status must be COMPLETED, FAILED or NOT_RUN")
-    if not isinstance(manifest["confirmatory"], bool):
+    if "confirmatory" not in manifest or not isinstance(manifest["confirmatory"], bool):
         raise ConditionManifestError("confirmatory must be a boolean")
     try:
         started_at = datetime.fromisoformat(_text(manifest, "started_at").replace("Z", "+00:00"))
