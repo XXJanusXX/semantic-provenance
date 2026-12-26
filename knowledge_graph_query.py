@@ -56,7 +56,7 @@ def _expand_term(term: str, context: Mapping[str, Any]) -> str:
     return namespace if isinstance(namespace, str) else term
 
 
-def _object_value(value: Any, context: Mapping[str, Any]) -> tuple[str, str]:
+def _object_value(value: Any, context: Mapping[str, Any], predicate: str) -> tuple[str, str]:
     if isinstance(value, Mapping):
         if "@id" in value and isinstance(value["@id"], str):
             return _expand_term(value["@id"], context), "iri"
@@ -67,6 +67,9 @@ def _object_value(value: Any, context: Mapping[str, Any]) -> tuple[str, str]:
             return str(literal), "literal"
         raise ValueError("unsupported JSON-LD object shape")
     if isinstance(value, str):
+        definition = context.get(predicate)
+        if isinstance(definition, Mapping) and definition.get("@type") == "@id":
+            return _expand_term(value, context), "iri"
         return value, "literal"
     if isinstance(value, (bool, int, float)):
         return str(value).lower() if isinstance(value, bool) else str(value), "literal"
@@ -101,7 +104,7 @@ def jsonld_to_triples(document: Mapping[str, Any]) -> tuple[RDFTriple, ...]:
                         raise ValueError("@type values must be strings")
                     object_value, object_kind = _expand_term(raw_value, context), "iri"
                 else:
-                    object_value, object_kind = _object_value(raw_value, context)
+                    object_value, object_kind = _object_value(raw_value, context, raw_predicate)
                 triples.add(RDFTriple(subject, predicate, object_value, object_kind))
     return tuple(sorted(triples))
 
