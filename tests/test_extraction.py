@@ -57,13 +57,23 @@ def test_detector_fails_when_source_field_is_dropped():
     assert report.observations[0].status is InvariantStatus.FAIL
 
 
-def test_source_absent_target_added_is_not_counted_as_preservation():
+def test_target_only_field_is_reported_as_introduced_not_not_applicable():
     report = detect_semantic_changes(
         {},
         {"entity": "account"},
         [FIELDS[0]],
     )
+    assert report.introduced == 1
+    assert report.not_applicable == 0
+    assert report.has_introduced_information
+    assert report.semantic_fidelity is None
+    assert report.semantic_loss is None
+
+
+def test_both_source_and_target_absent_is_not_applicable():
+    report = detect_semantic_changes({}, {}, [FIELDS[0]])
     assert report.not_applicable == 1
+    assert report.introduced == 0
     assert report.semantic_fidelity is None
 
 
