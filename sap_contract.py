@@ -5,9 +5,9 @@ be declared in an approved plan before execution.
 """
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
-import math
 from enum import StrEnum
 from typing import Any
 
