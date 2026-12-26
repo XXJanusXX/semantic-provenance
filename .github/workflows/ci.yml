@@ -1,5 +1,6 @@
 name: Semantic Provenance CI
 # Integration branches are validated alongside feature and research branches.
+# Keep integration PRs subject to the same lint, test and schema checks.
 
 on:
   push:
