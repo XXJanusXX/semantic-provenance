@@ -9,7 +9,12 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 from urllib.parse import quote
 
-from knowledge_graph_assertions import EvidenceLocator, TemporalAssertionEvent
+from knowledge_graph_assertions import (
+    EvidenceLocator,
+    TemporalAssertionEvent,
+    verify_semantic_assertion,
+    verify_temporal_ledger,
+)
 from semantic_provenance import ProvenanceRecord, canonical_bytes, sha256_digest
 
 PROV = "http://www.w3.org/ns/prov#"
@@ -125,6 +130,9 @@ def export_assertion_ledger_jsonld(
     locator_by_id = {item.locator_id: item for item in evidence_locators}
     if len(locator_by_id) != len(evidence_locators):
         raise ValueError("evidence locator IDs must be unique")
+    ledger_report = verify_temporal_ledger(events)
+    if not ledger_report.valid:
+        raise ValueError(f"invalid temporal assertion ledger: {ledger_report.errors}")
     nodes: list[dict[str, Any]] = []
     referenced = {
         locator_id
@@ -166,6 +174,16 @@ def export_assertion_ledger_jsonld(
     assertion_ids: set[str] = set()
     for event in events:
         assertion = event.assertion
+        assertion_locators = [
+            locator_by_id[locator_id]
+            for locator_id in assertion.evidence_locator_ids
+            if locator_id in locator_by_id
+        ]
+        assertion_errors = verify_semantic_assertion(assertion, assertion_locators)
+        if assertion_errors:
+            raise ValueError(
+                f"invalid semantic assertion {assertion.assertion_id}: {assertion_errors}"
+            )
         assertion_uri = _resource("assertion", assertion.assertion_id)
         event_uri = _resource("assertion-event", event.event_id)
         if assertion.assertion_id in assertion_ids:
