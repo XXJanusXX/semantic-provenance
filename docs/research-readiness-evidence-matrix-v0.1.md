@@ -1,0 +1,131 @@
+# Research readiness and evidence matrix v0.1 — DRAFT
+
+**Status:** Project-control artifact for investigator review. This matrix tracks engineering, dataset, annotation, statistical, authorization and replication evidence. It is not protocol approval, dataset admission, SAP approval, or permission to execute a pilot or confirmatory experiment.
+
+**As-of date:** 2026-12-26  
+**Research repository:** `XXJanusXX/semantic-provenance`  
+**Integration candidate:** `research/correctness-hardening-and-research-readiness-20261226` (PR #11; open draft)
+
+## 1. Status vocabulary
+
+- **COMPLETE — engineering:** an implementation or document exists and has been inspected. This does not imply scientific or institutional approval.
+- **DRAFT:** an artifact exists but requires review, decision or approval.
+- **PENDING:** required evidence does not yet exist.
+- **BLOCKED:** work must not proceed until a named prerequisite is satisfied.
+- **NOT STARTED:** no execution evidence exists.
+
+## 2. Research-question traceability
+
+| Research question | Required research evidence | Software / document trace | Current status | Closure criterion |
+|---|---|---|---|---|
+| RQ1 — Semantic preservation | Operational semantic representation, invariant definitions, evaluation rules, independently assessed preservation outcomes | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts implemented; empirical validity pending | Approved invariant registry and codebook; adjudicated benchmark; approved endpoint and analysis |
+| RQ2 — Cryptographic provenance and integrity | Canonicalization, digest/signature verification, provenance continuity and threat-model evidence | `canonicalization.py`; `semantic_provenance_crypto.py`; `trust_store.py`; `provenance_graph.py`; `docs/implementation/rq2-cryptographic-provenance-v0.1.md` | Core primitives implemented; production trust and empirical evaluation pending | Versioned canonicalization profile; documented trust assumptions; interoperability/security evidence; approved provenance endpoint |
+| RQ3 — Reproducible evaluation | Reconstructable dataset, frozen benchmark/protocol/SAP, deterministic run artifacts and independent rerun | `benchmark_contract.py`; `sap_contract.py`; `replication_preflight.py`; `docs/benchmark-design-scientific-metadata-v0.1.md`; `replication/README.md` | Contracts and scaffold implemented; empirical package pending | Admitted dataset, frozen protocol/SAP, complete environment evidence and independent rerun |
+
+## 3. Hypothesis-to-evidence matrix
+
+| Hypothesis | Role | Required outcome evidence | Current implementation support | Remaining decision / evidence |
+|---|---|---|---|---|
+| H1 — Explicit semantic governance improves semantic fidelity versus direct transformation baseline | Primary | Predeclared semantic-fidelity endpoint, comparison population, effect estimate and uncertainty | Semantic representation, invariant evaluation and deterministic benchmark runner | Final operational definition, estimand, scale, analysis population, missingness, test and sample-size rationale in approved SAP; no outcome data |
+| H2 — Explicit semantic governance reduces reconciliation failure rate | Secondary | Predeclared failure definition, denominator and between-condition comparison | Reconciliation taxonomy and run accounting | Freeze failure definition, denominator, estimand and analysis method; no outcome data |
+| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Adjudicated positive-case inventory, selected performance measure and uncertainty | Synthetic boundary generator, annotation contracts and reconciliation outputs | Independent ground truth, metric/threshold, confidence interval and sample-size rationale; no adjudicated evaluation |
+| H4 — Cryptographic provenance improves provenance continuity versus condition without those mechanisms | Secondary | Predeclared provenance continuity/verification endpoint and comparison | Canonicalization, signing, trust checks, graph and bundle verification | Operational definition, comparison condition, estimand and analysis method; no empirical comparison |
+
+RQ3 remains methodological and has no separate confirmatory hypothesis. The matrix intentionally does not select tests, thresholds, sample size, effect sizes, alpha allocation or missing-data handling.
+
+## 4. Dataset admission gate
+
+| Gate ID | Required evidence | Existing artifact | Status | Must be true before acquisition/admission |
+|---|---|---|---|---|
+| D-01 | Candidate source and scope identified | `docs/dataset-eligibility-register-v0.1.md` | DRAFT | Investigator confirms source and research relevance |
+| D-02 | Dated source/licence review | `docs/implementation/openalex-source-review-2026-12-26.md` | COMPLETE — desk review only | Re-verify authoritative terms immediately before acquisition |
+| D-03 | Scope excludes uncleared full text/abstracts/PDFs | Dataset register; benchmark design; acquisition utility | COMPLETE — design constraint | Verify actual response contains no excluded content |
+| D-04 | Institutional privacy/ethics assessment | Not yet recorded | PENDING | Document applicable determination and approval/reference |
+| D-05 | Storage, retention, access, backup and redistribution decisions | Not yet recorded | PENDING | Approve research workspace and handling plan |
+| D-06 | Frozen acquisition query and sampling rationale | Acquisition utility and workflow note | DRAFT | Approve filter, fields, date range, seed and feasibility-sample rationale |
+| D-07 | Acquisition record and raw response digest | No acquired records | NOT STARTED | Acquire only after authorization; preserve raw bytes and manifest |
+| D-08 | Sample quality and duplicate/missingness inspection | No sample | BLOCKED | Inspect acquired candidate after D-04/D-05 authorization |
+| D-09 | Benchmark inclusion/exclusion and leakage policy | Benchmark design draft | DRAFT | Freeze work-level partitioning, deduplication and exclusions |
+| D-10 | Independent access/reconstruction | Not tested | PENDING | Demonstrate lawful independent access to the same version |
+
+**Current dataset decision:** OpenAlex standard API/standard snapshot is the preferred conditional candidate. No records have been acquired, admitted, frozen or annotated. The dated source review is not an approval to acquire.
+
+## 5. Annotation and ground-truth gate
+
+| Gate ID | Required evidence | Existing artifact | Status | Closure criterion |
+|---|---|---|---|---|
+| A-01 | Versioned annotation codebook | `docs/semantic-preservation-annotation-codebook-v0.1.md` | DRAFT | Expert/investigator review and approved version |
+| A-02 | Final invariant applicability rules and case unit | Semantic representation and benchmark design | DRAFT | Explicitly approved case/invariant annotation unit |
+| A-03 | Annotator qualification and conflict-of-interest rules | Not recorded | PENDING | Documented selection and conflict checks |
+| A-04 | Independent annotation procedure | Provisional codebook | DRAFT | Two distinct annotators, blinded independent labels |
+| A-05 | Frozen annotation inventory | No inventory | NOT STARTED | Inventory digest fixed before annotation |
+| A-06 | Adjudication procedure | Provisional codebook; `annotation.py` | DRAFT | Third independent adjudicator and reasoned decisions |
+| A-07 | Agreement reporting | Cohen's kappa implementation | ENGINEERING COMPLETE | Approved statistic/reporting policy and real annotation data |
+| A-08 | Ground-truth release | No empirical ground truth | BLOCKED | Preserve original votes, adjudication, evidence references and provenance |
+
+Synthetic generator labels remain engineering fixtures. They must not be described as independently adjudicated empirical ground truth.
+
+## 6. Statistical Analysis Plan gate
+
+| Gate ID | Required decision/evidence | Existing artifact | Status |
+|---|---|---|---|
+| S-01 | Primary/secondary endpoints and estimands | Research protocol readiness draft | DRAFT |
+| S-02 | Analysis populations and comparison groups | Research protocol readiness draft | PENDING |
+| S-03 | Sample-size or precision rationale | Not recorded | PENDING |
+| S-04 | Statistical methods, assumptions and diagnostics | Pluggable SAP contract only | PENDING |
+| S-05 | Confidence intervals, effect sizes and multiplicity | Adjustment primitives exist | PENDING |
+| S-06 | Missing, invalid and non-evaluable outcome handling | Not finalised | PENDING |
+| S-07 | Exclusions, sensitivity analyses and deviations | Not finalised | PENDING |
+| S-08 | Software/method versions and analysis implementation identifiers | SAP contract supports metadata | PENDING |
+| S-09 | Independent approval evidence and approver authority | No approval evidence | BLOCKED |
+| S-10 | Frozen SAP digest and timestamp | No frozen SAP | BLOCKED |
+
+The SAP freeze function's approval-reference field is a software gate only. It does not authenticate an approving person or institution. Approval must be independently verified and retained.
+
+## 7. Execution authorization gate
+
+| Gate ID | Required authorization | Status |
+|---|---|---|
+| E-01 | Approved research protocol under applicable institutional/investigator process | BLOCKED |
+| E-02 | Dataset admission and handling approval | BLOCKED |
+| E-03 | Approved annotation instrument and independent annotator arrangements | BLOCKED |
+| E-04 | Frozen SAP and verified approval evidence | BLOCKED |
+| E-05 | Explicit authorization for any pilot or confirmatory execution | BLOCKED |
+| E-06 | Approved condition manifests, seeds, environment and stopping/failure rules | BLOCKED |
+
+No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. Do not infer authorization from an open PR, passing CI, a frozen software contract or a dataset's public availability.
+
+## 8. Replication and release gate
+
+| Gate ID | Required evidence | Existing artifact | Status |
+|---|---|---|---|
+| R-01 | Exact dependency lock with versions and SHA-256 hashes | `replication/requirements.in`; preflight checker | BLOCKED — lockfile absent |
+| R-02 | Lockfile tracked and clean at exact Git revision | `replication_preflight.py` | Implemented check; no qualifying lockfile |
+| R-03 | Immutable container image digest | `replication/Dockerfile` | BLOCKED — digest not recorded |
+| R-04 | Dataset and experiment manifest linkage | Contracts and preflight checker | Implemented; no admitted dataset/run |
+| R-05 | Frozen SAP and exact code revision | SAP/preflight contracts | Implemented; no approved frozen SAP |
+| R-06 | Independent rerun | No evidence | NOT STARTED |
+| R-07 | Replication report and deviations | No report | NOT STARTED |
+
+## 9. Engineering integration and review
+
+- PR #10 is closed as superseded, not merged.
+- PR #11 remains the sole active integration candidate and remains a draft.
+- PR #11 has not been merged into `main`.
+- The development branch is 55 commits ahead of `main` and 0 behind at the time of this matrix.
+- The last recorded local test result before the latest documentation-only commits was 149 passing tests and 90% coverage.
+- CI run #216 passed for commit `57da886`; CI for the later source-review/documentation commits must be checked separately.
+- Passing CI is engineering evidence only; independent review and explicit merge approval remain required.
+
+## 10. Immediate next actions
+
+1. Complete technical review of PR #11 as the consolidated implementation candidate; resolve any review findings before merge.
+2. Obtain investigator/institutional decisions for dataset use, privacy/ethics, storage and retention.
+3. After those decisions, recheck OpenAlex terms and authorize a bounded feasibility acquisition.
+4. Inspect the acquired sample and record its eligibility decision before benchmark construction.
+5. Finalise the annotation instrument and independent annotation arrangements.
+6. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
+7. Obtain explicit execution authorization before any pilot or confirmatory work.
+8. Generate the dependency lock and immutable container evidence, then conduct an independent rerun.
+
+**Change control:** Update this matrix only when a traceable artifact, decision, approval or execution record exists. Do not change a status based solely on intention or code availability.
