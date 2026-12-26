@@ -65,6 +65,9 @@ def validate_response(payload: Any) -> None:
     """Validate the minimum response envelope and enforce content exclusions."""
     if not isinstance(payload, dict):
         raise ValueError("OpenAlex response must be a JSON object")
+    metadata = payload.get("meta")
+    if not isinstance(metadata, dict):
+        raise ValueError("OpenAlex response meta must be an object")
     results = payload.get("results")
     if not isinstance(results, list):
         raise ValueError("OpenAlex response results must be a list")
