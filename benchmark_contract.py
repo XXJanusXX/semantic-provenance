@@ -135,6 +135,10 @@ def build_dataset_manifest(
     _require_non_empty(dataset_id, "dataset_id")
     _require_non_empty(dataset_version, "dataset_version")
     _require_non_empty(license_id, "license_id")
+    if any(not isinstance(citation, str) or not citation.strip() for citation in source_citations):
+        raise ValueError("source_citations must contain non-empty strings")
+    if len(source_citations) != len(set(source_citations)):
+        raise ValueError("duplicate source citations")
     ordered = sorted(cases, key=lambda case: case.case_id)
     ids = [case.case_id for case in ordered]
     if len(ids) != len(set(ids)):
@@ -224,6 +228,42 @@ def build_experiment_manifest(
     return ExperimentManifest(**payload, manifest_digest=_digest_payload(payload))
 
 
+def verify_dataset_manifest(
+    cases: Sequence[BenchmarkCase],
+    manifest: DatasetManifest,
+) -> bool:
+    """Recompute case and dataset digests to detect changed benchmark inputs."""
+    rebuilt = build_dataset_manifest(
+        cases,
+        dataset_id=manifest.dataset_id,
+        dataset_version=manifest.dataset_version,
+        license_id=manifest.license_id,
+        source_citations=manifest.source_citations,
+    )
+    return (
+        rebuilt.manifest_digest == manifest.manifest_digest
+        and rebuilt.case_digests == manifest.case_digests
+        and rebuilt.case_ids == manifest.case_ids
+    )
+
+
+def verify_experiment_manifest(manifest: ExperimentManifest) -> bool:
+    """Recompute the experiment manifest digest from its declared fields."""
+    payload = {
+        "schema_version": manifest.schema_version,
+        "experiment_id": manifest.experiment_id,
+        "protocol_version": manifest.protocol_version,
+        "sap_version": manifest.sap_version,
+        "code_revision": manifest.code_revision,
+        "dataset_digest": manifest.dataset_digest,
+        "condition_id": manifest.condition_id,
+        "environment": dict(sorted(manifest.environment.items())),
+        "seed": manifest.seed,
+        "created_at": manifest.created_at,
+    }
+    return _digest_payload(payload) == manifest.manifest_digest
+
+
 def run_benchmark(
     cases: Sequence[BenchmarkCase],
     *,
@@ -236,6 +276,10 @@ def run_benchmark(
 ) -> BenchmarkRun:
     """Run sequentially in case-ID order; ground truth is withheld from evaluator."""
     _require_non_empty(run_id, "run_id")
+    if not verify_dataset_manifest(cases, dataset_manifest):
+        raise ValueError("benchmark cases do not match the dataset manifest digest")
+    if not verify_experiment_manifest(experiment_manifest):
+        raise ValueError("experiment manifest digest is invalid")
     if experiment_manifest.dataset_digest != dataset_manifest.manifest_digest:
         raise ValueError("experiment manifest references a different dataset digest")
     ordered = sorted(cases, key=lambda case: case.case_id)
@@ -315,4 +359,6 @@ __all__ = [
     "build_dataset_manifest",
     "build_experiment_manifest",
     "run_benchmark",
+    "verify_dataset_manifest",
+    "verify_experiment_manifest",
 ]
