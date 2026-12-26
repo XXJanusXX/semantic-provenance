@@ -1,6 +1,7 @@
 name: Semantic Provenance CI
 # Integration branches are validated alongside feature and research branches.
 # Keep integration PRs subject to the same lint, test and schema checks.
+# This workflow validates the entire repository test suite.
 
 on:
   push:
