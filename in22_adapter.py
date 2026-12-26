@@ -41,6 +41,9 @@ class In22Record:
     sentences: Mapping[str, str]
     context: str | None = None
     source: str | None = None
+    source_url: str | None = None
+    num_words: int | None = None
+    bucket: str | None = None
     topic: str | None = None
     prompt: str | None = None
     scenario: str | None = None
@@ -130,6 +133,11 @@ def normalize_in22_record(
     domain = _optional_text(row.get("domain"), "domain")
     context = _optional_text(row.get("context"), "context")
     source = _optional_text(row.get("source"), "source")
+    source_url = _optional_text(row.get("url"), "url")
+    raw_num_words = row.get("num_words")
+    if raw_num_words is not None and (not isinstance(raw_num_words, int) or isinstance(raw_num_words, bool) or raw_num_words < 0):
+        raise ValueError("num_words must be a non-negative integer or null")
+    bucket = _optional_text(row.get("bucket"), "bucket")
 
     if dataset_kind is In22Dataset.GEN:
         leakage_group = f"{dataset_kind.value}:{revision}:{row_id}"
@@ -157,6 +165,9 @@ def normalize_in22_record(
         sentences=dict(sorted(sentences.items())),
         context=context,
         source=source,
+        source_url=source_url,
+        num_words=raw_num_words,
+        bucket=bucket,
         topic=topic,
         prompt=prompt,
         scenario=scenario,
