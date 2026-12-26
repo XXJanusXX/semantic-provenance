@@ -62,7 +62,7 @@ def test_invariant_evaluation_accounts_for_unknown_and_not_applicable():
 def test_invariant_contracts_reject_invalid_types():
     with pytest.raises(ValueError, match="non-empty strings"):
         InvariantDefinition(None, "Description", "$.path")
-    with pytest.raises(ValueError, match="InvariantStatus"):
+    with pytest.raises(TypeError, match="InvariantStatus"):
         InvariantObservation("INV-01", "PASS")
 
 
