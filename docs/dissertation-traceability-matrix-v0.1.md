@@ -155,7 +155,7 @@ The approved proposal's multilingual/Dravidian and enterprise-transformation sco
 | Generalisation | Supports only claims about sampled scholarly-metadata transformations | Supports bounded claims about the tested language tasks and enterprise-style domain/tasks only |
 | Limitations | Not representative of all enterprise workflows, languages, domains or transformation risks | Access, representativeness, confidentiality and domain-specific transfer limitations |
 
-**Required design decision before G3 freeze:** define a primary benchmark portfolio that operationalizes the proposal's Dravidian-language emphasis and semantic transformation problem. Identify licensed/approved multilingual corpora or task datasets, language coverage (Tamil, Telugu, Kannada and/or Malayalam only where resources and annotations permit), transformation tasks, independent semantic ground truth, and synthetic or appropriately anonymized enterprise-style cases. OpenAlex may be retained as a supplementary reproducibility/source-provenance benchmark, not as a substitute for these requirements. The proposal does not require confidential live enterprise data; enterprise-style synthetic/anonymized cases are permitted subject to institutional approval. State clearly which claims each dataset supports.
+**Primary benchmark candidate identified, admission pending:** AI4Bharat IN22-Gen and IN22-Conv provide a plausible multilingual evaluation base with Tamil (`tam_Taml`), Telugu (`tel_Telu`), Kannada (`kan_Knda`) and Malayalam (`mal_Mlym`) configurations. The dataset cards report CC-BY-4.0, but Hugging Face requires acceptance of access conditions and sharing account information. No data has been downloaded. The institutional ethics/privacy/data-management assessment v0.1 currently covers OpenAlex and synthetic fixtures only; it must be updated before IN22 access or annotation. IN22 is a machine-translation evaluation benchmark, not independently adjudicated ground truth for LENS invariants; independent annotation and adjudication remain required. Keep all aligned language variants together in partitioning and group IN22-Conv turns by `doc_id`. This initial subset does not cover all Dravidian languages (including Tulu) and does not itself establish enterprise generalisability. OpenAlex remains supplementary only. Enterprise-style synthetic/anonymized cases remain a separate supporting layer subject to institutional review. State clearly which claims each dataset supports.
 
 Do not infer that a scholarly-metadata transformation is equivalent to an enterprise information-exchange transformation. State the transfer argument and its limits.
 
@@ -164,10 +164,10 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 | Priority | Dependency | Blocks | Current state | Evidence required |
 |---|---|---|---|---|
 | P0 | Proposal-to-repository and chapter crosswalk | G1 | Approved proposal supplied; alignment not yet complete | Commit-linked mapping of proposal requirements to chapters, RQs, hypotheses, conditions and artefacts |
-| P0 | PR #11 technical review and integration decision | G2 | Open draft; unmerged at last verified snapshot | Human technical review, review-thread resolution, final CI and explicit merge authorization |
-| P0 | PR #12 knowledge-graph technical review | G2 / additional implementation | Reported draft; exact state not verified here | Branch/PR audit, Ruff/CI, tests, schema/security review and graph semantics |
+| P0 | PR #11 technical review and integration decision | G2 | Ready for human review; unmerged; latest CI run #330 passed | Human technical review, review-thread resolution and explicit merge authorization |
+| P0 | PR #12 knowledge-graph technical review | G2 / additional implementation | Ready for human review; Ruff import defect fixed; CI run #323 passed; unmerged | Human technical review, graph semantics/security review and integration after PR #11 dependency is resolved |
 | P0 | Institutional ethics/privacy/data-management determination | G3 | Investigator assessment drafted; institutional decision pending | Written determination, storage/retention/access and transfer decision |
-| P1 | Dataset selection and admission | G3–G4 | Benchmark portfolio not yet selected/admitted; OpenAlex candidate is supplementary only | Scope decision, terms verification, authorized acquisition, sample inspection, signed admission |
+| P1 | Dataset selection and admission | G3–G4 | IN22-Gen/IN22-Conv primary Dravidian-language candidate identified but not admitted; OpenAlex supplementary | Institutional review update, access/terms verification, authorized acquisition, sample inspection, independent annotation plan and signed admission |
 | P1 | Independent annotators and ground truth | G3–G6 | Not established | Qualifications, independence, blinding, approved codebook, adjudication and label provenance |
 | P1 | Frozen and approved SAP | G5–G7 | Contract exists; approved/frozen SAP not evidenced | Approved estimands, endpoints, tests, thresholds, sample-size rationale, missingness and multiplicity |
 | P1 | B0–B4 adapters and execution manifests | G2–G6 | Partial; actual end-to-end condition capability not evidenced | Condition-by-condition executable inventory, matched controls, versioned manifests and smoke tests |
@@ -189,7 +189,7 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 | RQ1 implementation | Integrated engineering candidate | E0 closure and E1–E3 evaluation adapters |
 | RQ2 implementation | Integrated engineering candidate | Trust assumptions and E4 continuity evaluation |
 | RQ3 implementation | Integrated engineering candidate | Admitted dataset, independent benchmark and replication |
-| Knowledge graph | Draft PR reported | Verify PR #12 and complete technical review |
+| Knowledge graph | Ready-for-review PR #12; CI passing; not merged | Human technical review and dependency-aware integration |
 | Experimental readiness | Incomplete | G1–G5 closure; G6 remains blocked |
 
 The reported normalized weighted chapter completion of 29.17% is carried forward as an **investigator-reported planning estimate**, not independently validated completion. Proposal approval does not increase chapter completion or authorize experiments. It must not be interpreted as experiment readiness or scientific progress.
