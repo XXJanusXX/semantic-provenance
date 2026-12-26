@@ -58,7 +58,7 @@ def verify_replication_inputs(
             if package_hashes and "--hash=sha256:" in line:
                 package_hashes[-1] = True
             continue
-        if re.match(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[^\\s]+", line):
+        if re.match(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==\S+", line):
             package_hashes.append("--hash=sha256:" in line)
     if not package_hashes:
         raise ValueError("environment lock must contain exact package version pins")
