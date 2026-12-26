@@ -6,6 +6,12 @@
 **Baseline:** PR #11 head 21071bb0478c2d88510209b645504b3e699deee7
 **PR #12 head:** 1fa6bd2fe04e76cff9705e08f070f6d69a24083f
 
+## Investigator authorization update — 2026-12-27 05:55 SGT
+
+The investigator explicitly stated: **“authorized for execution.”** This is recorded as the investigator's authorization to proceed with the bounded implementation and development-validation work in this sprint. It satisfies only the investigator-authorization declaration component where that component is required.
+
+It does **not** constitute or replace institutional ethics/privacy approval, dataset access permission, dataset admission, independent annotation/adjudication, authenticated institutional gate decisions, an approved/frozen SAP, resolution of the H1 SF-versus-SL endpoint discrepancy, or a separate G5/confirmatory-execution authorization. No approval is inferred from this declaration. Formal pilot, held-out, confirmatory, participant/data-dependent execution and statistical unblinding remain stopped until all applicable independent prerequisites are evidenced.
+
 ## 1. Sprint objective
 
 Within 24 hours, complete the maximum technically feasible work across LENS research governance, implementation integration, benchmark readiness, experimental tooling, reproducibility and dissertation traceability. Preserve all institutional, supervisory, dataset-rights, independent-ground-truth, SAP-freeze and confirmatory-execution safeguards.
@@ -26,6 +32,7 @@ This register distinguishes engineering completion (code, schemas, adapters, tes
 | PR #12 corrected full CI | Successful; 64 tests passed, 92% aggregate coverage; knowledge_graphs.py 93% coverage | Runs 52009604034 and 52009608455 |
 | PR #13 initial sprint register CI | Successful | Run 52009263793 |
 | PR #13 updated proposal/gate reconciliation CI | Successful | Run 52009473069 |
+| PR #11 authorization-boundary hardening | Successful CI run #514 on commit 43bbb5ef815904216e2dcf2ab7c461e378169d00 | Run 52012295089 |
 | Main branch | Unchanged by these PRs; integration requires review and approval | Repository integration policy |
 
 No PR was merged and no human review was recorded in the inspected review endpoints at baseline.
@@ -122,7 +129,7 @@ This inventory is based on source inspection of the PR #11 integration candidate
 
 The wider LENS project has prior evidence and governance artifacts outside the current semantic-provenance repository. They must be retained in the dissertation evidence lineage rather than erased, but they must not be conflated with the new repository's implementation or with confirmatory H1–H4 results.
 
-### 7.1 SCI-10 v0.2
+### 8.1 SCI-10 v0.2
 
 - Existing project records designate SCI-10 v0.2 as eligible bounded benchmark authority for SCI-12, with a frozen benchmark/semantic-truth version.
 - The project baseline reports 26 cases (13 pilot, 7 expansion and 6 held-out) and 26/26 detector/ground-truth agreements. Before this result is used in a thesis claim, link the exact source-repository commit, benchmark JSON, result JSON, reconciliation audit and digests.
@@ -130,21 +137,22 @@ The wider LENS project has prior evidence and governance artifacts outside the c
 - Historical limitations remain: balanced benchmark promotion, the earlier 39-case target, external human independent review, closure-level contamination/leakage audit, and prospective held-out transformation and representation families.
 - Computational independence from the detector is not equivalent to external human independent adjudication.
 
-### 7.2 SCI-12
+### 8.2 SCI-12
 
 - The historical SCI-12 benchmark-authority artifact marks SCI-10 v0.2 eligible as bounded authority, subject to the remaining freeze-readiness requirements.
 - The controlled LENS SAP v0.1 is recorded as DRAFT / NOT FROZEN. A proposed amendment is also explicitly NOT APPROVED / NOT FROZEN.
 - Endpoint mismatch requiring resolution: the public condition mapping hard-codes H1 endpoint SF, while the historical SAP draft identifies SL as the primary outcome and SF/RTE as secondary. Do not freeze either endpoint until the controlling SAP is approved and reconciled.
-- The SCI-12 preflight reconciliation records GOVERNANCE_BLOCKED while the SAP is not frozen; actual B0–B4 manifests, adapter/input-isolation evidence, applicable gate decisions and explicit researcher authorization remain outstanding.
-- Therefore no formal SCI-12 comparative execution is authorized by the existence of the benchmark, schema, condition definitions or code. Do not execute formal B0 or later conditions until the controlling SAP and all applicable gates are satisfied.
+- The SCI-12 preflight reconciliation records GOVERNANCE_BLOCKED while the SAP is not frozen; actual B0–B4 manifests, adapter/input-isolation evidence, applicable gate decisions and authenticated institutional approvals remain outstanding.
+- The investigator's explicit authorization declaration is recorded above; it does not remove any other stop condition.
+- Therefore no formal SCI-12 comparative execution is authorized by the existence of the benchmark, schema, condition definitions, code or investigator declaration alone. Do not execute formal B0 or later conditions until the controlling SAP and all applicable gates are satisfied.
 
-### 7.3 LENS-specific and dissertation gate status
+### 8.3 LENS-specific and dissertation gate status
 
 The established master dissertation architecture retains LENS-G0–G20 and separate CH1–CH6 gates. Its recorded baseline identifies G0/G1 as locked; G2–G11 and G14–G19 as open; and G12/G13/G20 as activated evidence paths that remain open and require their own evidence. G12 (LLM-judge secondary validation) and G13 (human adjudication) are strengthening evidence paths, not substitutes for deterministic ground truth. G20 is a bounded DLT transaction-integrity extension; its activation does not make B5 a mandatory primary condition or justify a semantic-correctness claim from ledger integrity.
 
 The DSRM G1–G8 programme gates remain a separate sequence. A crosswalk must map them to, but must not overwrite, the chapter and LENS-specific gates.
 
-### 7.4 Required reconciliation action
+### 8.4 Required reconciliation action
 
 Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register/master-architecture precedence decision to the central traceability matrix. Until this is done, classify historical results as bounded prior evidence, SCI-12 as governance-blocked, and current PR #11/#12 as engineering candidates only.
 
@@ -188,11 +196,13 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 | 2026-12-27 | PR #13 execution register created and historical SCI-10/SCI-12 context reconciled | Head commit 93a61732424951844f2e535c48ca2d37cf8f83a8; run 52009263793 successful |
 | 2026-12-27 | PR #13 updated to reflect reviewed November 2026 proposal and conditional Dravidian scope; CI passed | Head commit c13027dfb4fbdbdee0f2f449d7781d2715f52d92; run 52009473069 successful |
 | 2026-12-27 | PR #12 code review findings addressed; latest complete KG CI passed | PR #12 head 28f4bdd688814a4a686a256a49e96f265bbe37c2; 64 tests / 92% aggregate coverage |
+| 2026-12-27 | PR #11 authorization-boundary and regression-test hardening CI passed | Commit 43bbb5ef815904216e2dcf2ab7c461e378169d00; workflow run 52012295089 (run #514) |
+| 2026-12-27 05:55 SGT | Investigator explicitly authorized proceeding with execution; recorded as implementation/development-validation authorization only | User declaration in project conversation; institutional approvals, dataset admission, SAP freeze and G5 authorization remain separate and unverified |
 
 ## 11. Release decision
 
 **Current decision: DEVELOPMENT / INTEGRATION CANDIDATE ONLY.**
 
-This sprint register does not authorize dataset acquisition, participant recruitment, pilot, confirmatory execution, statistical unblinding or public scientific claims. Each such action requires its own documented approval and gate evidence.
+The investigator's execution authorization is recorded for bounded implementation and development validation. It does not authorize dataset acquisition, participant recruitment, pilot, confirmatory execution, statistical unblinding or public scientific claims. Each such action requires its own documented approval and gate evidence.
 
 **24-hour target:** deliver an integrated, CI-verified engineering release candidate and a complete, auditable map of any remaining externally controlled research dependencies. If external decisions or independent human work do not occur within the window, report those gates as blocked rather than claiming total research completion.
