@@ -82,6 +82,44 @@ def verify_replication_inputs(
     require_committed_lock: bool = False,
 ) -> dict[str, str]:
     dataset, dataset_digest = _load_hashed_json(dataset_manifest, "manifest_digest")
+    source_register_path = Path("research/source-register.json")
+    source_register = json.loads(source_register_path.read_text(encoding="utf-8"))
+    if not isinstance(source_register, dict) or source_register.get("schema_version") != "0.1.0":
+        raise ValueError("source register must be a version 0.1.0 JSON object")
+    if dataset.get("source_registry_digest") != sha256_digest(source_register):
+        raise ValueError("dataset manifest source register digest does not match the supplied register")
+    entries = source_register.get("sources")
+    if not isinstance(entries, list):
+        raise ValueError("source register must contain a sources array")
+    indexed: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("source_id"), str):
+            raise ValueError("source register contains an invalid entry")
+        if entry["source_id"] in indexed:
+            raise ValueError("source register contains duplicate source IDs")
+        indexed[entry["source_id"]] = entry
+    references = dataset.get("source_references")
+    if not isinstance(references, list) or not references:
+        raise ValueError("dataset manifest must contain source_references")
+    reference_citations: set[str] = set()
+    for reference in references:
+        if not isinstance(reference, dict):
+            raise ValueError("dataset source reference must be an object")
+        source_id = reference.get("source_id")
+        record_id = reference.get("record_id")
+        citation = reference.get("citation")
+        if not all(isinstance(value, str) and value.strip() for value in (source_id, record_id, citation)):
+            raise ValueError("dataset source reference requires source_id, record_id and citation")
+        registered = indexed.get(source_id)
+        if registered is None:
+            raise ValueError(f"dataset references unregistered source: {source_id}")
+        if registered.get("status") not in {"admitted", "synthetic-fixture"}:
+            raise ValueError(f"dataset source is not admitted: {source_id}")
+        if registered.get("citation") != citation:
+            raise ValueError(f"dataset source citation mismatch: {source_id}")
+        reference_citations.add(citation)
+    if sorted(reference_citations) != sorted(dataset.get("source_citations", [])):
+        raise ValueError("dataset source citations do not match registered source references")
     experiment, _ = _load_hashed_json(experiment_manifest, "manifest_digest")
     sap, _ = _load_hashed_json(sap_plan, "plan_digest")
 
