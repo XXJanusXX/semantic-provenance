@@ -22,11 +22,11 @@ Proposed scope:
 - Publication-date window: 2020-01-01 through 2025-12-31 inclusive (provisional).
 - DOI: required where the selected API filter is supported and validated.
 - Initial target: up to 100 works, subject to API sampling and eligibility yield.
-- Candidate fields: OpenAlex work ID, DOI, title/display name, publication date, work type, authorship identifiers, institution identifiers, source identifier, topic identifiers, and selected stable relationship identifiers where returned.
-- Exclude: abstracts, full text, PDFs, publisher-hosted content, and third-party copyrighted text not independently cleared.
+- Candidate fields: OpenAlex work ID, DOI, title/display name, publication date, work type, source/location identifiers, topic identifiers, and selected stable relationship identifiers where returned.
+- Exclude: author names, ORCIDs, authorship details, institutional affiliations, abstracts, full text, PDFs, publisher-hosted content, and third-party copyrighted text not independently cleared.
 - Exclude the legacy MAG-format snapshot; this assessment applies only to standard OpenAlex API / standard snapshot data.
 
-The proposed filter, sample size and field selection are design parameters, not a frozen sampling plan. Validate current API schema, filter syntax, selection behavior, rate limits and returned field availability before acquisition.
+The proposed filter, sample size and field selection are design parameters, not a frozen sampling plan. The selected fields deliberately exclude authorships, author names, ORCIDs and institutional affiliations. Validate current API schema, filter syntax, selection behavior, rate limits and returned field availability before acquisition.
 
 ## Crossref secondary-source scope
 
@@ -47,7 +47,7 @@ Do not merge OpenAlex and Crossref fields into a single presumed ground-truth re
 | License | Exact license text/version and dated evidence | CC0 stated by provider; acquisition-time verification pending |
 | Redistribution | Explicit permission to package or redistribute data, if required | Provider-level permission stated for standard OpenAlex data; final review pending |
 | Attribution | Required citation, notices and attribution text | Record provider citation and access date; final review pending |
-| Privacy and ethics | Data classification, consent/ethics assessment and de-identification evidence where applicable | Pending investigator/institutional review |
+| Privacy and ethics | Data minimisation, public-source assessment, no human participants in baseline scope, institutional ethics/privacy determination | Project-level safeguards specified; institutional determination pending |
 | Dataset quality | Coverage, missingness, known bias, representativeness and limitations | Pending sample inspection |
 | Annotation suitability | Unit of analysis, codebook fit and adjudication feasibility | Proposed case-by-invariant design; pending review |
 | Leakage controls | Duplicate detection, source overlap and train/test separation | Pending |
