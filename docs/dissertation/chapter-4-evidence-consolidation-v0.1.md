@@ -39,12 +39,12 @@ Absence of an artifact is recorded as missing or unverified, never as a pass. Pr
 | Detector/ground-truth agreement | 26/26 reported | Agreement with project baseline labels; independence of label production is not established by this summary |
 | Determinate cases | 24: 6 EQ and 18 NEQ | Descriptive class accounting, pending raw-artifact reconciliation |
 | Indeterminate cases | 2 IND | Retain in denominator and report separately; do not silently exclude |
-| Partition | Conflicting records: 13 pilot + 7 expansion + 6 held-out in the 2026-12-27 sprint register; an earlier audit records 13 pilot + 13 expansion | **UNRESOLVED**. Do not publish subgroup or held-out claims until exact inventory and digests reconcile |
+| Fixture-declared partition | 13 PILOT + 6 EXPANSION + 7 HELD_OUT, derived by counting the 26 `evaluation_split` values in the immutable v0.2 case inventory | **SOURCE INVENTORY RECONCILED**. This resolves the fixture's own tag counts; it does not establish prospective holdout selection, leakage-free independence, or held-out validity. Earlier 13+7+6 and 13+13 summaries are superseded for fixture composition only; retain them in the audit trail as prior inconsistent summaries. |
 | Known limitations | Earlier 39-case target; balanced benchmark promotion; external human review; closure-level contamination/leakage audit; prospective held-out transformation and representation families | These limitations constrain interpretation |
 
-**Permitted Chapter 4 use now:** describe the 26-case historical bounded detector/label agreement as a prior project result, with the label-independence limitation and partition discrepancy made explicit.
+**Permitted Chapter 4 use now:** describe the 26-case historical bounded detector/label agreement as a prior project result, with the label-independence limitation and the fixture-declared 13/6/7 partition counts. State explicitly that the `HELD_OUT` tags are fixture metadata only and have not been established as a prospective, contamination-audited holdout.
 
-**Not permitted:** call this a new H3 confirmatory result, claim independently adjudicated ground truth, or claim held-out validity until the case-level inventory, benchmark JSON, result JSON, reconciliation audit, source commit and digests are reconciled.
+**Not permitted:** call this a new H3 confirmatory result, claim independently adjudicated ground truth, or claim held-out validity from the fixture tags. The case-level inventory, benchmark JSON, result JSON, source commit and seven recorded artifact digests are now reconciled; independent review and a prospective contamination/leakage audit remain outstanding.
 
 Required source bundle:
 1. Exact SCI-10 v0.2 benchmark/case inventory.
@@ -133,7 +133,7 @@ DSRM G1–G8, dissertation CH1–CH6 and LENS-G0–G20 remain separate gate syst
 
 ## 7. Material blockers that prevent full Chapter 4 completion
 
-1. **SCI-10 partition discrepancy:** reconcile 13+7+6 versus 13+13 using case-level files and digests.
+1. **SCI-10 partition interpretation:** source inventory now resolves the fixture tags as 13 PILOT + 6 EXPANSION + 7 HELD_OUT. Historical summaries 13+7+6 and 13+13 are retained as superseded inconsistencies. Prospective holdout selection and contamination/leakage audit remain outstanding.
 2. **Source-level evidence lineage:** attach immutable artifact references, commit SHAs and digests for SCI-10/11/13.
 3. **Ground-truth independence:** qualified independent annotators, approved codebook, blind annotation, adjudication and label provenance are not established.
 4. **Dataset admission:** IN22-Gen/IN22-Conv remain candidate primary Dravidian-language datasets, not acquired/admitted data. The current ethics/privacy assessment covers bounded OpenAlex metadata and synthetic fixtures only and explicitly excludes IN22. Institutional review must be updated before IN22 access, download, processing or annotation.
