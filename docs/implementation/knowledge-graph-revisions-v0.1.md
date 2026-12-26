@@ -44,7 +44,7 @@ JCS is explicitly used for graph and revision digests. This does not silently ch
 - edges by explicit `edge_id`, or otherwise by the stable source/target/relation triple;
 - remaining graph-level fields separately.
 
-It returns deterministic sorted added, removed and changed node/edge identifiers plus changed graph-level field names. Duplicate node/edge identities fail closed. A changed edge retaining its identity is reported as changed rather than remove/add.
+It returns deterministic sorted added, removed and changed node/edge identifiers plus changed graph-level field names. A graph schema-version change is explicitly reported as `@graph_schema_version`. Duplicate node/edge identities fail closed. A changed edge retaining its identity is reported as changed rather than remove/add.
 
 This is a structural semantic diff over the declared graph representation. It does not infer conceptual equivalence, ontology entailment or scientific significance.
 
