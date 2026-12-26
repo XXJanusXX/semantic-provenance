@@ -10,7 +10,7 @@ from provenance_graph import (
     verify_signed_evidence_bundle,
 )
 from semantic_paths import parse_semantic_path, resolve_semantic_path
-from semantic_provenance import InvariantStatus, build_provenance_record
+from semantic_provenance import InvariantStatus, build_provenance_record, sha256_digest
 from semantic_provenance_crypto import generate_ed25519_keypair, sign_provenance_record
 from semantic_reconciliation import reconcile_semantic_records, SemanticChangeType
 from sap_contract import (
@@ -178,16 +178,59 @@ def test_signed_bundle_verification_rejects_duplicate_evidence_inventory():
 
 
 def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
-    from replication_preflight import verify_replication_inputs
-    from test_replication_preflight import _fixtures
+    import json
 
-    root, lock = _fixtures(tmp_path)
+    from replication_preflight import verify_replication_inputs
+
+    dataset_payload = {
+        "schema_version": "0.1.0",
+        "dataset_id": "dataset-1",
+        "dataset_version": "1.0.0",
+        "license_id": "CC-BY-4.0",
+        "source_citations": [],
+        "case_ids": ["case-1"],
+        "case_digests": [["case-1", "a" * 64]],
+    }
+    dataset = dict(dataset_payload, manifest_digest=sha256_digest(dataset_payload))
+    experiment_payload = {
+        "schema_version": "0.1.0",
+        "experiment_id": "exp-1",
+        "protocol_version": "1.0",
+        "sap_version": "1.0",
+        "code_revision": "b" * 40,
+        "dataset_digest": dataset["manifest_digest"],
+        "condition_id": "B0",
+        "environment": {"python": "3.13"},
+        "seed": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+    }
+    experiment = dict(
+        experiment_payload, manifest_digest=sha256_digest(experiment_payload)
+    )
+    sap_payload = {
+        "schema_version": "0.1.0",
+        "plan_id": "sap-1",
+        "version": "1.0",
+        "status": "FROZEN",
+        "endpoints": [],
+        "multiplicity_method": "HOLM",
+        "approval_reference": "approval-1",
+        "frozen_at": "2026-01-01T00:00:00Z",
+    }
+    sap = dict(sap_payload, plan_digest=sha256_digest(sap_payload))
+    dataset_path = tmp_path / "dataset.json"
+    experiment_path = tmp_path / "experiment.json"
+    sap_path = tmp_path / "sap.json"
+    lock = tmp_path / "requirements.lock.txt"
+    dataset_path.write_text(json.dumps(dataset), encoding="utf-8")
+    experiment_path.write_text(json.dumps(experiment), encoding="utf-8")
+    sap_path.write_text(json.dumps(sap), encoding="utf-8")
     lock.write_text("example-package==1.0.0\\n", encoding="utf-8")
     with pytest.raises(ValueError, match="package hashes"):
         verify_replication_inputs(
-            dataset_manifest=root / "dataset.json",
-            experiment_manifest=root / "experiment.json",
-            sap_plan=root / "sap.json",
+            dataset_manifest=dataset_path,
+            experiment_manifest=experiment_path,
+            sap_plan=sap_path,
             environment_lock=lock,
             container_image="python:3.13-slim@sha256:" + "d" * 64,
             current_revision="b" * 40,
