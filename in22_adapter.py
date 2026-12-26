@@ -12,10 +12,6 @@ from enum import StrEnum
 from typing import Any
 
 
-IN22_SOURCE_IDS = {
-    In22Dataset.GEN: "AI4BHARAT_IN22_GEN",
-    In22Dataset.CONV: "AI4BHARAT_IN22_CONV",
-}
 IN22_CITATION = (
     "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. "
     "(2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation "
@@ -30,6 +26,12 @@ SUPPORTED_DRAVIDIAN_CONFIGS = frozenset(
 class In22Dataset(StrEnum):
     GEN = "IN22-Gen"
     CONV = "IN22-Conv"
+
+
+IN22_SOURCE_IDS = {
+    In22Dataset.GEN: "AI4BHARAT_IN22_GEN",
+    In22Dataset.CONV: "AI4BHARAT_IN22_CONV",
+}
 
 
 @dataclass(frozen=True, slots=True)
