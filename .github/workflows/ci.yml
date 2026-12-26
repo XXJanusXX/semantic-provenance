@@ -3,6 +3,7 @@ name: Semantic Provenance CI
 # Keep integration PRs subject to the same lint, test and schema checks.
 # This workflow validates the entire repository test suite.
 # CI changes are reviewed with the associated implementation.
+# The RQ1 lint scope is explicit; full test execution remains enabled.
 
 on:
   push:
