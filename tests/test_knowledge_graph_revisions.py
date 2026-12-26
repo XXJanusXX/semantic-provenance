@@ -188,3 +188,18 @@ def test_signed_graph_revision_rejects_tampered_revision():
     assert not result.valid
     assert not result.revision_verification.valid
     assert not result.provenance_binding_valid
+
+
+def test_semantic_diff_reports_graph_schema_version_change():
+    base = _revision(_graph())
+    target = build_graph_revision(
+        graph_id="KG01",
+        graph_schema_version="0.2.0",
+        graph_payload=_graph(),
+        author="test-researcher",
+        created_at="2026-12-27T00:00:00Z",
+        parent_revision_ids=(base.revision_id,),
+    )
+    diff = diff_graph_revisions(base, target)
+    assert diff.changed_graph_fields == ("@graph_schema_version",)
+    assert not diff.is_empty
