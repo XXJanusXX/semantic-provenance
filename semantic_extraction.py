@@ -195,7 +195,9 @@ def detect_semantic_changes(
             rationale = "Field is introduced in the transformed target but absent from the source."
         elif not original.present:
             status = InvariantStatus.NOT_APPLICABLE
-            rationale = "Field is absent from both source and target; no preservation claim is evaluated."
+            rationale = (
+                "Field is absent from both source and target; no preservation claim is evaluated."
+            )
         elif not transformed.present:
             status = InvariantStatus.FAIL
             rationale = "Source field is absent from the transformed target."
