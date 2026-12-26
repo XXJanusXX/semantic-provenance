@@ -15,7 +15,6 @@ from semantic_provenance import (
     sha256_digest,
     verify_provenance_chain,
 )
-from semantic_provenance.canonical import CanonicalizationError
 
 
 def test_canonicalization_is_order_independent_and_unicode_normalized():
@@ -27,16 +26,16 @@ def test_canonicalization_is_order_independent_and_unicode_normalized():
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), object()])
 def test_canonicalization_rejects_unsupported_or_non_finite_values(value):
-    with pytest.raises(CanonicalizationError):
+    with pytest.raises(ValueError):
         canonical_bytes({"value": value})
 
 
-def test_canonicalization_rejects_key_collisions_after_unicode_normalization():
-    with pytest.raises(CanonicalizationError, match="duplicate object key"):
+def test_canonicalization_rejects_normalized_key_collision():
+    with pytest.raises(ValueError, match="duplicate object key"):
         canonical_bytes({"é": 1, "e\u0301": 2})
 
 
-def test_invariant_evaluation_preserves_unknown_and_not_applicable():
+def test_invariant_evaluation_accounts_for_unknown_and_not_applicable():
     definitions = [
         InvariantDefinition("INV-01", "Entity preserved", "$.entities"),
         InvariantDefinition("INV-02", "Negation preserved", "$.polarity"),
@@ -65,9 +64,9 @@ def test_missing_observations_produce_undefined_metrics_not_zero():
     assert report.semantic_loss is None
 
 
-def test_duplicate_or_undeclared_invariants_rejected():
+def test_duplicate_and_undeclared_invariants_are_rejected():
     definition = InvariantDefinition("INV-01", "Entity preserved", "$.entity")
-    with pytest.raises(ValueError, match="duplicate IDs"):
+    with pytest.raises(ValueError, match="duplicate"):
         evaluate_invariants([definition, definition], [])
     with pytest.raises(ValueError, match="undeclared"):
         evaluate_invariants(
@@ -113,5 +112,5 @@ def test_provenance_chain_detects_tampering_and_reordering():
     )
 
 
-def test_chain_empty_is_reported():
+def test_empty_provenance_chain_fails_closed():
     assert verify_provenance_chain([]) == ["CHAIN_EMPTY"]

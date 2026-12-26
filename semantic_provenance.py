@@ -1,0 +1,226 @@
+"""Semantic preservation, canonicalization and provenance primitives."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import unicodedata
+from dataclasses import asdict, dataclass, replace
+from datetime import datetime, timezone
+from enum import StrEnum
+from typing import Any, Iterable
+
+
+class InvariantStatus(StrEnum):
+    PASS = "PASS"
+    FAIL = "FAIL"
+    UNKNOWN = "UNKNOWN"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+@dataclass(frozen=True, slots=True)
+class InvariantDefinition:
+    invariant_id: str
+    description: str
+    semantic_path: str
+    criticality: str = "REQUIRED"
+
+    def __post_init__(self) -> None:
+        if not all((self.invariant_id.strip(), self.description.strip(), self.semantic_path.strip())):
+            raise ValueError("invariant ID, description and semantic path must be non-empty")
+        if self.criticality not in {"REQUIRED", "OPTIONAL"}:
+            raise ValueError("criticality must be REQUIRED or OPTIONAL")
+
+
+@dataclass(frozen=True, slots=True)
+class InvariantObservation:
+    invariant_id: str
+    status: InvariantStatus
+    source_value: Any = None
+    target_value: Any = None
+    rationale: str = ""
+    evidence_ref: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EvaluationReport:
+    total: int
+    applicable: int
+    passed: int
+    failed: int
+    unknown: int
+    not_applicable: int
+    semantic_fidelity: float | None
+    semantic_loss: float | None
+    observations: tuple[InvariantObservation, ...]
+
+    @property
+    def has_material_failure(self) -> bool:
+        return self.failed > 0
+
+
+def _normalise(value: Any, path: str = "$") -> Any:
+    if value is None or isinstance(value, (bool, int)):
+        return value
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError(f"non-finite number at {path}")
+        return value
+    if isinstance(value, str):
+        return unicodedata.normalize("NFC", value)
+    if isinstance(value, list):
+        return [_normalise(item, f"{path}[{index}]") for index, item in enumerate(value)]
+    if isinstance(value, dict):
+        result: dict[str, Any] = {}
+        for key, item in value.items():
+            if not isinstance(key, str):
+                raise ValueError(f"non-string object key at {path}")
+            normalized_key = unicodedata.normalize("NFC", key)
+            if normalized_key in result:
+                raise ValueError(f"duplicate object key after Unicode normalization at {path}")
+            result[normalized_key] = _normalise(item, f"{path}.{normalized_key}")
+        return result
+    raise ValueError(f"unsupported JSON type at {path}: {type(value).__name__}")
+
+
+def canonical_bytes(value: Any) -> bytes:
+    """Constrained repository JSON profile; not a full RFC 8785/JCS implementation."""
+    return json.dumps(
+        _normalise(value),
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def sha256_digest(value: Any) -> str:
+    return hashlib.sha256(canonical_bytes(value)).hexdigest()
+
+
+def evaluate_invariants(
+    definitions: Iterable[InvariantDefinition],
+    observations: Iterable[InvariantObservation],
+) -> EvaluationReport:
+    defs = list(definitions)
+    obs = list(observations)
+    definition_ids = [item.invariant_id for item in defs]
+    observation_ids = [item.invariant_id for item in obs]
+    if len(definition_ids) != len(set(definition_ids)):
+        raise ValueError("duplicate invariant definition IDs")
+    if len(observation_ids) != len(set(observation_ids)):
+        raise ValueError("duplicate invariant observation IDs")
+    undeclared = sorted(set(observation_ids) - set(definition_ids))
+    if undeclared:
+        raise ValueError(f"observations contain undeclared invariant IDs: {undeclared}")
+    by_id = {item.invariant_id: item for item in obs}
+    reconciled = tuple(
+        by_id.get(
+            definition.invariant_id,
+            InvariantObservation(
+                definition.invariant_id,
+                InvariantStatus.UNKNOWN,
+                rationale="No observation supplied for declared invariant.",
+            ),
+        )
+        for definition in defs
+    )
+    passed = sum(item.status is InvariantStatus.PASS for item in reconciled)
+    failed = sum(item.status is InvariantStatus.FAIL for item in reconciled)
+    unknown = sum(item.status is InvariantStatus.UNKNOWN for item in reconciled)
+    not_applicable = sum(item.status is InvariantStatus.NOT_APPLICABLE for item in reconciled)
+    denominator = passed + failed
+    return EvaluationReport(
+        total=len(defs),
+        applicable=denominator + unknown,
+        passed=passed,
+        failed=failed,
+        unknown=unknown,
+        not_applicable=not_applicable,
+        semantic_fidelity=passed / denominator if denominator else None,
+        semantic_loss=failed / denominator if denominator else None,
+        observations=reconciled,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class ProvenanceRecord:
+    schema_version: str
+    record_id: str
+    activity: str
+    input_digest: str
+    output_digest: str
+    previous_record_digest: str | None
+    created_at: str
+    agent: str
+    metadata: dict[str, Any]
+    record_digest: str
+
+    def payload(self) -> dict[str, Any]:
+        content = asdict(self)
+        content.pop("record_digest")
+        return content
+
+
+def build_provenance_record(
+    *,
+    record_id: str,
+    activity: str,
+    input_value: Any,
+    output_value: Any,
+    agent: str,
+    previous_record: ProvenanceRecord | None = None,
+    metadata: dict[str, Any] | None = None,
+    created_at: datetime | None = None,
+) -> ProvenanceRecord:
+    for label, value in (("record_id", record_id), ("activity", activity), ("agent", agent)):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{label} must be a non-empty string")
+    timestamp = created_at or datetime.now(timezone.utc)
+    if timestamp.tzinfo is None:
+        raise ValueError("created_at must be timezone-aware")
+    payload = {
+        "schema_version": "0.1.0",
+        "record_id": record_id,
+        "activity": activity,
+        "input_digest": sha256_digest(input_value),
+        "output_digest": sha256_digest(output_value),
+        "previous_record_digest": previous_record.record_digest if previous_record else None,
+        "created_at": timestamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "agent": agent,
+        "metadata": metadata or {},
+    }
+    return ProvenanceRecord(**payload, record_digest=sha256_digest(payload))
+
+
+def verify_provenance_chain(records: Iterable[ProvenanceRecord]) -> list[str]:
+    chain = list(records)
+    if not chain:
+        return ["CHAIN_EMPTY"]
+    errors: list[str] = []
+    expected_previous: str | None = None
+    seen: set[str] = set()
+    for record in chain:
+        if record.record_id in seen:
+            errors.append(f"RECORD_ID_DUPLICATE:{record.record_id}")
+        seen.add(record.record_id)
+        if record.previous_record_digest != expected_previous:
+            errors.append(f"PREVIOUS_DIGEST_MISMATCH:{record.record_id}")
+        if sha256_digest(record.payload()) != record.record_digest:
+            errors.append(f"RECORD_DIGEST_MISMATCH:{record.record_id}")
+        expected_previous = record.record_digest
+    return errors
+
+
+__all__ = [
+    "EvaluationReport",
+    "InvariantDefinition",
+    "InvariantObservation",
+    "InvariantStatus",
+    "ProvenanceRecord",
+    "build_provenance_record",
+    "canonical_bytes",
+    "evaluate_invariants",
+    "sha256_digest",
+    "verify_provenance_chain",
+]
