@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
-from semantic_provenance import canonical_bytes, sha256_digest
+from semantic_provenance import sha256_digest
 
 
 class ExtractionState(StrEnum):
