@@ -162,8 +162,10 @@ def validate_knowledge_graph(
             violations.append(ConstraintViolation("DUPLICATE_NODE_ID", location, node_id))
         else:
             node_by_id[node_id] = node
-        if not isinstance(node_type, str) or not node_type.strip():
+        if node_type is None or (isinstance(node_type, str) and not node_type.strip()):
             violations.append(ConstraintViolation("NODE_TYPE_REQUIRED", location, "node_type is required"))
+        elif not isinstance(node_type, str):
+            violations.append(ConstraintViolation("UNKNOWN_NODE_TYPE", location, str(node_type)))
         elif node_type not in node_constraints and not profile.allow_unknown_node_types:
             violations.append(ConstraintViolation("UNKNOWN_NODE_TYPE", location, node_type))
         constraint = node_constraints.get(node_type) if isinstance(node_type, str) else None
