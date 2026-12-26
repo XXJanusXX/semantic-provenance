@@ -1,8 +1,9 @@
-# Dissertation Traceability Matrix v0.1 — DRAFT
+# Dissertation Traceability Matrix v0.2 — APPROVED-PROPOSAL ALIGNED
 
-**Status:** Central project-control document for supervisor, investigator and technical-review reconciliation. It is a traceability and progress instrument, not approval of the research architecture, SAP, dataset, ethics position, implementation release, or experiment execution.
+**Status:** Central project-control document aligned to the investigator-designated approved LENS DBA research proposal (Turnitin-rendered copy, submitted 2 December 2026). The proposal is the controlling research-scope reference; this matrix does not itself approve the SAP, dataset, ethics position, implementation release, or experiment execution.
 
 **Snapshot date:** 2026-12-27  
+**Controlling proposal:** `Updated_LENS_DBA_Research_Proposal_Reviewed.docx` (18-page proposal rendered in the uploaded PDF; 5,410 words).  
 **Authoritative public research repository:** `XXJanusXX/semantic-provenance`  
 **Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; open draft and unmerged at the last verified project snapshot.  
 **Knowledge-graph work:** PR #12 is reported by the investigator as a draft implementation; its current head, CI, review findings and integration status must be checked against GitHub before this matrix treats it as verified.
@@ -31,20 +32,25 @@ A green CI run is software evidence, not ethics approval, independent ground tru
 | RO2 | RQ2 — Cryptographic provenance and integrity | H4 secondary | B4/B3 provenance-continuity comparison and bounded claims about integrity, traceability and authenticity |
 | RO3 | RQ3 — Reproducible empirical evaluation | No separate confirmatory hypothesis | Reconstructable dataset, independent ground truth, frozen protocol/SAP, full accounting and independent reproduction |
 
-### 2.2 Historical six-RQ DBA chapter structure
+### 2.2 Approved-proposal scope and precedence
 
-The supplied LENS experimental plan records a historical Chapter 2 architecture with six thesis questions, including DLT and protocol coexistence. The public repository has three RQs and four hypotheses. These are not interchangeable merely because some topics align.
+The investigator has identified the uploaded *Updated LENS DBA Research Proposal Reviewed* as the approved proposal. This matrix therefore adopts its three objectives, three research questions, four hypotheses, B0–B5 conditions, DSR methodology and scope boundaries as the controlling architecture. Where an earlier planning document or repository draft conflicts with the proposal, the proposal takes precedence unless a formally approved amendment supersedes it.
 
-| Historical thesis question | Provisional public alignment | Treatment pending supervisor decision |
-|---|---|---|
-| Thesis RQ1 — semantic governance/fidelity | Public RQ1 / H1 / E1 | Candidate crosswalk; wording and endpoint must be reconciled |
-| Thesis RQ2 — reconciliation failures | Public RQ1 / H2 / E2 | Candidate crosswalk |
-| Thesis RQ3 — invariant-level detection | Public RQ1 / H3 / E3 | Candidate crosswalk |
-| Thesis RQ4 — provenance continuity | Public RQ2 / H4 / E4 | Candidate crosswalk |
-| Thesis RQ5 — incremental DLT assurance | E7; no public confirmatory hypothesis | Deferred; do not restore H5 without formal approval |
-| Thesis RQ6 — protocol coexistence | E8; no public confirmatory hypothesis | Supporting/exploratory only |
+The proposal's core question is: **What is the potential for integrating semantic preservation and cryptographic provenance within reproducible frameworks to evaluate the preservation, integrity and traceability of information during transformations?**
 
-**G1 decision required:** supervisor and investigator must approve the authoritative thesis architecture, exact wording, mapping to institutional DBA requirements, and any amendment to the historical thesis proposal. Record approver, date, document version and decision. Do not renumber hypotheses as a substitute for substantive reconciliation.
+The proposal explicitly establishes:
+- RO1: measurement of semantic preservation;
+- RO2: cryptographic provenance and integrity;
+- RO3: reproducible empirical evaluation;
+- RQ1–RQ3 and H1–H4, with H1 the sole primary hypothesis;
+- B0 deterministic/direct, B1 Ollama-mediated direct, B2 semantic/ontology-mediated, B3 Ollama + LENS contract/semantic validation, B4 B3 + conventional provenance/integrity, and B5 B4 + DLT (optional/deferred);
+- Dravidian languages as a principal evaluation focus, subject to dataset quality, annotation and approved protocol;
+- enterprise-style synthetic or appropriately anonymized scenarios as possible supporting empirical material;
+- interoperability, agent communication and DLT comparisons as supporting/exploratory unless separately approved.
+
+The proposal's Appendix D says Dravidian languages are the main focus of evaluation. Its methodology section also conditions inclusion on quality and availability of annotated/licensed resources. The operational language/sample plan must therefore be clarified and made feasible before G3 dataset freeze; the matrix does not silently downgrade Dravidian evaluation to an optional side study.
+
+**G1 position:** the approved proposal supplies the governing research architecture. G1 implementation work is now to reconcile repository artefacts, chapter content and the experimental plan to that approved proposal—not to seek a new architecture decision by reverting to a historical six-RQ structure. Retain the approval record/reference in the project evidence register.
 
 ## 3. Six-chapter dissertation traceability
 
@@ -54,7 +60,7 @@ Chapter names below follow the current six-chapter DBA structure reflected in th
 |---|---|---|---|---|---|
 | **1 — Introduction** | Context, problem statement, research gap, aim, objectives, RQs, contribution, scope, definitions and chapter map | RO1–RO3; public RQ1–RQ3; H1–H4 | Architecture overview; problem/use-case evidence; RQ/hypothesis crosswalk | Developing; architecture alignment pending | Supervisor-approved research architecture; final RQ/hypothesis wording; bounded contribution and scope |
 | **2 — Literature Review** | Critical synthesis, theoretical foundations, prior art, comparator analysis, research gap, conceptual framework and novelty boundary | RO1–RO3; evidence base for H1–H4 | Literature/source register; comparator matrix; semantic-preservation and provenance prior art | Developing; synthesis and citation closure outstanding | Verified bibliographic metadata/DOIs; full-text appraisal; critical synthesis; defensible novelty boundary; complete APA 7 references |
-| **3 — Research Methodology** | Research philosophy/approach/design, DSRM, operational definitions, sampling, data sources, ethics, instrumentation, validity, reliability and SAP | RQ1–RQ3; H1–H4; G1–G5 | LENS DSRM plan; benchmark design; source register; annotation codebook; SAP contracts; ethics/privacy assessment | Partially developed; approval and freeze outstanding | Approved RQ crosswalk; institutional ethics/privacy determination; admitted dataset; approved codebook; frozen SAP; condition manifests; explicit G5 authorization |
+| **3 — Research Methodology** | Research philosophy/approach/design, DSRM, operational definitions, sampling, data sources, ethics, instrumentation, validity, reliability and SAP | RQ1–RQ3; H1–H4; G1–G5 | LENS DSRM plan; benchmark design; source register; annotation codebook; SAP contracts; ethics/privacy assessment | Partially developed; approval and freeze outstanding | proposal-to-methodology crosswalk; institutional ethics/privacy determination; admitted multilingual/enterprise-relevant benchmark; approved codebook; frozen SAP; condition manifests; explicit G5 authorization |
 | **4 — Analysis and Interpretation** | Descriptive statistics, prespecified tests, effect estimates/intervals, hypothesis outcomes, failures, deviations, limitations and interpretation | H1–H4; E0–E6; E7/E8 only if separately authorized | Frozen run manifests; raw outputs; independent labels; adjudication records; analysis code; replication evidence | Preliminary only; no confirmatory outcomes | Authorized G6 execution; complete denominators; frozen-SAP analysis; independent reproduction; claim-to-evidence audit |
 | **5 — Recommendations** | Recommendations derived from observed findings, practical implications, implementation/governance implications, limitations and conditions of applicability | RQ1–RQ3; results for H1–H4 | E1–E6 findings; cost/latency/operational measures; practitioner evidence only if approved | Preliminary; no empirical basis yet | Recommendations mapped to actual results and uncertainty; no recommendation based solely on software capability or untested assumptions |
 | **6 — Conclusion** | Answers to RQs, contribution, theoretical/practical implications, limitations, generalisability boundary and future work | RO1–RO3; H1–H4; DSRM communication | Integrated evidence package; reproducibility release; final thesis crosswalk | Preliminary; dependent on Chapters 4–5 | Each conclusion traceable to evidence; unsupported claims removed; limitations and future work explicitly bounded |
@@ -125,7 +131,7 @@ B1/B3 comparisons must hold model version, task, input, schema, environment and 
 
 | Gate | DSRM relationship | Required deliverables | Current position | Exit condition |
 |---|---|---|---|---|
-| **G1 — Scope and authority** | Problem identification, objectives and research architecture | Supervisor-approved three-RQ/four-H architecture; crosswalk to historical six-RQ structure; document precedence | Partially reconciled; approval pending | Dated written supervisor decision and frozen crosswalk |
+| **G1 — Scope and authority** | Problem identification, objectives and research architecture | Approved proposal baseline; proposal-to-repository crosswalk; chapter/DSRM alignment; documented precedence | Approved proposal supplied; repository and implementation reconciliation in progress | Approval record indexed; three RQs/four hypotheses/B0–B5 and Dravidian/enterprise scope consistently represented |
 | **G2 — Artifact readiness** | Design and development | PR #11 technical review; PR #12 review; integrated CI/test/schema report; B0–B4 capability inventory; E0 report | PR #11 draft candidate; PR #12 draft reported; integration review pending | Approved integration candidate with known limitations and reproducible E0 evidence |
 | **G3 — Benchmark and ethics** | Evaluation preparation | Institutional ethics/privacy determination; approved data handling; admitted source/dataset; codebook and annotator plan | Assessment document drafted; institutional determination and dataset admission pending | Signed governance decision, approved workspace/retention and admitted benchmark |
 | **G4 — Pilot** | Demonstration/formative evaluation | Development/pilot runs, independent labels where applicable, feasibility, variance and operational-cost report | Not authorized / not executed | Explicit pilot authorization and documented pilot scope; no confirmatory claims |
@@ -138,18 +144,18 @@ B1/B3 comparisons must hold model version, task, input, schema, environment and 
 
 ## 9. Dataset scope and external-validity boundary
 
-The proposed OpenAlex dataset and the LENS enterprise scenario answer different questions and must not be conflated.
+The approved proposal's multilingual/Dravidian and enterprise-transformation scope must govern benchmark selection. OpenAlex may be a bounded supplementary metadata benchmark, but it cannot be treated as the sole empirical dataset or as a proxy for Dravidian-language or enterprise transformation evidence.
 
 | Dimension | OpenAlex scholarly-metadata benchmark | Enterprise transformation scenario |
 |---|---|---|
-| Primary role | Public, bounded, source-grounded metadata transformation benchmark | Demonstrate/evaluate task-relevant transformations in a defined operational context |
+| Primary role | Supplementary source-grounded scholarly-metadata benchmark, if useful to RQ3 | Core domain/task benchmark pathway aligned to Dravidian-language evaluation and enterprise semantic transformations |
 | Data access | Public provider API, subject to institutional determination and terms review | Requires a named data owner, authorization, confidentiality and privacy assessment |
-| Semantic content | Bibliographic fields and relationships; source-record fidelity | Domain-specific entities, relations, constraints, events, quantities, policies and workflow semantics |
+| Semantic content | Bibliographic fields and relationships; source-record fidelity | Multilingual/Dravidian semantic structures and enterprise-style entities, relations, constraints, events, quantities, policies and workflow semantics |
 | Ground truth | Expected transformation outcomes plus independent review/adjudication; provider metadata is not ground truth about scholarly truth | Domain-expert rubric and independent adjudication; source/system-of-record authority must be explicit |
-| Generalisation | Supports claims about the sampled scholarly-metadata tasks and tested transformations | Supports bounded claims about the selected enterprise domain/tasks only |
+| Generalisation | Supports only claims about sampled scholarly-metadata transformations | Supports bounded claims about the tested language tasks and enterprise-style domain/tasks only |
 | Limitations | Not representative of all enterprise workflows, languages, domains or transformation risks | Access, representativeness, confidentiality and domain-specific transfer limitations |
 
-**Required design decision before G3 freeze:** explicitly classify OpenAlex as (a) the primary empirical benchmark for the three RQs, (b) a development/feasibility benchmark supplemented by an enterprise benchmark, or (c) a bounded methodological case study. The current plan most safely supports a source-grounded metadata benchmark; it does not, by itself, establish enterprise generalisability. If enterprise generalisability is a central dissertation claim, define an authorized enterprise task/data pathway and independent domain-expert ground truth before freezing the benchmark.
+**Required design decision before G3 freeze:** define a primary benchmark portfolio that operationalizes the proposal's Dravidian-language emphasis and semantic transformation problem. Identify licensed/approved multilingual corpora or task datasets, language coverage (Tamil, Telugu, Kannada and/or Malayalam only where resources and annotations permit), transformation tasks, independent semantic ground truth, and synthetic or appropriately anonymized enterprise-style cases. OpenAlex may be retained as a supplementary reproducibility/source-provenance benchmark, not as a substitute for these requirements. The proposal does not require confidential live enterprise data; enterprise-style synthetic/anonymized cases are permitted subject to institutional approval. State clearly which claims each dataset supports.
 
 Do not infer that a scholarly-metadata transformation is equivalent to an enterprise information-exchange transformation. State the transfer argument and its limits.
 
@@ -157,11 +163,11 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 
 | Priority | Dependency | Blocks | Current state | Evidence required |
 |---|---|---|---|---|
-| P0 | Supervisor approval of research architecture and crosswalk | G1 | Pending | Dated approval, document precedence and exact RQ/H wording |
+| P0 | Proposal-to-repository and chapter crosswalk | G1 | Approved proposal supplied; alignment not yet complete | Commit-linked mapping of proposal requirements to chapters, RQs, hypotheses, conditions and artefacts |
 | P0 | PR #11 technical review and integration decision | G2 | Open draft; unmerged at last verified snapshot | Human technical review, review-thread resolution, final CI and explicit merge authorization |
 | P0 | PR #12 knowledge-graph technical review | G2 / additional implementation | Reported draft; exact state not verified here | Branch/PR audit, Ruff/CI, tests, schema/security review and graph semantics |
 | P0 | Institutional ethics/privacy/data-management determination | G3 | Investigator assessment drafted; institutional decision pending | Written determination, storage/retention/access and transfer decision |
-| P1 | Dataset selection and admission | G3–G4 | OpenAlex candidate only; no acquisition/admission | Scope decision, terms verification, authorized acquisition, sample inspection, signed admission |
+| P1 | Dataset selection and admission | G3–G4 | Benchmark portfolio not yet selected/admitted; OpenAlex candidate is supplementary only | Scope decision, terms verification, authorized acquisition, sample inspection, signed admission |
 | P1 | Independent annotators and ground truth | G3–G6 | Not established | Qualifications, independence, blinding, approved codebook, adjudication and label provenance |
 | P1 | Frozen and approved SAP | G5–G7 | Contract exists; approved/frozen SAP not evidenced | Approved estimands, endpoints, tests, thresholds, sample-size rationale, missingness and multiplicity |
 | P1 | B0–B4 adapters and execution manifests | G2–G6 | Partial; actual end-to-end condition capability not evidenced | Condition-by-condition executable inventory, matched controls, versioned manifests and smoke tests |
@@ -173,7 +179,7 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 
 | Area | Baseline status | Next milestone |
 |---|---|---|
-| Research architecture | Partially reconciled | G1 supervisor-approved crosswalk |
+| Research architecture | Partially reconciled | Approved-proposal-to-repository crosswalk |
 | Chapter 1 | Developing | Final RQ/objective/contribution alignment |
 | Chapter 2 | Developing | Critical synthesis, full-text appraisal and citation closure |
 | Chapter 3 | Partially developed | Approved methodology, ethics decision and frozen SAP |
@@ -186,7 +192,7 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 | Knowledge graph | Draft PR reported | Verify PR #12 and complete technical review |
 | Experimental readiness | Incomplete | G1–G5 closure; G6 remains blocked |
 
-The reported normalized weighted chapter completion of 29.17% is carried forward as an **investigator-reported planning estimate**, not independently validated completion. It must not be interpreted as experiment readiness or scientific progress.
+The reported normalized weighted chapter completion of 29.17% is carried forward as an **investigator-reported planning estimate**, not independently validated completion. Proposal approval does not increase chapter completion or authorize experiments. It must not be interpreted as experiment readiness or scientific progress.
 
 ## 12. Change control and audit protocol
 
@@ -212,7 +218,8 @@ For each subsequent audit:
 - `docs/implementation/rq1-semantic-contracts-v0.3.md`
 - `docs/implementation/rq2-cryptographic-provenance-v0.1.md`
 - `docs/implementation/rq3-reproducible-evaluation-v0.1.md`
-- Supplied `LENS DSRM Testing and Experimental Design Plan(2).md`
+- Approved *Updated LENS DBA Research Proposal Reviewed* (uploaded Turnitin-rendered copy)
+- Supplied `LENS DSRM Testing and Experimental Design Plan(2).md` (subordinate planning document; reconcile any conflicts against the approved proposal)
 - Supplied DBA Dissertation Guidelines
 
-**Document control:** v0.1 is the first consolidated traceability baseline. Supervisor approval, SAP approval, dataset admission, institutional ethics determination, and experimental authorization remain separate controlled decisions.
+**Document control:** v0.2 aligns the traceability baseline to the investigator-designated approved proposal. SAP approval, dataset admission, institutional ethics determination, and experimental authorization remain separate controlled decisions. The proposal's approval does not itself authorize data acquisition, pilot execution or confirmatory G6 execution.
