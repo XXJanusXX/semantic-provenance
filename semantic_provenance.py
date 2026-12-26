@@ -6,9 +6,10 @@ import json
 import math
 import unicodedata
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any, Iterable
+from typing import Any
 
 
 class InvariantStatus(StrEnum):
@@ -26,7 +27,11 @@ class InvariantDefinition:
     criticality: str = "REQUIRED"
 
     def __post_init__(self) -> None:
-        if not all((self.invariant_id.strip(), self.description.strip(), self.semantic_path.strip())):
+        if not all((
+            self.invariant_id.strip(),
+            self.description.strip(),
+            self.semantic_path.strip(),
+        )):
             raise ValueError("invariant ID, description and semantic path must be non-empty")
         if self.criticality not in {"REQUIRED", "OPTIONAL"}:
             raise ValueError("criticality must be REQUIRED or OPTIONAL")
@@ -176,7 +181,7 @@ def build_provenance_record(
     for label, value in (("record_id", record_id), ("activity", activity), ("agent", agent)):
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{label} must be a non-empty string")
-    timestamp = created_at or datetime.now(timezone.utc)
+    timestamp = created_at or datetime.now(UTC)
     if timestamp.tzinfo is None:
         raise ValueError("created_at must be timezone-aware")
     payload = {
@@ -186,7 +191,7 @@ def build_provenance_record(
         "input_digest": sha256_digest(input_value),
         "output_digest": sha256_digest(output_value),
         "previous_record_digest": previous_record.record_digest if previous_record else None,
-        "created_at": timestamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "created_at": timestamp.astimezone(UTC).isoformat().replace("+00:00", "Z"),
         "agent": agent,
         "metadata": metadata or {},
     }
