@@ -36,3 +36,14 @@ Tests use synthetic in-memory data only. No model inference, pilot execution, co
 ## Runtime and serialization contracts
 
 Invariant definitions and observations reject invalid identifiers, unsupported status values and malformed contract fields rather than silently coercing them. Provenance records expose a JSON-compatible dictionary representation. The test suite validates generated records against the published Draft 2020-12 schema, including the timestamp format.
+
+
+## Deterministic structured invariant comparisons
+
+The prototype supports three explicit comparators:
+
+- `EXACT`: equality under the constrained canonical JSON profile.
+- `SET_EQUAL`: order-independent equality for JSON arrays, with duplicate members ignored.
+- `NUMERIC_TOLERANCE`: numeric equality within a declared finite, non-negative absolute tolerance.
+
+Unavailable source or target values produce `UNKNOWN`. Invalid numeric types produce `FAIL`. These operators compare already-structured values; they do not extract semantic representations from natural-language text, infer paraphrase equivalence, or replace independent ground truth. Comparator selection and tolerance values must be specified before evaluation and must not be tuned against held-out outcomes.
