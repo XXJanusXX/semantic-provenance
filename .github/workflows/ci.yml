@@ -32,7 +32,7 @@ jobs:
       - name: Run lint
         run: python -m ruff check knowledge_graphs.py semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py tests/test_knowledge_graphs.py
       - name: Run tests with coverage
-        run: python -m pytest tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=knowledge_graphs --cov-report=term-missing -q
+        run: python -m pytest tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py tests/test_knowledge_graphs.py --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=knowledge_graphs --cov-report=term-missing -q
       - name: Validate all JSON schemas
         run: |
           python - <<'PY'
