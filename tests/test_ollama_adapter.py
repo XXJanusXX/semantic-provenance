@@ -66,6 +66,11 @@ def test_ollama_adapter_records_model_options_and_digests():
         "task": "Translate into Tamil without changing dates.",
         "source": "The meeting is on Friday.",
     })
+    assert result.task_instruction_digest == sha256_digest({
+        "task": "Translate into Tamil without changing dates."
+    })
+    assert result.source_input_digest == sha256_digest({"source": "The meeting is on Friday."})
+    assert len(result.system_instruction_digest) == 64
     assert len(result.request_digest) == 64
     assert len(result.response_digest) == 64
     assert len(result.output_digest) == 64
