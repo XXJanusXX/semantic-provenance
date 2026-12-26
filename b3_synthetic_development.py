@@ -8,9 +8,9 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from semantic_provenance import sha256_digest
 from semantic_reconciliation import ReconciliationReport, reconcile_semantic_records
 from semantic_validation import ValidationReport, validate_semantic_record
-from semantic_provenance import sha256_digest
 from synthetic_cases import SyntheticBoundaryCase, generate_synthetic_boundary_cases
 
 
