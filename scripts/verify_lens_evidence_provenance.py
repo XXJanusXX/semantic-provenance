@@ -68,7 +68,7 @@ def verify(register: dict[str, Any], repo: Path) -> dict[str, Any]:
                 continue
 
             actual_blob = hashlib.sha1(
-                b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+                b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
             ).hexdigest()
             actual_sha256 = hashlib.sha256(raw).hexdigest()
             item["actual_git_blob_sha"] = actual_blob
@@ -136,7 +136,7 @@ def main() -> int:
         parser.error("--source-repo must point to a Git working tree")
     register = json.loads(args.register.read_text(encoding="utf-8"))
     report = verify(register, args.source_repo)
-    rendered = json.dumps(report, indent=2, sort_keys=True) + "\\n"
+    rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
