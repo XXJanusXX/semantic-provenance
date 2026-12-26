@@ -178,12 +178,28 @@ def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
 
     from replication_preflight import verify_replication_inputs
 
+    source_register = {
+        "schema_version": "0.1.0",
+        "sources": [{
+            "source_id": "SYNTHETIC_FIXTURES",
+            "citation": "Synthetic fixtures for correctness-hardening preflight.",
+            "status": "synthetic-fixture",
+        }],
+    }
+    source_register_path = tmp_path / "source-register.json"
+    source_register_path.write_text(json.dumps(source_register), encoding="utf-8")
     dataset_payload = {
         "schema_version": "0.1.0",
         "dataset_id": "dataset-1",
         "dataset_version": "1.0.0",
         "license_id": "CC-BY-4.0",
-        "source_citations": [],
+        "source_citations": ["Synthetic fixtures for correctness-hardening preflight."],
+        "source_references": [{
+            "source_id": "SYNTHETIC_FIXTURES",
+            "record_id": "synthetic://correctness/case-1",
+            "citation": "Synthetic fixtures for correctness-hardening preflight.",
+        }],
+        "source_registry_digest": sha256_digest(source_register),
         "case_ids": ["case-1"],
         "case_digests": [["case-1", "a" * 64]],
     }
@@ -230,6 +246,7 @@ def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
             environment_lock=lock,
             container_image="python:3.13-slim@sha256:" + "d" * 64,
             current_revision="b" * 40,
+            source_register=source_register_path,
         )
 
 
