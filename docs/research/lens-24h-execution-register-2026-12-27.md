@@ -62,7 +62,7 @@ Do not collapse these into one numbered sequence. Maintain crosswalks and preser
 | S06 | P1 | Benchmark admission | NOT ADMITTED | Rights/access review, exact dataset revision, sample inspection, inclusion/exclusion, leakage controls, storage approval, digest and signed admission |
 | S07 | P1 | Independent annotations and ground truth | NOT AVAILABLE | Qualified independent annotators, codebook approval, blind labels, adjudication and agreement evidence |
 | S08 | P1 | B0–B4 adapter/manifest inventory | IN PROGRESS | Exact source paths, conformance tests, configuration/version records and capability gaps |
-| S09 | P1 | SAP reconciliation and freeze | NOT FROZEN | Controlled SAP located, reconciled to approved RQ/H wording, endpoints/methods/multiplicity/missingness defined, approval and digest recorded |
+| S09 | P1 | SAP reconciliation and freeze | NOT FROZEN — endpoint mismatch identified | Controlled SAP located; reconcile H1 SF versus SL primary endpoint, methods/multiplicity/missingness, obtain approval and record frozen digest |
 | S10 | P1 | Statistical analysis implementation | PARTIAL FRAMEWORK | Implement only methods and endpoints specified by approved frozen SAP; do not select tests or estimands by convenience |
 | S11 | P1 | Reproducibility package | PARTIAL | Hash-pinned dependency lock, verified immutable container digest, deterministic adapter controls and independent rerun instructions |
 | S12 | P2 | Pilot | NOT AUTHORIZED / NOT READY | G1–G4 prerequisites, separate pilot cases, independent labels, documented feasibility and variance report |
@@ -109,6 +109,7 @@ The wider LENS project has prior evidence and governance artifacts outside the c
 
 - The historical SCI-12 benchmark-authority artifact marks SCI-10 v0.2 eligible as bounded authority, subject to the remaining freeze-readiness requirements.
 - The controlled LENS SAP v0.1 is recorded as DRAFT / NOT FROZEN. A proposed amendment is also explicitly NOT APPROVED / NOT FROZEN.
+- Endpoint mismatch requiring resolution: the public condition mapping hard-codes H1 endpoint SF, while the historical SAP draft identifies SL as the primary outcome and SF/RTE as secondary. Do not freeze either endpoint until the controlling SAP is approved and reconciled.
 - The SCI-12 preflight reconciliation records GOVERNANCE_BLOCKED while the SAP is not frozen; actual B0–B4 manifests, adapter/input-isolation evidence, applicable gate decisions and explicit researcher authorization remain outstanding.
 - Therefore no formal SCI-12 comparative execution is authorized by the existence of the benchmark, schema, condition definitions or code. Do not execute formal B0 or later conditions until the controlling SAP and all applicable gates are satisfied.
 
@@ -156,6 +157,7 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 | 2026-12-27 | Research-plan and institutional-screening limitations reconciled | LENS DSRM Testing and Experimental Design Plan(2).md; PR #11 ethics assessment and dataset eligibility register |
 | 2026-12-27 | Updated November 2026 DBA proposal inspected; public 3-RQ/4-H structure aligns; Dravidian extension is conditional on approved protocol | Updated_LENS_DBA_Research_Proposal_Reviewed, November 2026, pp. 1–4 |
 | 2026-12-27 | PR #11 scope and execution-gate review comments submitted | Review comment IDs 6517088870 and 6517101482 |
+| 2026-12-27 | PR #11 H1 endpoint mismatch (public SF vs SAP-draft SL primary outcome) reported for resolution | Review comment ID 6517112959 |
 | 2026-12-27 | PR #12 graph duplicate/reference validation hardened; CI omission discovered and corrected; final runs passed 64 tests at 92% aggregate coverage and 93% graph-module coverage | Head commit 28f4bdd688814a4a686a256a49e96f265bbe37c2; runs 52009604034 and 52009608455 |
 | 2026-12-27 | PR #13 execution register created and historical SCI-10/SCI-12 context reconciled | Head commit 93a61732424951844f2e535c48ca2d37cf8f83a8; run 52009263793 successful |
 | 2026-12-27 | PR #13 updated to reflect reviewed November 2026 proposal and conditional Dravidian scope; CI passed | Head commit c13027dfb4fbdbdee0f2f449d7781d2715f52d92; run 52009473069 successful |
