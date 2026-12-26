@@ -234,7 +234,9 @@ def verify_signed_evidence_bundle(
     except ValueError:
         expected_nodes = ()
     inventory_matches = (
-        inventory_unique
+        bool(bundle.nodes)
+        and bool(bundle.evidence)
+        and inventory_unique
         and evidence_digests == graph_digests
         and expected_nodes == bundle.nodes
         and len(bundle.evidence) == len(bundle.nodes)
