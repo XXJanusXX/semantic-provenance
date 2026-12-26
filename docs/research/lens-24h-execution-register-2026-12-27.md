@@ -38,9 +38,9 @@ The public repository defines three RQs: RQ1 semantic preservation; RQ2 cryptogr
 
 ### 3.2 Proposal-version precedence
 
-The updated LENS DBA Research Proposal reviewed/submitted in November 2026 describes one overarching principal question, three related research questions and four hypotheses (H1 main; H2–H4 secondary). This is consistent with the current public repository's three-RQ/four-hypothesis structure.
+The central traceability matrix v0.2 identifies the reviewed November 2026 LENS DBA Research Proposal (Turnitin-rendered copy, submitted 2 December 2026) as the investigator-designated approved and controlling research-scope reference. It defines one overarching principal question, three related research questions and four hypotheses (H1 main; H2–H4 secondary), consistent with the public repository's three-RQ/four-hypothesis structure.
 
-Earlier proposal/chapter materials contain materially different six-RQ/five-H or eight-RQ/four-H structures. Treat these as legacy drafts unless the supervisor confirms otherwise; do not silently renumber, discard or combine them. The November 2026 proposal is the current working architecture for this sprint, but the supervisor/protocol owner must confirm formal precedence and the exact chapter/protocol crosswalk before confirmatory registration.
+Earlier proposal/chapter materials containing six-RQ/five-H or eight-RQ/four-H structures are legacy drafts under this precedence decision. Do not silently renumber, combine or restore those older structures. G1 is therefore an alignment/traceability closure task: reconcile repository artefacts, chapter content and the experimental plan to the controlling proposal, and index the proposal's approval/reference record in the evidence register. Do not reopen the research architecture absent a formally approved amendment.
 
 ### 3.3 Two gate systems must remain distinct
 
@@ -54,7 +54,7 @@ Do not collapse these into one numbered sequence. Maintain crosswalks and preser
 
 | ID | Priority | Work package | Current status | Completion evidence / stop condition |
 |---|---|---|---|---|
-| S01 | P0 | Reconcile historical DBA and public RQ/H architectures | BLOCKED — supervisor decision required | Signed precedence decision, exact wording and crosswalk; no unilateral scope change |
+| S01 | P0 | Close proposal-to-repository/chapter/experiment crosswalk | IN PROGRESS — controlling proposal designated | Commit-linked mapping to the investigator-designated approved proposal; index its approval/reference record and preserve exact RQ/H wording |
 | S02 | P0 | Technical review PR #11 | READY FOR HUMAN REVIEW | Review code, schemas, benchmark/data claims, security, statistical contracts and tests; CI alone is not approval |
 | S03 | P0 | Technical review PR #12 | READY FOR HUMAN REVIEW | Review graph referential integrity, deterministic exports, renderer bounds, packaging and CI |
 | S04 | P0 | Dependency-aware PR #12 integration | BLOCKED by PR #11 review/approval | Retarget/rebase onto approved integration base; inspect diff for only intended KG increment; rerun full CI |
@@ -161,7 +161,7 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 - No private data, credentials or gated dataset files are committed.
 
 ### Research governance release
-- Exact architecture decision and crosswalk requested; if supervisor decision unavailable, G1 remains blocked.
+- Complete the proposal-to-repository/chapter/experiment crosswalk and index the controlling proposal approval/reference; G1 remains open only for this alignment evidence.
 - Institutional ethics/privacy/data-management determination requested; if unavailable, G3 remains blocked.
 - Dataset admission and independent annotation status recorded truthfully.
 - SAP freeze and explicit G5 authorization recorded only if actual approval exists.
