@@ -22,7 +22,7 @@ Implementation is organised into three research workstreams:
 - [RQ2 — Cryptographic provenance](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq2-cryptographic-provenance)
 - [RQ3 — Reproducible evaluation](https://github.com/XXJanusXX/semantic-provenance/tree/research/rq3-reproducible-evaluation)
 
-The integrated workstreams are maintained on `main`; further validation milestones are developed on dedicated branches and reviewed through pull requests. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
+The integrated research workstreams are maintained on `main`; subsequent validation milestones are developed on dedicated branches and reviewed through pull requests. See [workstream architecture and integration policy](docs/architecture/research-workstream-architecture.md).
 
 ## Research status
 
@@ -30,7 +30,7 @@ An initial executable software prototype is available as `semantic_provenance.py
 
 Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
 
-The initial canonical JSON profile is constrained and is not claimed as full RFC 8785/JCS compliance; a separate JCS interoperability milestone remains planned. Ed25519 signing and verification are implemented, while production key lifecycle and secure storage remain external responsibilities. A successful integrity or provenance check does not establish semantic correctness.
+The initial constrained canonical JSON profile remains available for compatibility. An explicit RFC 8785/JCS canonicalization API and cross-language test vectors are provided separately; provenance record versioning must identify the canonicalization profile before interoperability claims are made. Ed25519 signing and verification are implemented. A caller-managed in-memory trust-store lifecycle primitive supports rotation, expiry, revocation and compromise status, while durable authenticated storage, KMS/HSM integration and organizational identity proofing remain external responsibilities. A successful integrity or provenance check does not establish semantic correctness.
 
 ## Repository map
 

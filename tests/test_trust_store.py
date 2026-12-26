@@ -26,22 +26,29 @@ def test_rotation_retires_old_key_and_activates_new_key():
         at=now + timedelta(days=1),
     )
     assert rotated.pinset(at=now + timedelta(days=2)) == {"k2": "b" * 64}
-    assert next(key for key in rotated.keys if key.key_id == "k1").status is KeyLifecycleStatus.RETIRED
+    old_key = next(key for key in rotated.keys if key.key_id == "k1")
+    assert old_key.status is KeyLifecycleStatus.RETIRED
 
 
 def test_revoked_and_compromised_keys_are_not_trusted():
     now = datetime(2026, 1, 1, tzinfo=UTC)
     store = create_trust_store(key_id="k1", fingerprint="a" * 64, created_at=now)
-    revoked = change_key_status(store, key_id="k1", status=KeyLifecycleStatus.REVOKED, reason="rotation")
+    revoked = change_key_status(
+        store, key_id="k1", status=KeyLifecycleStatus.REVOKED, reason="rotation"
+    )
     assert revoked.pinset(at=now) == {}
-    compromised = change_key_status(store, key_id="k1", status=KeyLifecycleStatus.COMPROMISED, reason="incident")
+    compromised = change_key_status(
+        store, key_id="k1", status=KeyLifecycleStatus.COMPROMISED, reason="incident"
+    )
     assert compromised.pinset(at=now) == {}
 
 
 def test_expired_key_is_not_returned_in_pinset():
     now = datetime(2026, 1, 1, tzinfo=UTC)
     store = create_trust_store(
-        key_id="k1", fingerprint="a" * 64, created_at=now,
+        key_id="k1",
+        fingerprint="a" * 64,
+        created_at=now,
         expires_at=now + timedelta(days=1),
     )
     assert store.pinset(at=now + timedelta(days=2)) == {}

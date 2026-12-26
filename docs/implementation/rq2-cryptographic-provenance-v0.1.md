@@ -46,3 +46,10 @@ The validation-sequence branch adds `canonicalization.py` with explicit RFC 8785
 - Signed evidence bundles and external evidence references.
 - Replay, substitution, reordering, key-compromise and malformed-envelope security tests.
 - Independent implementation interoperability and performance evaluation.
+
+
+## M3 provenance graph and evidence bundle increment
+
+The validation-sequence branch adds a provenance DAG model supporting roots, forks and merge nodes. Graph edges are accepted only when committed by the signed record payload: the legacy `previous_record_digest` is retained for a single predecessor, while additional merge parents must be listed in `metadata.parent_digests` before the record is signed. The graph validator checks unique record IDs/digests, parent completeness and acyclicity. Signed evidence bundles bind the graph inventory, records, signature envelopes and public-key material into a bundle digest; verification checks each record signature and confirms graph edges match the signed payload.
+
+The bundle digest is an integrity checksum, not a separate signature by itself. Authenticity comes from the included record signatures and trust-pin policy. Public keys are included for portability, but trust still depends on an external trusted pinset. No trusted timestamp, durable evidence repository, KMS/HSM or organizational identity proofing is supplied.
