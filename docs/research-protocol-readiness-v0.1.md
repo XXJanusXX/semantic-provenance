@@ -52,6 +52,16 @@ A dataset may be admitted only after documenting:
 
 Dataset selection and licensing evidence must be recorded in the dataset eligibility register. A public download does not itself establish permission to redistribute or use data for every research purpose.
 
+### Primary multilingual/Dravidian benchmark candidate — pending admission
+
+AI4Bharat IN22-Gen and IN22-Conv are identified as the primary candidate resources for operationalising the proposal's Dravidian-language emphasis. Candidate language configurations are Kannada (`kan_Knda`), Malayalam (`mal_Mlym`), Tamil (`tam_Taml`) and Telugu (`tel_Telu`). The dataset cards report CC-BY-4.0 and require acceptance of Hugging Face access conditions and sharing account information. No data has been downloaded or admitted.
+
+This candidate decision does not establish institutional permission. The current ethics/privacy/data-management assessment covers OpenAlex and synthetic fixtures only; obtain an updated institutional determination before accessing, downloading, processing or annotating IN22. Pin the exact dataset revision and record file digests at admission.
+
+IN22 is a machine-translation evaluation benchmark, not independently adjudicated ground truth for LENS semantic invariants. The approved codebook, two independent annotators and third-person adjudication remain necessary. Keep aligned language variants in the same partition; for IN22-Conv, group all turns by `doc_id`. OpenAlex remains a supplementary scholarly-metadata benchmark. Enterprise-style synthetic/anonymized cases are a separate supporting layer and do not follow automatically from IN22 findings.
+
+Sources: [IN22-Gen](https://huggingface.co/datasets/ai4bharat/IN22-Gen), [IN22-Conv](https://huggingface.co/datasets/ai4bharat/IN22-Conv), [AI4Bharat IndicTrans2](https://github.com/AI4Bharat/IndicTrans2). Accessed 2026-12-27.
+
 ## 5. Experimental design and controls
 
 The final protocol must define the baseline and governed conditions, transformation systems and versions, input/output capture, randomization or deterministic controls, seeds, repeated-run policy, exclusions, failure accounting, blinding where feasible, and stopping rules.
