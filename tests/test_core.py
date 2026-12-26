@@ -90,7 +90,7 @@ def test_provenance_chain_builds_and_verifies():
 
 
 def test_provenance_chain_detects_tampering_and_reordering():
-    timestamp = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    timestamp = datetime(2026, 1, 1, tzinfo=UTC)
     first = build_provenance_record(
         record_id="REC-001", activity="normalise",
         input_value={"text": "hello"}, output_value={"text": "Hello"},
@@ -114,3 +114,19 @@ def test_provenance_chain_detects_tampering_and_reordering():
 
 def test_empty_provenance_chain_fails_closed():
     assert verify_provenance_chain([]) == ["CHAIN_EMPTY"]
+
+
+def test_provenance_chain_detects_broken_data_flow_continuity():
+    timestamp = datetime(2026, 1, 1, tzinfo=UTC)
+    first = build_provenance_record(
+        record_id="REC-001", activity="normalise",
+        input_value={"text": "hello"}, output_value={"text": "Hello"},
+        agent="test-agent", created_at=timestamp,
+    )
+    second = build_provenance_record(
+        record_id="REC-002", activity="translate",
+        input_value={"text": "different input"}, output_value={"text": "வணக்கம்"},
+        agent="test-agent", previous_record=first, created_at=timestamp,
+    )
+    errors = verify_provenance_chain([first, second])
+    assert "DATA_FLOW_MISMATCH:REC-002" in errors
