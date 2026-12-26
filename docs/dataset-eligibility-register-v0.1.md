@@ -21,7 +21,7 @@ Proposed scope:
 - Work type: journal articles (type:article).
 - Publication-date window: 2020-01-01 through 2025-12-31 inclusive (provisional).
 - DOI: required where the selected API filter is supported and validated.
-- Initial target: up to 500 works, subject to API sampling and eligibility yield.
+- Initial target: up to 100 works, subject to API sampling and eligibility yield.
 - Candidate fields: OpenAlex work ID, DOI, title/display name, publication date, work type, authorship identifiers, institution identifiers, source identifier, topic identifiers, and selected stable relationship identifiers where returned.
 - Exclude: abstracts, full text, PDFs, publisher-hosted content, and third-party copyrighted text not independently cleared.
 - Exclude the legacy MAG-format snapshot; this assessment applies only to standard OpenAlex API / standard snapshot data.
