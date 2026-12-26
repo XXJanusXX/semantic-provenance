@@ -203,3 +203,40 @@ def test_semantic_diff_reports_graph_schema_version_change():
     diff = diff_graph_revisions(base, target)
     assert diff.changed_graph_fields == ("@graph_schema_version",)
     assert not diff.is_empty
+
+
+
+def test_semantic_diff_uses_stable_triple_identity_when_edge_id_is_absent():
+    base = _revision(_graph(edges=[
+        {"source": "n1", "target": "n2", "relation": "supports", "weight": 1}
+    ]))
+    target = _revision(_graph(edges=[
+        {"source": "n1", "target": "n2", "relation": "supports", "weight": 2}
+    ]), parents=(base.revision_id,))
+    diff = diff_graph_revisions(base, target)
+    assert diff.added_edge_ids == ()
+    assert diff.removed_edge_ids == ()
+    assert len(diff.changed_edge_ids) == 1
+    assert diff.changed_edge_ids[0].startswith("triple:")
+
+
+def test_semantic_diff_reports_added_and_removed_graph_level_fields():
+    base = _revision({"nodes": [], "edges": [], "retired_field": "old"})
+    target = _revision({"nodes": [], "edges": [], "new_field": "new"},
+                       parents=(base.revision_id,))
+    diff = diff_graph_revisions(base, target)
+    assert diff.changed_graph_fields == ("new_field", "retired_field")
+
+
+def test_semantic_diff_does_not_mutate_revision_payloads():
+    from copy import deepcopy
+
+    base_payload = _graph(nodes=[{"node_id": "n1", "metadata": {"rank": 1}}])
+    target_payload = _graph(nodes=[{"node_id": "n1", "metadata": {"rank": 2}}])
+    base = _revision(base_payload)
+    target = _revision(target_payload, parents=(base.revision_id,))
+    base_before = deepcopy(base.graph_payload)
+    target_before = deepcopy(target.graph_payload)
+    diff_graph_revisions(base, target)
+    assert base.graph_payload == base_before
+    assert target.graph_payload == target_before
