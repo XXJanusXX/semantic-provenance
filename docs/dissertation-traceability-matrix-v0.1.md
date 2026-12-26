@@ -104,10 +104,10 @@ The experiment portfolio and its gates are governed by the supplied *LENS DSRM T
 | Condition | Intended role | Minimum execution artefact | Current readiness |
 |---|---|---|---|
 | B0 | Direct transformation reference/diagnostic condition; not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
-| B1 | Ollama-mediated direct transformation baseline | Model/version and immutable model digest, prompt/task, schema, runtime, seed/options, outputs, errors and resource use | `ollama_adapter.py` implemented with injected-transport tests; local Ollama runtime, model digest and governed execution remain unverified |
+| B1 | Ollama-mediated direct transformation baseline | Model/version and immutable model digest, prompt/task, schema, runtime, seed/options, outputs, errors and resource use | `ollama_adapter.py` and `condition_contract.py` implemented with mocked tests; local Ollama runtime, model digest and governed execution remain unverified |
 | B2 | Semantic/ontology-mediated comparator | Named ontology/version, mapping rules, adapter, failure policy and outputs | Availability/maturity not established; optional comparator |
-| B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Ollama adapter and semantic contracts/validator exist; end-to-end orchestration and matched condition execution not established |
-| B4 | B3 plus conventional provenance/integrity | B3 artefacts plus canonicalization profile, digest/signature, key/trust metadata and provenance verification | Crypto/provenance primitives exist; end-to-end condition execution not established |
+| B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Ollama adapter, semantic contracts/validator and B1/B3 matched-manifest validation exist; end-to-end orchestration and matched condition execution not established |
+| B4 | B3 plus conventional provenance/integrity | B3 artefacts plus canonicalization profile, digest/signature, key/trust metadata and provenance verification | Crypto/provenance primitives and B3/B4 manifest matching exist; end-to-end condition execution not established |
 | B5 | B4 plus DLT | Ledger/network configuration, contract version, transaction/finality evidence and B4-matched workload | Deferred; outside core confirmatory scope |
 
 B1/B3 comparisons must hold model version, task, input, schema, environment and permitted resources constant where possible. Any extra calls, retries, tokens, latency or human repair in B3 must be measured. If budgets differ, the estimand is the whole governance package, not an isolated validator effect.
@@ -125,7 +125,7 @@ B1/B3 comparisons must hold model version, task, input, schema, environment and 
 | Annotation/adjudication | `annotation.py`; codebook draft | Agreement and adjudication contracts; synthetic examples | Approved manual, qualified independent annotators, blind labels and adjudication |
 | Benchmark/dataset | `benchmark_contract.py`; `in22_adapter.py`; `openalex_acquisition.py`; dataset register; source register | Candidate acquisition, IN22 normalization/leakage checks and manifest scaffold | Institutional determination, IN22 dataset admission, inspection, independent annotation, leakage/partition plan and independent access |
 | SAP/analysis orchestration | `sap_contract.py` | Contract validation and analysis interfaces | Approved/frozen SAP; selected methods, estimands, thresholds, missingness and multiplicity decisions |
-| Replication | `replication_preflight.py`; `replication/README.md` | Preflight and environment scaffold | Complete hash-pinned lockfile, immutable image digest, data permissions and independent rerun |
+| Condition contracts | `condition_contract.py`; `docs/implementation/condition-contract-v0.1.md` | B0–B5 condition definitions, B1/B3 and B3/B4 matched-control validation, H3 independent-ground-truth requirements | Runtime evidence, approved protocol/SAP, dataset admission, independent annotation and authorization |
 | Knowledge graph | PR #12, branch `feat/knowledge-graph-visualization-v0.1` | Ready for human review; CI run #323 passed; unmerged | Human technical review, schema/security review, provenance alignment and dependency-aware integration |
 
 ## 8. DSRM gate traceability
