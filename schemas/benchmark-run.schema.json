@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/benchmark-run.schema.json",
+  "title": "Deterministic Benchmark Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "dataset_digest", "experiment_digest", "outcomes", "results_digest"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "dataset_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "experiment_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "status", "predictions", "ground_truth", "agreement_count", "compared_count", "error_type"],
+        "properties": {
+          "case_id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["COMPLETED", "FAILED"] },
+          "predictions": { "type": "object", "additionalProperties": { "type": "string" } },
+          "ground_truth": { "type": "object", "additionalProperties": { "type": "string" } },
+          "agreement_count": { "type": "integer", "minimum": 0 },
+          "compared_count": { "type": "integer", "minimum": 0 },
+          "error_type": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "results_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}
