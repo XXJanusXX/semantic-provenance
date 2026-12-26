@@ -150,10 +150,10 @@ def change_key_status(
     status: KeyLifecycleStatus,
     reason: str,
 ) -> TrustStore:
-    if status not in {KeyLifecycleStatus.REVOKED, KeyLifecycleStatus.COMPROMISED}:
-        raise ValueError("status change must be REVOKED or COMPROMISED")
     if not isinstance(status, KeyLifecycleStatus):
         raise TypeError("status must be a KeyLifecycleStatus")
+    if status not in {KeyLifecycleStatus.REVOKED, KeyLifecycleStatus.COMPROMISED}:
+        raise ValueError("status change must be REVOKED or COMPROMISED")
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError("reason is required")
     existing = next((item for item in store.keys if item.key_id == key_id), None)
