@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+
 import pytest
 
 from condition_contract import (
@@ -12,7 +13,6 @@ from condition_contract import (
     validate_condition_manifest,
     validate_h3_evidence_manifest,
 )
-
 
 D = "a" * 64
 COMMIT = "b" * 40
