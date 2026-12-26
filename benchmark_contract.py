@@ -12,7 +12,7 @@ from enum import StrEnum
 import re
 from typing import Any
 
-from semantic_provenance import InvariantStatus, canonical_bytes, sha256_digest
+from semantic_provenance import InvariantStatus, sha256_digest
 
 
 class BenchmarkSplit(StrEnum):
@@ -139,20 +139,44 @@ def build_dataset_manifest(
     ids = [case.case_id for case in ordered]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate benchmark case IDs")
-    case_digests = tuple(
-        (case.case_id, sha256_digest(asdict(case)))
-        for case in ordered
-    )
+    case_digests = []
+    for case in ordered:
+        case_payload = {
+            "case_id": case.case_id,
+            "condition_id": case.condition_id,
+            "split": case.split.value,
+            "source_record": dict(case.source_record),
+            "transformed_record": dict(case.transformed_record),
+            "ground_truth": [
+                {
+                    "invariant_id": label.invariant_id,
+                    "status": label.status.value,
+                    "adjudication_ref": label.adjudication_ref,
+                }
+                for label in case.ground_truth
+            ],
+            "metadata": dict(case.metadata),
+        }
+        case_digests.append((case.case_id, sha256_digest(case_payload)))
     payload = {
         "schema_version": "0.1.0",
         "dataset_id": dataset_id,
         "dataset_version": dataset_version,
         "license_id": license_id,
-        "source_citations": tuple(sorted(source_citations)),
-        "case_ids": tuple(ids),
-        "case_digests": case_digests,
+        "source_citations": sorted(source_citations),
+        "case_ids": ids,
+        "case_digests": [list(item) for item in case_digests],
     }
-    return DatasetManifest(**payload, manifest_digest=_digest_payload(payload))
+    return DatasetManifest(
+        schema_version=payload["schema_version"],
+        dataset_id=dataset_id,
+        dataset_version=dataset_version,
+        license_id=license_id,
+        source_citations=tuple(payload["source_citations"]),
+        case_ids=tuple(ids),
+        case_digests=tuple(case_digests),
+        manifest_digest=_digest_payload(payload),
+    )
 
 
 def build_experiment_manifest(
@@ -269,7 +293,14 @@ def run_benchmark(
         "experiment_digest": experiment_manifest.manifest_digest,
         "outcomes": [asdict(outcome) for outcome in outcomes],
     }
-    return BenchmarkRun(**payload, results_digest=_digest_payload(payload))
+    return BenchmarkRun(
+        schema_version=payload["schema_version"],
+        run_id=run_id,
+        dataset_digest=dataset_manifest.manifest_digest,
+        experiment_digest=experiment_manifest.manifest_digest,
+        outcomes=tuple(outcomes),
+        results_digest=_digest_payload(payload),
+    )
 
 
 __all__ = [
