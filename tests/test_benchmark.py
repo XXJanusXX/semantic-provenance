@@ -6,6 +6,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator
+
 from benchmark_contract import (
     BenchmarkCase,
     BenchmarkSplit,
@@ -17,8 +19,6 @@ from benchmark_contract import (
     verify_dataset_manifest,
     verify_experiment_manifest,
 )
-from jsonschema import Draft202012Validator
-
 from semantic_provenance import InvariantStatus
 
 
