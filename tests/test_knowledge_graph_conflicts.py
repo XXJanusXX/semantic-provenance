@@ -197,6 +197,15 @@ def test_non_latest_prior_and_non_monotonic_chronology_are_rejected():
         )
 
 
+
+def test_append_rejects_tampered_event():
+    conflict = _conflict()
+    event = replace(_event(conflict), rationale="tampered")
+    with pytest.raises(ValueError, match="integrity validation"):
+        append_adjudication_event(
+            [], event, [conflict], KNOWN_ASSERTIONS, KNOWN_EVIDENCE
+        )
+
 def test_decision_requires_explicit_evidence():
     with pytest.raises(ValueError, match="at least one"):
         build_adjudication_event(
