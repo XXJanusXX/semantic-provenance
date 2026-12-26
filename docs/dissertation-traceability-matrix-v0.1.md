@@ -126,6 +126,7 @@ B1/B3 comparisons must hold model version, task, input, schema, environment and 
 | Benchmark/dataset | `benchmark_contract.py`; `in22_adapter.py`; `openalex_acquisition.py`; dataset register; source register | Candidate acquisition, IN22 normalization/leakage checks and manifest scaffold | Institutional determination, IN22 dataset admission, inspection, independent annotation, leakage/partition plan and independent access |
 | SAP/analysis orchestration | `sap_contract.py` | Contract validation and analysis interfaces | Approved/frozen SAP; selected methods, estimands, thresholds, missingness and multiplicity decisions |
 | Condition contracts | `condition_contract.py`; `docs/implementation/condition-contract-v0.1.md` | B0–B5 condition definitions, B1/B3 and B3/B4 matched-control validation, H3 independent-ground-truth requirements | Runtime evidence, approved protocol/SAP, dataset admission, independent annotation and authorization |
+| Replication | `replication_preflight.py`; `replication/README.md` | Preflight and environment scaffold | Complete hash-pinned lockfile, immutable image digest, data permissions and independent rerun |
 | Knowledge graph | PR #12, branch `feat/knowledge-graph-visualization-v0.1` | Ready for human review; CI run #323 passed; unmerged | Human technical review, schema/security review, provenance alignment and dependency-aware integration |
 
 ## 8. DSRM gate traceability
