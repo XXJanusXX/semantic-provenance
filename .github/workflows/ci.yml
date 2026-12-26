@@ -2,7 +2,7 @@ name: Semantic Provenance CI
 
 on:
   push:
-    branches: [main, 'feat/**', 'fix/**', 'research/**']
+    branches: [main, 'feat/**', 'fix/**', 'research/**', 'integration/**']
   pull_request:
     branches: [main, 'feat/**', 'fix/**', 'research/**']
 
