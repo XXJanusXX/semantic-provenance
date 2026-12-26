@@ -5,6 +5,7 @@ name: Semantic Provenance CI
 # CI changes are reviewed with the associated implementation.
 # The RQ1 lint and test scopes are explicit until RQ3 is integrated.
 # Contract exceptions use Python type-specific validation.
+# RQ3 adds benchmark contracts to the full test and coverage matrix.
 
 on:
   push:
