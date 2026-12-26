@@ -171,9 +171,17 @@ class OllamaChatAdapter:
         model_returned = response.get("model")
         if not isinstance(model_returned, str) or not model_returned.strip():
             raise OllamaAdapterError("Ollama response is missing the returned model identifier")
+        if model_returned != self.model:
+            raise OllamaAdapterError(
+                "Ollama returned a different model identifier than the requested model"
+            )
         done = response.get("done")
         if not isinstance(done, bool):
             raise OllamaAdapterError("Ollama response is missing a boolean done field")
+        if not done:
+            raise OllamaAdapterError(
+                "Ollama response is incomplete; non-streaming transformations require done=true"
+            )
 
         def optional_nonnegative_int(field: str) -> int | None:
             value = response.get(field)
