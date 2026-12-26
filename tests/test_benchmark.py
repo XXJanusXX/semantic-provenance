@@ -21,7 +21,6 @@ from benchmark_contract import (
 )
 from semantic_provenance import InvariantStatus
 
-
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "a" * 40
 
