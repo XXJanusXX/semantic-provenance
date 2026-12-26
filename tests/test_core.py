@@ -14,6 +14,7 @@ from semantic_provenance import (
     InvariantStatus,
     build_provenance_record,
     canonical_bytes,
+    compare_invariant_values,
     evaluate_invariants,
     sha256_digest,
     verify_provenance_chain,
@@ -63,6 +64,47 @@ def test_invariant_contracts_reject_invalid_types():
         InvariantDefinition(None, "Description", "$.path")
     with pytest.raises(ValueError, match="InvariantStatus"):
         InvariantObservation("INV-01", "PASS")
+
+
+def test_exact_comparator_uses_canonical_structured_values():
+    definition = InvariantDefinition("INV-EXACT", "Entity", "$.entity")
+    observation = compare_invariant_values(
+        definition, {"name": "cafe\\u0301", "id": 7}, {"id": 7, "name": "café"}
+    )
+    assert observation.status is InvariantStatus.PASS
+
+
+def test_set_comparator_ignores_order_and_duplicate_members():
+    definition = InvariantDefinition(
+        "INV-SET", "Entity set", "$.entities", comparison="SET_EQUAL"
+    )
+    observation = compare_invariant_values(
+        definition, ["A", "B", "A"], ["B", "A"]
+    )
+    assert observation.status is InvariantStatus.PASS
+
+
+def test_numeric_tolerance_comparator_and_invalid_values():
+    definition = InvariantDefinition(
+        "INV-NUM", "Quantity", "$.quantity", comparison="NUMERIC_TOLERANCE",
+        tolerance=0.01,
+    )
+    assert compare_invariant_values(definition, 10.0, 10.005).status is InvariantStatus.PASS
+    assert compare_invariant_values(definition, 10.0, 10.1).status is InvariantStatus.FAIL
+    assert compare_invariant_values(definition, True, 1).status is InvariantStatus.FAIL
+    with pytest.raises(ValueError, match="requires a finite"):
+        InvariantDefinition(
+            "INV-BAD", "Bad tolerance", "$.quantity",
+            comparison="NUMERIC_TOLERANCE", tolerance=-0.1,
+        )
+
+
+def test_comparator_returns_unknown_when_values_are_unavailable():
+    definition = InvariantDefinition("INV-MISSING", "Entity", "$.entity")
+    observation = compare_invariant_values(
+        definition, None, {"id": 1}, source_present=False
+    )
+    assert observation.status is InvariantStatus.UNKNOWN
 
 
 def test_missing_observations_produce_undefined_metrics_not_zero():
