@@ -76,19 +76,21 @@ def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
     root = f"semantic-record:{record_id}"
     _add_node(nodes, root, "semantic_record", record_id,
               schema_version=record.get("schema_version"))
-    for collection in ("entities", "relations", "attributes", "constraints",
-                      "events", "temporal", "modality", "polarity", "quantities"):
+    singular = {"entities": "entity", "relations": "relation", "attributes": "attribute",
+                "constraints": "constraint", "events": "event", "temporal": "temporal",
+                "modality": "modality", "polarity": "polarity", "quantities": "quantity"}
+    for collection, node_type in singular.items():
         for item in record.get(collection, []):
             item_id = str(item["id"])
-            node_id = f"{collection[:-1] if collection.endswith('s') else collection}:{item_id}"
+            node_id = f"{node_type}:{item_id}"
             label = str(item.get("label") or item.get("type") or item.get("name")
                         or item.get("kind") or item_id)
-            _add_node(nodes, node_id, collection[:-1], label,
+            _add_node(nodes, node_id, node_type, label,
                       source_id=item_id, **{
                           key: value for key, value in item.items()
                           if key not in {"id", "label"}
                       })
-            edges.append(GraphEdge(root, node_id, f"contains_{collection[:-1]}", {}))
+            edges.append(GraphEdge(root, node_id, f"contains_{node_type}", {}))
     id_to_node = {
         str(node.attributes.get("source_id")): node.node_id
         for node in nodes.values() if node.attributes.get("source_id") is not None
