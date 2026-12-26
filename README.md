@@ -63,7 +63,7 @@ The initial constrained canonical JSON profile remains available for compatibili
 
 ## Development
 
-Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only. CI validates Python compilation, Ruff, pytest coverage, JSON schemas and the machine-readable source register.
+Install with `python -m pip install -e '.[dev]'` and run `python -m pytest`. Tests use synthetic data only. CI validates Python compilation, Ruff, pytest coverage, JSON schemas, the machine-readable source register, and fail-closed benchmark source/citation references.
 
 ## Licensing and citation
 
