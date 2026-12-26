@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import copy
 
-import pytest
-
 from condition_contract import (
     CONDITION_DEFINITIONS,
     ConditionId,
@@ -13,6 +11,8 @@ from condition_contract import (
     validate_condition_manifest,
     validate_h3_evidence_manifest,
 )
+
+import pytest
 
 
 D = "a" * 64
