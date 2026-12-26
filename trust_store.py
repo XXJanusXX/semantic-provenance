@@ -76,7 +76,9 @@ def _build(keys: Iterable[TrustedKey]) -> TrustStore:
     if len(ids) != len(set(ids)):
         raise ValueError("trust-store key IDs must be unique")
     for key in ordered:
-        if not key.key_id.strip():
+        if not isinstance(key.status, KeyLifecycleStatus):
+            raise TypeError("key status must be a KeyLifecycleStatus")
+        if not isinstance(key.key_id, str) or not key.key_id.strip():
             raise ValueError("key_id must be non-empty")
         if not re.fullmatch(r"[0-9a-f]{64}", key.fingerprint):
             raise ValueError("fingerprint must be a lowercase SHA-256 hex digest")
@@ -150,10 +152,15 @@ def change_key_status(
 ) -> TrustStore:
     if status not in {KeyLifecycleStatus.REVOKED, KeyLifecycleStatus.COMPROMISED}:
         raise ValueError("status change must be REVOKED or COMPROMISED")
-    if not reason.strip():
+    if not isinstance(status, KeyLifecycleStatus):
+        raise TypeError("status must be a KeyLifecycleStatus")
+    if not isinstance(reason, str) or not reason.strip():
         raise ValueError("reason is required")
-    if not any(item.key_id == key_id for item in store.keys):
+    existing = next((item for item in store.keys if item.key_id == key_id), None)
+    if existing is None:
         raise ValueError("unknown key_id")
+    if existing.status is not KeyLifecycleStatus.ACTIVE:
+        raise ValueError("only an ACTIVE key can be revoked or marked compromised")
     return _build(
         replace(item, status=status, reason=reason) if item.key_id == key_id else item
         for item in store.keys
