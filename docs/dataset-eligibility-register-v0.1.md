@@ -78,6 +78,12 @@ A candidate must not enter an empirical benchmark until its license, research-us
 
 No dataset is bundled by this document. Synthetic software fixtures remain engineering tests and must not be relabelled as empirical observations or independent ground truth.
 
+## Dated source review — 2026-12-26
+
+A separate desk review of current OpenAlex documentation is recorded in [OpenAlex source and API review — 2026-12-26](implementation/openalex-source-review-2026-12-26.md). It confirms that OpenAlex currently states its own standard data is CC0 and that the legacy MAG-format snapshot is an exception. It also records current API authentication, rate-limit, filtering, sampling and field-selection documentation.
+
+Important distinction: the CC0 statement applies to OpenAlex's own data release. It must not be confused with the licence attached to an underlying scholarly work copy in a `primary_location` or `locations` field. The proposed benchmark continues to exclude abstracts, full text, PDFs and publisher-hosted content. This dated desk review does not constitute legal advice, institutional approval, dataset admission or acquisition authorization.
+
 ## Source references
 
 - OpenAlex licensing: https://help.openalex.org/data/licenses/
