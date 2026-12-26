@@ -48,7 +48,13 @@ def verify_replication_inputs(
     if not environment_lock.is_file() or not environment_lock.read_bytes().strip():
         raise ValueError("a non-empty, committed environment lock file is required")
 
-    lock_digest = hashlib.sha256(environment_lock.read_bytes()).hexdigest()
+    lock_bytes = environment_lock.read_bytes()
+    lock_text = lock_bytes.decode("utf-8")
+    if "--hash=sha256:" not in lock_text:
+        raise ValueError("environment lock must contain package hashes")
+    if not re.search(r"(?m)^\s*[^#\s][^\n]*==[^\n]+$", lock_text):
+        raise ValueError("environment lock must contain exact package version pins")
+    lock_digest = hashlib.sha256(lock_bytes).hexdigest()
     return {
         "dataset_digest": dataset_digest,
         "experiment_digest": experiment["manifest_digest"],
