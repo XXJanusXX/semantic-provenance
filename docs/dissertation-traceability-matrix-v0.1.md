@@ -5,7 +5,7 @@
 **Snapshot date:** 2026-12-27  
 **Controlling proposal:** `Updated_LENS_DBA_Research_Proposal_Reviewed.docx` (18-page proposal rendered in the uploaded PDF; 5,410 words).  
 **Authoritative public research repository:** `XXJanusXX/semantic-provenance`  
-**Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; ready for human technical review, unmerged; latest CI run #364 is in progress at this snapshot.  
+**Current integration candidate:** PR #11, branch `research/correctness-hardening-and-research-readiness-20261226`; draft during final sprint additions, unmerged; latest CI run #446 passed (181 tests, 89% aggregate coverage, Ruff, compilation, all JSON Schemas and source-register validation).  
 **Knowledge-graph work:** PR #12, branch `feat/knowledge-graph-visualization-v0.1`; ready for human technical review, unmerged; CI run #323 passed after Ruff import-order correction. It must be integrated only after PR #11's dependency is resolved.
 
 ## 1. How to read this matrix
@@ -104,7 +104,7 @@ The experiment portfolio and its gates are governed by the supplied *LENS DSRM T
 | Condition | Intended role | Minimum execution artefact | Current readiness |
 |---|---|---|---|
 | B0 | Direct transformation reference/diagnostic condition; not automatically a gold standard | Versioned input/output, deterministic configuration, run manifest and validation report | Component-level deterministic code exists; complete governed condition manifest not evidenced |
-| B1 | Ollama-mediated direct transformation baseline | Model/version and immutable model digest, prompt/task, schema, runtime, seed/options, outputs, errors and resource use | `ollama_adapter.py` and `condition_contract.py` implemented with mocked tests; local Ollama runtime, model digest and governed execution remain unverified |
+| B1 | Ollama-mediated direct transformation baseline | Model/version and immutable model digest, prompt/task, schema, runtime, seed/options, outputs, errors and resource use | `ollama_adapter.py` and `condition_contract.py` implemented with mocked tests; local Ollama runtime, immutable model digest and governed execution remain unverified |
 | B2 | Semantic/ontology-mediated comparator | Named ontology/version, mapping rules, adapter, failure policy and outputs | Availability/maturity not established; optional comparator |
 | B3 | B1 plus LENS contract and semantic validation | Same matched controls as B1 plus contract, validator, repair/retry and human-assistance records | Ollama adapter, semantic contracts/validator and B1/B3 matched-manifest validation exist; end-to-end orchestration and matched condition execution not established |
 | B4 | B3 plus conventional provenance/integrity | B3 artefacts plus canonicalization profile, digest/signature, key/trust metadata and provenance verification | Crypto/provenance primitives and B3/B4 manifest matching exist; end-to-end condition execution not established |
@@ -166,7 +166,7 @@ Do not infer that a scholarly-metadata transformation is equivalent to an enterp
 | Priority | Dependency | Blocks | Current state | Evidence required |
 |---|---|---|---|---|
 | P0 | Proposal-to-repository and chapter crosswalk | G1 | Approved proposal supplied; alignment not yet complete | Commit-linked mapping of proposal requirements to chapters, RQs, hypotheses, conditions and artefacts |
-| P0 | PR #11 technical review and integration decision | G2 | Ready for human review; unmerged; latest CI run #330 passed | Human technical review, review-thread resolution and explicit merge authorization |
+| P0 | PR #11 technical review and integration decision | G2 | Draft during final sprint additions; unmerged; latest CI run #446 passed | Human technical review, review-thread resolution and explicit merge authorization |
 | P0 | PR #12 knowledge-graph technical review | G2 / additional implementation | Ready for human review; Ruff import defect fixed; CI run #323 passed; unmerged | Human technical review, graph semantics/security review and integration after PR #11 dependency is resolved |
 | P0 | Institutional ethics/privacy/data-management determination | G3 | Investigator assessment drafted; institutional decision pending | Written determination, storage/retention/access and transfer decision |
 | P1 | Dataset selection and admission | G3–G4 | IN22-Gen/IN22-Conv primary Dravidian-language candidate identified but not admitted; OpenAlex supplementary | Institutional review update, access/terms verification, authorized acquisition, sample inspection, independent annotation plan and signed admission |
