@@ -31,7 +31,6 @@ SELECT_FIELDS = (
     "display_name",
     "publication_date",
     "type",
-    "authorships",
     "primary_location",
     "topics",
     "referenced_works",
