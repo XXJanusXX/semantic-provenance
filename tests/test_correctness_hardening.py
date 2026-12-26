@@ -222,7 +222,7 @@ def test_replication_preflight_requires_hash_pinned_lockfile(tmp_path):
     experiment_path.write_text(json.dumps(experiment), encoding="utf-8")
     sap_path.write_text(json.dumps(sap), encoding="utf-8")
     lock.write_text("example-package==1.0.0\\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="package hashes"):
+    with pytest.raises(ValueError, match="SHA-256 hash"):
         verify_replication_inputs(
             dataset_manifest=dataset_path,
             experiment_manifest=experiment_path,
