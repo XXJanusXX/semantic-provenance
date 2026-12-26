@@ -46,6 +46,8 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [IN22 Dravidian-language adapter](in22_adapter.py)
 - [Ollama transformation adapter](ollama_adapter.py)
 - [Ollama adapter condition and evidence notes](docs/implementation/ollama-adapter-v0.1.md)
+- [Approved LENS condition contract](condition_contract.py)
+- [Condition manifest and comparison notes](docs/implementation/condition-contract-v0.1.md)
 - [Replication package instructions](replication/README.md)
 - [Scientific metadata benchmark design](docs/benchmark-design-scientific-metadata-v0.1.md)
 - [Dataset eligibility register](docs/dataset-eligibility-register-v0.1.md)
