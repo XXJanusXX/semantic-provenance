@@ -21,25 +21,42 @@ RQ3 is methodological and does not have a separate confirmatory hypothesis in th
 
 No statistical test, threshold, sample size, effect size, alpha allocation, multiplicity family, or missing-data method is selected by this draft. These must be justified and approved before freezing the SAP.
 
-## 3. Annotation protocol (provisional)
+## 3. Approved experimental conditions and comparison mapping
 
-### 3.1 Unit of annotation
+The approved proposal defines six conditions:
+
+| Condition | Definition | Role |
+|---|---|---|
+| B0 | Direct transformation | Reference/diagnostic |
+| B1 | Ollama-mediated direct transformation | Baseline for H1/H2 |
+| B2 | Semantic/ontological mediation | Diagnostic/supporting comparator |
+| B3 | Ollama with LENS contract and semantic validation | Governed condition for H1/H2 |
+| B4 | B3 plus conventional integrity and provenance | Comparison for H4 |
+| B5 | B4 plus DLT | Optional/deferred; outside core confirmatory design |
+
+Confirmatory mappings: H1 (primary), B3 versus B1 on SF; H2 (secondary), B3 versus B1 on RFR; H3 (secondary), detector versus independent ground truth on prespecified positive semantic-loss boundary cases; H4 (secondary), B4 versus B3 on PC. B0 and B2 are diagnostic/supporting. B5 is exploratory/deferred and does not create an H5. RQ3 is assessed through reproducibility criteria, not a separate hypothesis.
+
+For B1/B3, hold model version, task, input, schema, environment and permitted resources constant where possible. Record any extra calls, retries, tokens, latency and human repair in B3. B0 is the direct condition as named in the proposal; do not assume deterministic behavior without evidence.
+
+## 4. Annotation protocol (provisional)
+
+### 4.1 Unit of annotation
 The proposed annotation unit is a case-by-invariant assessment of whether a task-relevant semantic invariant is preserved in a transformed representation. The final codebook must define case boundaries, invariant applicability, evidence spans, permissible context and label definitions.
 
-### 3.2 Independent review
+### 4.2 Independent review
 - Two annotators independently assess the same predeclared item inventory.
 - Annotators must not see one another's labels before submitting their own.
 - Annotator identities, codebook version, case inventory digest and annotation timestamps must be recorded.
 - Disagreements are retained and explicitly adjudicated by a third person who did not provide either original annotation.
 - The adjudicator records the final decision and rationale; majority voting is not assumed.
 
-### 3.3 Agreement
+### 4.3 Agreement
 Cohen's kappa is available in the implementation for two annotators. The protocol must specify how missing labels, prevalence imbalance, category definitions and degenerate cases are handled. No acceptable-kappa threshold is declared here.
 
-### 3.4 Label codebook
+### 4.4 Label codebook
 The existing invariant status vocabulary is reused. The codebook must define operational criteria and examples for each permitted status, including when an invariant is not applicable or cannot be determined. No annotation exercise is authorized by this draft.
 
-## 4. Dataset eligibility and governance
+## 5. Dataset eligibility and governance
 
 A dataset may be admitted only after documenting:
 - provenance and authoritative source;
@@ -62,13 +79,13 @@ IN22 is a machine-translation evaluation benchmark, not independently adjudicate
 
 Sources: [IN22-Gen](https://huggingface.co/datasets/ai4bharat/IN22-Gen), [IN22-Conv](https://huggingface.co/datasets/ai4bharat/IN22-Conv), [AI4Bharat IndicTrans2](https://github.com/AI4Bharat/IndicTrans2). Accessed 2026-12-27.
 
-## 5. Experimental design and controls
+## 6. Experimental design and controls
 
 The final protocol must define the baseline and governed conditions, transformation systems and versions, input/output capture, randomization or deterministic controls, seeds, repeated-run policy, exclusions, failure accounting, blinding where feasible, and stopping rules.
 
 The current software repository does not authorize execution of LENS/SCI-12 conditions. Any such execution remains subject to the separate governing protocol, SAP and explicit authorization process.
 
-## 6. Statistical Analysis Plan freeze requirements
+## 7. Statistical Analysis Plan freeze requirements
 
 Before any confirmatory execution, the SAP must specify:
 1. primary and secondary endpoints, estimands and populations;
@@ -84,7 +101,7 @@ Before any confirmatory execution, the SAP must specify:
 
 The repository's SAP freeze function checks that an approval reference is supplied. It cannot authenticate the approving authority. Approval evidence must be verified and retained outside the software contract before freezing.
 
-## 7. Release gates
+## 8. Release gates
 
 | Gate | Required evidence | Current status |
 |---|---|---|
