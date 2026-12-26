@@ -133,12 +133,13 @@ def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
                       })
             edges.append(GraphEdge(root, node_id, f"contains_{node_type}", {}))
     id_to_node = {
-        str(node.attributes.get("source_id")): node.node_id
-        for node in nodes.values() if node.attributes.get("source_id") is not None
+        (node.node_type, str(node.attributes["source_id"])): node.node_id
+        for node in nodes.values()
+        if node.attributes.get("source_id") is not None
     }
     entity_ids = {str(item["id"]) for item in collections["entities"]}
     for relation in collections["relations"]:
-        relation_node = id_to_node[str(relation["id"])]
+        relation_node = id_to_node[("relation", str(relation["id"]))]
         for role in ("subject_id", "object_id"):
             reference = relation.get(role)
             if reference is None:
@@ -147,20 +148,20 @@ def build_semantic_graph(record: dict[str, Any]) -> KnowledgeGraph:
                 raise ValueError(
                     f"relation {relation['id']} has unresolved {role}: {reference!r}"
                 )
-            endpoint = id_to_node[f"entity:{reference}"]
+            endpoint = id_to_node[("entity", reference)]
             edges.append(
                 GraphEdge(relation_node, endpoint, role.removesuffix("_id"), {})
             )
     for attribute in collections["attributes"]:
         owner_id = attribute.get("owner_id")
-        attr_node = id_to_node[str(attribute["id"])]
+        attr_node = id_to_node[("attribute", str(attribute["id"]))]
         if owner_id is None:
             continue
         if not isinstance(owner_id, str) or owner_id not in entity_ids:
             raise ValueError(
                 f"attribute {attribute['id']} has unresolved owner_id: {owner_id!r}"
             )
-        owner = id_to_node[f"entity:{owner_id}"]
+        owner = id_to_node[("entity", owner_id)]
         edges.append(GraphEdge(owner, attr_node, "has_attribute", {}))
     graph = KnowledgeGraph("KG01", "Semantic representation knowledge graph",
                            tuple(nodes.values()), tuple(edges))
