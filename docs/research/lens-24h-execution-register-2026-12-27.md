@@ -21,7 +21,9 @@ This register distinguishes engineering completion (code, schemas, adapters, tes
 | PR #11 earlier validation | 154 tests reported passing, 89% coverage; successful CI run #291 | https://github.com/XXJanusXX/semantic-provenance/actions/runs/51944822713 |
 | PR #11 later validation | Successful CI run #359; current head run #52008840210 successful | https://github.com/XXJanusXX/semantic-provenance/actions/runs/52007614735 |
 | PR #12 | Open, not draft, 5 changed files, 10 commits; no submitted review; mergeable reported true | https://github.com/XXJanusXX/semantic-provenance/pull/12 |
-| PR #12 head CI | Successful | Run 52006959500 |
+| PR #12 original head CI | Successful | Run 52006959500 |
+| PR #12 sprint hardening CI | Queued/in progress at latest check | Run 52009356436 |
+| PR #13 sprint register CI | Successful | Run 52009263793 |
 | Main branch | Unchanged by these PRs; integration requires review and approval | Repository integration policy |
 
 No PR was merged and no human review was recorded in the inspected review endpoints at baseline.
@@ -32,9 +34,11 @@ No PR was merged and no human review was recorded in the inspected review endpoi
 
 The public repository defines three RQs: RQ1 semantic preservation; RQ2 cryptographic provenance and integrity; RQ3 reproducible empirical evaluation. Its hypothesis hierarchy is one primary hypothesis (H1 semantic fidelity) and three secondary hypotheses (H2 reconciliation failures; H3 loss detection; H4 provenance continuity). RQ3 is methodological and has no separate confirmatory hypothesis.
 
-### 3.2 Historical DBA architecture
+### 3.2 Proposal-version precedence
 
-The supplied LENS DSRM plan explicitly records a historical thesis architecture of six RQs and five hypotheses, materially different from the public three-RQ/four-hypothesis architecture. This is a G1 governance conflict, not a wording-only issue. Do not silently renumber, discard or equate the frameworks. Supervisor/protocol-owner decision and a signed crosswalk are required before confirmatory registration.
+The updated LENS DBA Research Proposal reviewed/submitted in November 2026 describes one overarching principal question, three related research questions and four hypotheses (H1 main; H2–H4 secondary). This is consistent with the current public repository's three-RQ/four-hypothesis structure.
+
+Earlier proposal/chapter materials contain materially different six-RQ/five-H or eight-RQ/four-H structures. Treat these as legacy drafts unless the supervisor confirms otherwise; do not silently renumber, discard or combine them. The November 2026 proposal is the current working architecture for this sprint, but the supervisor/protocol owner must confirm formal precedence and the exact chapter/protocol crosswalk before confirmatory registration.
 
 ### 3.3 Two gate systems must remain distinct
 
@@ -65,11 +69,11 @@ Do not collapse these into one numbered sequence. Maintain crosswalks and preser
 
 ## 5. Dataset and validity controls
 
-PR #11 identifies AI4Bharat IN22-Gen/IN22-Conv as the preferred primary Dravidian-language candidate, with OpenAlex supplementary, Crossref secondary and S2ORC deferred. This is a source-level candidate assessment, not admission.
+PR #11 identifies AI4Bharat IN22-Gen/IN22-Conv as the preferred primary Dravidian-language candidate, with OpenAlex supplementary, Crossref secondary and S2ORC deferred. However, the updated November 2026 DBA proposal describes Dravidian-language evaluation as a possible extension only if permitted by the approved research protocol. Therefore IN22 is an optional supporting/extension candidate, not the primary confirmatory benchmark, unless a versioned protocol amendment is approved.
 
 The current investigator-prepared ethics/privacy assessment covers a bounded OpenAlex scholarly-metadata candidate and synthetic fixtures only; explicitly excludes IN22; requires an institutional update before any IN22 access, download, processing or annotation; and does not itself constitute ethics approval, exemption, legal opinion or acquisition authorization.
 
-IN22 translation alignment is not independent ground truth for LENS semantic invariants. Independent annotation/adjudication remains necessary. OpenAlex results do not automatically establish enterprise generalizability. The benchmark-to-enterprise applicability boundary must state the actual population, transformation mechanism, motivating enterprise context, target of inference and transfer limitations.
+Neither IN22 translation alignment nor OpenAlex scholarly metadata automatically represents enterprise information-transformation workflows or supplies independent semantic ground truth. Both can support bounded development or extension work only within an approved scope. Independent annotation/adjudication remains necessary. The primary benchmark must operationalize the proposal's target population and controlled transformation tasks; its population, construct, enterprise context, target of inference and transfer limitations must be stated before admission.
 
 ## 6. Experiment portfolio status
 
@@ -148,6 +152,10 @@ Add the SCI-10/SCI-12 immutable evidence references and the latest gate-register
 | 2026-12-27 | PR #11 head metadata, changed-file inventory, reviews and CI inspected | PR #11; head SHA 21071bb0478c2d88510209b645504b3e699deee7; CI run 52008840210; no submitted reviews |
 | 2026-12-27 | PR #12 metadata, changed-file inventory, reviews and CI inspected | PR #12; head SHA 1fa6bd2fe04e76cff9705e08f070f6d69a24083f; CI run 52006959500; no submitted reviews |
 | 2026-12-27 | Research-plan and institutional-screening limitations reconciled | LENS DSRM Testing and Experimental Design Plan(2).md; PR #11 ethics assessment and dataset eligibility register |
+| 2026-12-27 | Updated November 2026 DBA proposal inspected; public 3-RQ/4-H structure aligns; Dravidian extension is conditional on approved protocol | Updated_LENS_DBA_Research_Proposal_Reviewed, November 2026, pp. 1–4 |
+| 2026-12-27 | PR #11 scope and execution-gate review comments submitted | Review comment IDs 6517088870 and 6517101482 |
+| 2026-12-27 | PR #12 duplicate/reference validation hardening committed; regression CI queued | Head commit 497cdcf85308c4fb1ae9be52810845a5276eedec; run 52009356436 |
+| 2026-12-27 | PR #13 execution register created and historical SCI-10/SCI-12 context reconciled | Head commit 93a61732424951844f2e535c48ca2d37cf8f83a8; run 52009263793 successful |
 
 ## 10. Release decision
 
