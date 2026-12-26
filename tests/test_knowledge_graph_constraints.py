@@ -125,3 +125,18 @@ def test_validator_distinguishes_structural_conformance_from_research_admission(
     assert report.conforms
     assert not hasattr(report, "admitted")
     assert not hasattr(report, "truth")
+
+
+def test_validator_reports_unhashable_graph_identifiers_instead_of_raising():
+    graph = {
+        "nodes": [
+            {"node_id": "a1", "node_type": ["not", "hashable"]},
+        ],
+        "edges": [
+            {"edge_id": "e1", "source": [], "target": {}, "predicate": []},
+        ],
+    }
+    report = validate_knowledge_graph(graph, _profile())
+    codes = {item.code for item in report.violations}
+    assert {"UNKNOWN_NODE_TYPE", "EDGE_SOURCE_UNRESOLVED",
+            "EDGE_TARGET_UNRESOLVED", "UNKNOWN_PREDICATE"} <= codes
