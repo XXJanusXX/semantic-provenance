@@ -1,13 +1,11 @@
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from datetime import UTC, datetime
-import json
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator
-
 from benchmark_contract import (
     BenchmarkCase,
     BenchmarkSplit,
@@ -75,7 +73,8 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     )
     assert left.manifest_digest == right.manifest_digest
     assert verify_dataset_manifest([first, second], left)
-    assert not verify_dataset_manifest([replace(first, source_record={"quantity": 99}), second], left)
+    modified = replace(first, source_record={"quantity": 99})
+    assert not verify_dataset_manifest([modified, second], left)
 
 
 def test_experiment_manifest_digest_is_reproducible_and_tamper_evident():
