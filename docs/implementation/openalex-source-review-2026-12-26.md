@@ -35,7 +35,8 @@ The current candidate acquisition profile remains:
 - DOI: required using the `has_doi:true` filter
 - Sample ceiling: 100 records in one request
 - Seed: 20261226
-- Fields: `id`, `doi`, `display_name`, `publication_date`, `type`, `authorships`, `primary_location`, `topics`, and `referenced_works`
+- Fields: `id`, `doi`, `display_name`, `publication_date`, `type`, `primary_location`, `topics`, and `referenced_works`
+- Excluded author-level fields: `authorships`, author names, ORCIDs and institutional affiliations, consistent with the data-minimisation assessment
 - Exclusions: abstracts, full text, content and PDFs
 
 The filter and sample parameters are a feasibility query, not a frozen statistical sampling plan. The seed makes a sample repeatable for a given provider data state; it does not guarantee identical results after OpenAlex updates its corpus or sampling implementation.
