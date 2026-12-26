@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1.0",
+  "sources": [
+    {
+      "source_id": "OPENALEX_API",
+      "source_type": "api",
+      "title": "OpenAlex Works API and standard data",
+      "creator": "OurResearch",
+      "publisher": "OpenAlex",
+      "publication_date": null,
+      "version": "API; schema/version to be recorded at acquisition",
+      "doi": null,
+      "url": "https://help.openalex.org/api/",
+      "api_endpoint": "https://api.openalex.org/works",
+      "query_parameters": {
+        "filter": "type:article,from_publication_date:2020-01-01,to_publication_date:2025-12-31,has_doi:true",
+        "sample": "1-100",
+        "seed": "20261226",
+        "select": "id,doi,display_name,publication_date,type,authorships,primary_location,topics,referenced_works"
+      },
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "CC0-1.0 (provider-stated for OpenAlex standard data; underlying work-location rights are distinct)",
+        "url": "https://help.openalex.org/data/licenses/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/",
+      "record_identifier_field": "id (OpenAlex Work ID); DOI retained where present",
+      "research_role": "Preferred candidate source for structured scholarly metadata; conditional admission only",
+      "status": "candidate",
+      "notes": "No records acquired. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
+    },
+    {
+      "source_id": "CROSSREF_METADATA",
+      "source_type": "api",
+      "title": "Crossref REST API bibliographic metadata",
+      "creator": "Crossref",
+      "publisher": "Crossref",
+      "publication_date": null,
+      "version": "REST API; version to be recorded at retrieval",
+      "doi": null,
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "api_endpoint": "https://api.crossref.org/works",
+      "query_parameters": null,
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "CC0 for Crossref-generated metadata; abstracts may remain subject to publisher/author rights",
+        "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Crossref. (n.d.). REST API metadata license information. https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "record_identifier_field": "DOI",
+      "research_role": "Secondary bibliographic metadata cross-check; abstracts excluded unless separately cleared",
+      "status": "candidate",
+      "notes": "No records acquired. Preserve source-level field authority and discrepancies; do not silently merge with OpenAlex."
+    },
+    {
+      "source_id": "S2ORC_CORPUS",
+      "source_type": "dataset",
+      "title": "Semantic Scholar Open Research Corpus (S2ORC)",
+      "creator": "Allen Institute for AI",
+      "publisher": "Allen Institute for AI",
+      "publication_date": null,
+      "version": "Repository release/version must be identified before any use",
+      "doi": null,
+      "url": "https://github.com/allenai/s2orc",
+      "api_endpoint": null,
+      "query_parameters": null,
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "ODC-By 1.0 (source-level statement; verify applicable release terms)",
+        "url": "https://opendatacommons.org/licenses/by/1-0/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Lo, K., Wang, L. L., Neumann, M., Kinney, R., & Weld, D. (2020). S2ORC: The Semantic Scholar Open Research Corpus. Proceedings of ACL 2020. https://aclanthology.org/2020.acl-main.447/",
+      "record_identifier_field": "Corpus-provided paper identifier; release-specific",
+      "research_role": "Deferred alternative; not selected for the initial benchmark",
+      "status": "excluded",
+      "notes": "Attribution/database-right obligations require separate assessment. No records acquired or included."
+    }
+  ]
+}
