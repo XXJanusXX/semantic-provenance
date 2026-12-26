@@ -41,6 +41,7 @@ The canonicalization profile is constrained and is not claimed as full RFC 8785/
 - [Research boundaries and limitations](docs/research/research-boundaries.md)
 - [Core prototype notes](docs/implementation/core-prototype-v0.1.md)
 - [RQ1 semantic contract increment v0.3](docs/implementation/rq1-semantic-contracts-v0.3.md)
+- [RQ2 cryptographic provenance increment v0.1](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
 - [Semantic representation schema](schemas/semantic-representation.schema.json)
 - [Invariant registry schema](schemas/invariant-registry.schema.json)
 - [LENS architecture](docs/architecture/figure-1-lens-high-level-architecture.mmd)
