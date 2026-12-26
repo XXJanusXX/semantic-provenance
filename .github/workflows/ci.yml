@@ -1,4 +1,5 @@
 name: Semantic Provenance CI
+# Integration branches are validated alongside feature and research branches.
 
 on:
   push:
