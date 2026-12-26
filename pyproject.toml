@@ -17,7 +17,7 @@ dependencies = ["cryptography>=42.0", "rfc8785>=0.1.4"]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "jsonschema>=4.23"]
 
 [tool.setuptools]
-py-modules = ["semantic_provenance", "semantic_extraction", "semantic_provenance_crypto", "benchmark_contract", "semantic_paths", "semantic_validation", "semantic_reconciliation", "canonicalization", "trust_store", "provenance_graph", "knowledge_graph_revisions", "knowledge_graph_assertions", "provenance_interop", "knowledge_graph_constraints", "knowledge_graph_entity_resolution", "knowledge_graph_conflicts", "annotation", "synthetic_cases", "sap_contract", "replication_preflight", "openalex_acquisition", "in22_adapter", "ollama_adapter", "condition_contract", "knowledge_graph_query", "citation_answerability", "research_execution_explainability"]
+py-modules = ["semantic_provenance", "semantic_extraction", "semantic_provenance_crypto", "benchmark_contract", "semantic_paths", "semantic_validation", "semantic_reconciliation", "canonicalization", "trust_store", "provenance_graph", "knowledge_graph_revisions", "knowledge_graph_assertions", "provenance_interop", "knowledge_graph_constraints", "knowledge_graph_entity_resolution", "knowledge_graph_conflicts", "annotation", "synthetic_cases", "sap_contract", "replication_preflight", "openalex_acquisition", "in22_adapter", "ollama_adapter", "condition_contract", "knowledge_graph_query", "citation_answerability", "research_execution_explainability", "deterministic_repository_intelligence"]
 
 [tool.setuptools.packages.find]
 include = ["semantic_provenance*"]
