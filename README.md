@@ -16,7 +16,7 @@ H1 is the sole primary hypothesis (semantic fidelity). H2–H4 are secondary hyp
 
 ## Research status
 
-An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. Provenance records can be serialized as JSON-compatible dictionaries and checked against the published schema. Its implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability.
+An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, deterministic comparators for structured values (`EXACT`, `SET_EQUAL` and `NUMERIC_TOLERANCE`), a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. Provenance records can be serialized as JSON-compatible dictionaries and checked against the published schema. Its implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability.
 
 Confirmatory evaluation remains subject to the controlled protocol, new benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation. No confirmatory result should be inferred from code, tests, fixtures or documentation.
 
