@@ -359,3 +359,17 @@ The reconciliation supports fixture-bounded observations of loss accumulation, c
 
 The former Section 11 repository-tree search conclusion is obsolete. The uploaded ZIP remains literature-search/review material and does not supply these SCI execution records. The reference-repository inspection does not itself run the code or independently revalidate the recorded executions; it verifies the presence and internal consistency of repository-recorded artifacts and their declared hashes/statuses. The raw artifact bytes, not only summaries, must remain the source for any later recalculation or independent replication.
 
+
+
+## 14. Implemented source provenance register — 2026-12-27
+
+A structured, source-preserving provenance register has been added to this dissertation repository:
+
+- `evidence/external/universal-language/README.md`
+- `evidence/external/universal-language/lens-evidence-provenance-v1.0.json`
+
+The JSON register records the SCI-10 v0.2, SCI-11 v0.1 and SCI-13 v0.1 source artifact paths, Git blob IDs, available SHA-256 digests, execution/capture commit references, recorded outcomes, evidence status and limitations. The README defines the repository authority boundary and rules for citation and future verification.
+
+The source fixtures, outputs and runners remain unchanged in `XXJanusXX/universal-language`; no duplicate raw evidence was introduced. The register is a provenance index, not an independent reproduction. Before formal archival release or submission, retrieve the raw source bytes at the recorded commits and recompute the listed SHA-256 digests. Preserve Git blob IDs separately from SHA-256 digests.
+
+This implementation does not change the authorization boundary: current dissertation H1-H4/E1-E4 remain unexecuted; no SAP freeze, ethics determination, dataset admission, independent human review or confirmatory authorization is implied.
