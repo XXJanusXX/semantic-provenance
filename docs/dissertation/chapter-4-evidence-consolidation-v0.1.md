@@ -183,3 +183,19 @@ Do not write results in the past tense for unexecuted experiments. Do not replac
 The existing historical records support a technically meaningful, carefully qualified preliminary Chapter 4. They do not support completion of the confirmatory empirical analysis or acceptance of H1–H4. SCI-10/11/13 should be presented as bounded historical diagnostics, not as substitutes for the authorized E1–E4 programme. The next valid action is source-artifact reconciliation and evidence-lineage closure; no confirmatory execution is authorized by this register.
 
 **Document control:** v0.1 is a consolidation ledger derived from the 2026-12-27 LENS sprint register and the previously recorded SCI-10/11/13 audit summaries. All case-level raw artifacts and digests must be attached before this document is promoted from draft ledger to verified evidence release.
+
+
+## 11. Repository and attachment source audit addendum — 2026-12-27
+
+A source-availability check was performed after the initial ledger was created.
+
+| Source inspected | Finding | Consequence |
+|---|---|---|
+| Uploaded research ZIP | Contains literature-search/review CSVs and criteria JSONs; no SCI-10/11/13 case inventories or raw result bundles were identified in the archive listing | Treat as literature-review material, not experimental evidence |
+| Authoritative repository `main` recursive Git tree | No SCI-10, SCI-11, SCI-13 case-level evidence files or raw result bundles identified; tree contains benchmark contracts/schemas and tests | Repository-side case-level reconciliation cannot be completed from current mainline contents |
+| Repository issue search for SCI-10/11/12/13 | No matching issue records returned in the inspected search | No issue-linked source bundle located by this search |
+| PR #18 CI | Workflow run 52013320853 completed successfully | Documentation CI passed; this does not validate the historical scientific numbers or source evidence |
+
+**Audit limitation:** This is a bounded search of the uploaded archive and the authoritative repository's current mainline tree, not proof that the evidence does not exist in another private location, historical branch, external repository or local workspace.
+
+**Required next input:** provide or identify the immutable SCI source bundle (case inventory, raw outputs, analysis scripts, reconciliation/adjudication records, source commit and digests). Until then, the numerical summaries in Sections 3.1–3.3 remain inherited historical claims awaiting source-level verification. Do not promote this ledger to a verified empirical release.
