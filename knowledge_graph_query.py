@@ -52,8 +52,12 @@ def _expand_term(term: str, context: Mapping[str, Any]) -> str:
         namespace = context.get(prefix)
         if isinstance(namespace, str):
             return namespace + suffix
-    namespace = context.get(term)
-    return namespace if isinstance(namespace, str) else term
+    definition = context.get(term)
+    if isinstance(definition, Mapping):
+        identifier = definition.get("@id")
+        if isinstance(identifier, str):
+            return _expand_term(identifier, context)
+    return definition if isinstance(definition, str) else term
 
 
 def _object_value(value: Any, context: Mapping[str, Any], predicate: str) -> tuple[str, str]:
