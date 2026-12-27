@@ -99,6 +99,11 @@ def evaluate_b3_invariants(
         raise B3InvariantObservationError("source and target records must be objects")
     if not isinstance(registry, Mapping):
         raise B3InvariantObservationError("registry must be an object")
+    try:
+        source_digest = sha256_digest(dict(source_record))
+        target_digest = sha256_digest(dict(target_record))
+    except (TypeError, ValueError) as exc:
+        raise B3InvariantObservationError("source or target is not canonical finite JSON") from exc
     if sha256_digest(dict(registry)) != registry_report.registry_digest:
         raise B3InvariantObservationError("registry digest does not match validated registry report")
     invariants = registry.get("invariants")
@@ -188,8 +193,8 @@ def evaluate_b3_invariants(
         registry_version=registry_report.registry_version,
         registry_digest=registry_report.registry_digest,
         semantic_schema_version=registry_report.semantic_schema_version,
-        source_digest=sha256_digest(dict(source_record)),
-        target_digest=sha256_digest(dict(target_record)),
+        source_digest=source_digest,
+        target_digest=target_digest,
         report=report,
     )
 
