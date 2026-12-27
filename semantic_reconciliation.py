@@ -108,12 +108,37 @@ def _classify(collection: str, source: Mapping[str, Any], target: Mapping[str, A
     return SemanticChangeType.SUBSTITUTED, "Structured semantic content changed."
 
 
+def _index_record_collections(
+    record: Mapping[str, Any], collections: tuple[str, ...]
+) -> dict[str, dict[str, Mapping[str, Any]]]:
+    """Index collections while enforcing record-wide semantic ID uniqueness."""
+    indexed: dict[str, dict[str, Mapping[str, Any]]] = {}
+    declared_ids: dict[str, str] = {}
+    for collection in collections:
+        items = _by_id(record.get(collection))
+        for item_id in items:
+            if item_id in declared_ids:
+                raise ValueError(
+                    f"duplicate semantic item ID across collections: {item_id!r} "
+                    f"in {declared_ids[item_id]} and {collection}"
+                )
+            declared_ids[item_id] = collection
+        indexed[collection] = items
+    return indexed
+
+
 def reconcile_semantic_records(source: Mapping[str, Any], target: Mapping[str, Any]) -> ReconciliationReport:
-    """Compare corresponding identified items across the versioned semantic collections."""
+    """Compare corresponding identified items across the versioned semantic collections.
+
+    Both records must use one globally unique identifier namespace, matching
+    the cross-record validator's semantic-record integrity contract.
+    """
     collections = ("entities", "relations", "attributes", "constraints", "events", "temporal", "modality", "polarity", "quantities")
+    source_index = _index_record_collections(source, collections)
+    target_index = _index_record_collections(target, collections)
     changes: list[SemanticChange] = []
     for collection in collections:
-        left, right = _by_id(source.get(collection)), _by_id(target.get(collection))
+        left, right = source_index[collection], target_index[collection]
         for item_id in sorted(set(left) | set(right)):
             before, after = left.get(item_id), right.get(item_id)
             if before is None:
