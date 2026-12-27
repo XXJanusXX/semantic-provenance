@@ -159,8 +159,8 @@
           "artifacts": {
             "allOf": [
               { "contains": { "properties": { "role": { "const": "request" } }, "required": ["role"] } },
-              { "contains": { "properties": { "role": { "const": "response" } }, "required": ["role"] },
-              { "contains": { "properties": { "role": { "const": "output" } }, "required": ["role"] }
+              { "contains": { "properties": { "role": { "const": "response" } }, "required": ["role"] } },
+              { "contains": { "properties": { "role": { "const": "output" } }, "required": ["role"] } }
             ]
           }
         }
