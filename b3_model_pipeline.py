@@ -11,6 +11,7 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from b3_invariant_observations import B3InvariantEvaluation, evaluate_b3_invariants
 from b3_structured_output import B3StructuredOutput, parse_b3_structured_output
 from invariant_registry import InvariantRegistryReport, validate_invariant_registry
 from ollama_adapter import OllamaChatAdapter, OllamaTransformResult
@@ -33,6 +34,7 @@ class B3ModelDevelopmentResult:
     target_validation: B3StructuredOutput
     reconciliation: ReconciliationReport
     registry_report: InvariantRegistryReport
+    invariant_evaluation: B3InvariantEvaluation
     transform: OllamaTransformResult
     model_condition_fields: dict[str, Any]
     evidence_scope: str = "SYNTHETIC_MODEL_DEVELOPMENT_ONLY"
@@ -71,6 +73,7 @@ class B3ModelDevelopmentResult:
                 "invariant_ids": list(self.registry_report.invariant_ids),
                 "status": "STRUCTURE_VALIDATED_ONLY",
             },
+            "invariant_evaluation": self.invariant_evaluation.to_evidence_dict(),
             "transform": self.transform.to_evidence_dict(),
             "model_condition_fields": self.model_condition_fields,
             "evidence_scope": self.evidence_scope,
@@ -147,6 +150,13 @@ class B3SyntheticModelPipeline:
             expected_record_id=f"{case.case_id}:target",
         )
         reconciliation = reconcile_semantic_records(source_json.record, target.record)
+        invariant_evaluation = evaluate_b3_invariants(
+            source_json.record,
+            target.record,
+            invariant_registry,
+            registry_report,
+            evidence_prefix=f"{case.case_id}:B3",
+        )
         model_fields = build_model_condition_fields(
             condition_id="B3",
             comparison_pair_id=comparison_pair_id,
@@ -161,6 +171,7 @@ class B3SyntheticModelPipeline:
             target_validation=target,
             reconciliation=reconciliation,
             registry_report=registry_report,
+            invariant_evaluation=invariant_evaluation,
             transform=transform,
             model_condition_fields=model_fields,
         )
