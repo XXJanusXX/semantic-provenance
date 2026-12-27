@@ -35,7 +35,7 @@ The status mapping has now been resolved by `docs/research/metric-status-mapping
 - The metric layer includes it in the metric-level UNKNOWN count and preserves it as a diagnostic subcount, as required by Metric Specification v0.2.
 - Strict UNKNOWN and NOT_APPLICABLE remain separately inspectable; neither enters the PASS/FAIL denominator.
 
-The implementation now exposes `metric_unknown = unknown + not_applicable`. This resolves the reporting conflict without changing the arithmetic SF/SL ratio. The decision is recorded in the versioned mapping record and executable tests. CI execution is still pending.
+The implementation now exposes `metric_unknown = unknown + not_applicable`. This resolves the reporting conflict without changing the arithmetic SF/SL ratio. The decision is recorded in the versioned mapping record and executable tests. CI run #1194 completed successfully on commit `5a5c6df300d3918a6e36aed3d72a974804a7a43f`; compilation, Ruff lint, pytest with coverage, and JSON-schema validation passed.
 
 ## 4. Confirmatory SAP parameters still not frozen
 
@@ -67,7 +67,7 @@ No values are inferred from historical SCI-12 settings. No alpha, seed, resampli
 
 The principal researcher has granted `confirmatory_execution_authorized: true`. This is permission to proceed once the pre-execution conditions are met; it is not a waiver of those conditions.
 
-**Current readiness:** `BLOCKED_PENDING_EXECUTABLE_SAP_PARAMETERS_AND_PRE-EXECUTION_GATES`. The status mapping convention is resolved; statistical parameters and other pre-execution gates remain open.
+**Current readiness:** `BLOCKED_PENDING_EXECUTABLE_SAP_PARAMETERS_AND_PRE-EXECUTION_GATES`. The status mapping convention is resolved and CI conformance checks pass; statistical parameters and other pre-execution gates remain open.
 
 No confirmatory B1/B3 run or inferential test should start until the missing SAP parameters, status convention, matched case inventory, source-group/language analysis structure, condition manifests, metric verification and applicable governance controls are versioned and frozen.
 
