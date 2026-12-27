@@ -152,7 +152,7 @@ def test_b3_model_pipeline_rejects_missing_model_identity():
 def test_b3_model_pipeline_rejects_invalid_registry_before_accepting_output():
     case = generate_synthetic_boundary_cases()[0]
     adapter, transport = _adapter(json.dumps(_target(case)))
-    invalid_registry = {**TEST_REGISTRY, "invariants": []}
+    invalid_registry = {**TEST_REGISTRY, "semantic_schema_version": "9.9.9"}
     with pytest.raises(B3ModelDevelopmentError):
         B3SyntheticModelPipeline().run_case(
             case,
