@@ -60,3 +60,32 @@ A `ReconciliationFinding` requires non-empty evidence reference strings. This va
 Passing compilation, lint, unit tests, schema validation or semantic contract tests establishes only the corresponding engineering verification claims. It does not establish semantic-preservation performance, confirm any research hypothesis, authorize prospective experiments, or replace the approved statistical analysis plan, dataset eligibility controls, annotation/adjudication protocol, B0–B4 manifests or independent replication.
 
 RQ1 empirical claims require the approved protocol, eligible licensed data, adjudicated ground truth, authorized execution, preserved run evidence and the specified statistical analysis. Historical diagnostic results must remain separately identified from prospective confirmatory evidence.
+
+
+## 9. RQ1 engineering review snapshot
+
+The stacked RQ1 implementation chain through the membership-constraint extension has exact-head CI evidence for compilation, lint, unit tests, JSON Schema validation and research source-register validation. The latest implementation workflow (#928) reported 306 passing tests and 89% aggregate coverage. This is a software verification result for that tested commit, not an empirical RQ1 result.
+
+| Contract area | Engineering status | Remaining boundary |
+|---|---|---|
+| Canonical semantic paths and extraction | Implemented and regression-tested | Parser/resolver correctness does not prove extraction completeness or natural-language semantic equivalence |
+| Record structure and cross-record integrity | Schema and validator are complementary; record-wide IDs and typed references are checked | Callers must execute both validation layers |
+| Reconciliation | Deterministic identified-item comparison and global duplicate-ID guard | Structural comparison only; no general paraphrase or entailment engine |
+| Quantity comparison | Built-in conversion table and Decimal-based comparison | Supported units/dimensions are finite; unlisted units remain unverified |
+| Constraint contradiction taxonomy | Inverse EQ/NE, LT/GTE, LTE/GT and IN/NOT_IN operators are recognized | CUSTOM and operators without explicit inverse pairs are not inferred |
+| Applicability | Shared status type and decision function; contextual booleans require rationale | Rationale text is not itself proof of adjudicator identity or source evidence |
+| Finding taxonomy | Explicit mapping from reconciliation change types to governance categories | Evidence reference strings still require external resolution and provenance verification |
+| Registry integrity | Supplied-schema validation, path syntax, unique invariant IDs and digest | Registry meaning, endpoint suitability and contextual adjudication require protocol review |
+| Provenance record | Schema validates digest formats and metadata shape | Digest recomputation, signature, chain and trust verification require cryptographic verification paths |
+
+## 10. RQ1 closure criteria
+
+RQ1 engineering implementation should not be marked complete solely because CI is green. Before an integration candidate is accepted:
+
+1. An independent reviewer should inspect the complete stacked diff, public API compatibility and test coverage.
+2. The approved RQ1 invariant registry and semantic endpoint definitions must be reconciled with the frozen research protocol and SAP.
+3. The mapping from automated reconciliation outputs to adjudicated findings must be verified, including evidence-reference resolution.
+4. Negative and adversarial coverage must include malformed semantic records, dangling references, duplicate IDs, unsupported units, ambiguous applicability, unsupported/custom constraints and evidence-integrity failures.
+5. The exact final integration candidate must pass CI after the complete stack is assembled and reviewed.
+
+Prospective empirical closure remains a separate release decision. It requires licensed eligible data, a frozen annotation/adjudication protocol, ground truth, approved SAP and execution authorization, complete B0–B4 manifests as applicable, security regression coverage for Issue #245, preserved run evidence and an independent replication. Historical diagnostic evidence must not be relabelled as prospective confirmatory validation.
