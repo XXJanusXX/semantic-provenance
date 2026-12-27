@@ -14,7 +14,7 @@
 |---|---|---|---|
 | H1 — Explicit semantic governance improves semantic fidelity versus direct transformation baseline | Primary | Paired difference in semantic-fidelity outcome | Operational definition, scale, estimand, analysis population, missingness and test |
 | H2 — Explicit semantic governance reduces reconciliation failure rate | Secondary | Difference in reconciliation failure rate | Failure definition, denominator, estimand and analysis method |
-| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Detection performance on adjudicated positive cases | Metric, threshold, confidence interval and sample-size rationale |
+| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Detection performance against the approved independent-reference stratum on positive boundary cases | Metric, threshold, confidence interval and sample-size rationale |
 | H4 — Cryptographic provenance improves provenance continuity versus condition without those mechanisms | Secondary | Provenance continuity / verification outcome | Operational definition, comparison, estimand and analysis method |
 
 RQ3 is methodological and does not have a separate confirmatory hypothesis in the current research framing.
@@ -38,44 +38,44 @@ Confirmatory mappings: H1 (primary), B3 versus B1 on SF; H2 (secondary), B3 vers
 
 For B1/B3, hold model version, task, input, schema, environment and permitted resources constant where possible. Record any extra calls, retries, tokens, latency and human repair in B3. B0 is the direct condition as named in the proposal; do not assume deterministic behavior without evidence.
 
-## 4. Annotation protocol (provisional)
+## 4. Sole-researcher reference-assessment protocol (provisional)
 
-### 4.1 Unit of annotation
-The proposed annotation unit is a case-by-invariant assessment of whether a task-relevant semantic invariant is preserved in a transformed representation. The final codebook must define case boundaries, invariant applicability, evidence spans, permissible context and label definitions.
+### 4.1 Unit of assessment
+The assessment unit is a case-by-invariant record examining whether a task-relevant semantic invariant is preserved in a transformed representation. The frozen codebook defines case boundaries, invariant applicability, evidence spans, permitted context and label definitions.
 
-### 4.2 Independent review
-- Two annotators independently assess the same predeclared item inventory.
-- Annotators must not see one another's labels before submitting their own.
-- Annotator identities, codebook version, case inventory digest and annotation timestamps must be recorded.
-- Disagreements are retained and explicitly adjudicated by a third person who did not provide either original annotation.
-- The adjudicator records the final decision and rationale; majority voting is not assumed.
+### 4.2 Sole-researcher role and procedural separation
+The principal researcher is the sole researcher and sole initial assessor. The protocol does not require two annotators, inter-rater agreement or a third adjudicator. The researcher assesses source and transformed representations against the frozen inventory, invariant registry and codebook.
 
-### 4.3 Agreement
-Cohen's kappa is available in the implementation for two annotators. The protocol must specify how missing labels, prevalence imbalance, category definitions and degenerate cases are handled. No acceptable-kappa threshold is declared here.
+The assessment must be procedurally separated from detector predictions, B1/B3 condition identity, model outputs, metric values and hypothesis results. Use opaque case identifiers; mask condition and detector cues where feasible; store reference decisions in a separate ledger unavailable to detector code; and freeze/hash the ledger before unblinding or joining it to detector outputs. Record residual cues, unblinding time, join script/version, input digests and deviations.
 
-### 4.4 Label codebook
-The existing invariant status vocabulary is reused. The codebook must define operational criteria and examples for each permitted status, including when an invariant is not applicable or cannot be determined. No annotation exercise is authorized by this draft.
+### 4.3 Reference-label authority and H3 boundary
+Source-derived labels created by the principal researcher are recorded as sole-researcher source-assessed reference labels. They are not independent external ground truth and cannot alone satisfy H3.
+
+Deterministic synthetic-oracle labels may qualify as an independent reference only for the controlled cases and transformation operators they explicitly define, where the generator and oracle are independent of detector outputs, frozen before unblinding and admitted by the approved SAP. Such labels do not establish real-world ground truth. The SAP must define H3's eligible reference-source strata, authority, population, metric, threshold and analysis rules. Do not pool source-derived and synthetic-oracle labels as if they have identical authority.
+
+### 4.4 Label vocabulary and repeatability
+The codebook defines the statuses PASS, FAIL, UNKNOWN, NOT_APPLICABLE and INTRODUCED. UNKNOWN, NOT_APPLICABLE, missing labels, unavailable outputs and execution failures remain distinct. Use UNKNOWN where the permitted evidence does not support a defensible decision.
+
+A predeclared subset may be reassessed after a washout interval without consulting the original labels or detector outputs. Report intra-rater repeatability separately; it is not inter-rater reliability or independent external validation. Disclose the limitations of a single assessor and preserve append-only correction lineage. No majority vote or third-person adjudication is imposed.
 
 ## 5. Dataset eligibility and governance
 
-A dataset may be admitted only after documenting:
-- provenance and authoritative source;
-- license and permitted research, modification, redistribution and publication uses;
+A dataset may be used after documenting:
+- authoritative provider, stable source URL and exact dataset revision;
+- licence, permitted research/modification/publication uses and any redistribution restrictions;
 - access conditions, attribution and citation requirements;
-- privacy, consent and ethics requirements where applicable;
+- privacy, data-minimisation, storage and retention considerations;
 - representativeness, known limitations and potential leakage;
-- stable versioning, case identifiers and integrity digests;
-- annotation rights and reproducible access for independent reviewers.
+- stable identifiers, case partitions and integrity digests; and
+- reproducible access to the same version for a later evaluator, where applicable.
 
-Dataset selection and licensing evidence must be recorded in the dataset eligibility register. A public download does not itself establish permission to redistribute or use data for every research purpose.
+A public download does not itself establish permission to redistribute or use data for every purpose. Equally, institutional ethics review is not presumed mandatory for every public, licensed, non-participant dataset. Document the applicability decision and follow institutional requirements where they apply. The current sole-researcher design does not recruit external annotators or practitioner participants.
 
-### Primary multilingual/Dravidian benchmark candidate — pending admission
+### Primary multilingual/Dravidian benchmark candidate — source eligibility pending
 
-AI4Bharat IN22-Gen and IN22-Conv are identified as the primary candidate resources for operationalising the proposal's Dravidian-language emphasis. Candidate language configurations are Kannada (`kan_Knda`), Malayalam (`mal_Mlym`), Tamil (`tam_Taml`) and Telugu (`tel_Telu`). The dataset cards report CC-BY-4.0 and require acceptance of Hugging Face access conditions and sharing account information. No data has been downloaded or admitted.
+AI4Bharat IN22-Gen and IN22-Conv are identified as primary candidate resources for operationalising the proposal's Dravidian-language emphasis. Candidate configurations are Kannada (`kan_Knda`), Malayalam (`mal_Mlym`), Tamil (`tam_Taml`) and Telugu (`tel_Telu`). The dataset cards report CC-BY-4.0 and require acceptance of Hugging Face access conditions and sharing account information. Verify and retain the exact access terms, attribution requirements and dataset revision before acquisition.
 
-This candidate decision does not establish institutional permission. The current ethics/privacy/data-management assessment covers OpenAlex and synthetic fixtures only; obtain an updated institutional determination before accessing, downloading, processing or annotating IN22. Pin the exact dataset revision and record file digests at admission.
-
-IN22 is a machine-translation evaluation benchmark, not independently adjudicated ground truth for LENS semantic invariants. The approved codebook, two independent annotators and third-person adjudication remain necessary. Keep aligned language variants in the same partition; for IN22-Conv, group all turns by `doc_id`. OpenAlex remains a supplementary scholarly-metadata benchmark. Enterprise-style synthetic/anonymized cases are a separate supporting layer and do not follow automatically from IN22 findings.
+IN22 is a machine-translation evaluation benchmark, not pre-adjudicated ground truth for LENS semantic invariants. The principal researcher may perform the initial blinded source/target assessment under the frozen codebook. That source-derived assessment is not, by itself, independent ground truth for H3. Keep aligned language variants in the same partition; for IN22-Conv, group all turns by `doc_id`. OpenAlex remains a supplementary scholarly-metadata source. Enterprise-style synthetic/anonymized cases remain a separate supporting layer and do not follow automatically from IN22 findings.
 
 Sources: [IN22-Gen](https://huggingface.co/datasets/ai4bharat/IN22-Gen), [IN22-Conv](https://huggingface.co/datasets/ai4bharat/IN22-Conv), [AI4Bharat IndicTrans2](https://github.com/AI4Bharat/IndicTrans2). Accessed 2026-12-27.
 
@@ -105,8 +105,8 @@ The repository's SAP freeze function checks that an approval reference is suppli
 
 | Gate | Required evidence | Current status |
 |---|---|---|
-| Protocol approval | Signed/recorded institutional or investigator approval, as applicable | Pending |
-| Annotation readiness | Approved codebook, trained independent annotators, frozen item inventory | Pending |
+| Protocol control | Investigator-approved protocol version and recorded scope decision | Pending |
+| Reference-assessment readiness | Frozen sole-researcher codebook, inventory, blinded ledger procedure and separately specified H3 independent-reference basis | Pending |
 | Dataset readiness | Eligibility register, license evidence, stable dataset manifest | Pending |
 | SAP readiness | Complete, reviewed and approved SAP with verified digest | Pending |
 | Pilot/confirmatory authorization | Explicit authorization under governing research process | Pending |
