@@ -1,0 +1,325 @@
+# Dissertation Completion Register
+
+**Register version:** 0.1.0  
+**Last reconciled:** 2026-12-27  
+**Status:** Initial controlling dashboard proposal; requires approval against the signed/approved dissertation proposal and institutional requirements.  
+**Repository:** `XXJanusXX/semantic-provenance` (authoritative dissertation repository)
+
+## 1. Purpose and control rule
+
+This register is the single working control point for dissertation completion. It links manuscript sections, research questions and hypotheses, DSRM work, experiments, datasets, evidence artifacts, approvals and chapter acceptance criteria.
+
+**A manuscript draft, source-code implementation, passing CI run or completed PR does not by itself close a chapter or establish a research finding.** Every completion claim must be supported by the appropriate evidence and approval records.
+
+The register records the state visible in the repository and the supplied dissertation work as of the reconciliation date. Unknown or unavailable evidence is marked `NOT_VERIFIED`, not assumed complete.
+
+## 2. Governing research architecture
+
+### 2.1 Research objectives and questions
+
+| Objective | Research question | Intended completion evidence |
+|---|---|---|
+| RO1 — Semantic preservation | RQ1: To what extent can structured semantic-preservation measures detect and quantify preservation or loss of task-relevant semantic information across AI-driven transformations? | Versioned representation and invariant definitions; validated measures; independent evaluation and bounded findings. |
+| RO2 — Cryptographic provenance and integrity | RQ2: To what extent can canonicalization, content addressing, digital signatures and provenance verification provide reproducible evidence of integrity and traceability across semantic transformation workflows? | Canonicalization and provenance contracts; end-to-end cryptographic tests; condition comparison and bounded findings. |
+| RO3 — Reproducible empirical evaluation | RQ3: How can reproducible datasets, benchmark protocols and experimental procedures evaluate the effectiveness, reliability and limitations of semantic-preservation and provenance mechanisms? | Frozen benchmark/protocol, independent ground truth, case-level records, reproducible execution and reviewable analysis. |
+
+RQ3 is methodological and has no separate confirmatory statistical hypothesis.
+
+### 2.2 Hypothesis control
+
+| Hypothesis | Role | Comparison / evaluation | Current disposition |
+|---|---|---|---|
+| H1 — Semantic fidelity | Sole primary | E1: B3 versus B1; approved semantic-fidelity endpoint and estimand | NOT_EXECUTED; endpoint conflict unresolved |
+| H2 — Reconciliation failure | Secondary | E2: B3 versus B1; approved reconciliation-failure definition | NOT_EXECUTED |
+| H3 — Semantic-loss detection | Secondary | E3: detector against independent adjudicated ground truth on prespecified positive boundary cases | NOT_EXECUTED; independent ground truth not established |
+| H4 — Provenance continuity | Secondary | E4: B4 versus B3 | NOT_EXECUTED |
+
+The exact endpoint operationalisations, estimands, eligibility rules, thresholds, missing-outcome handling, multiplicity and statistical tests are governed by the approved Statistical Analysis Plan (SAP). This register does not amend that plan.
+
+### 2.3 Architecture decisions requiring formal closure
+
+| Decision | Current register status | Required closure evidence |
+|---|---|---|
+| Three RQs / four hypotheses | PUBLIC_STRUCTURE_DEFINED; proposal crosswalk pending | Approved proposal mapped line-by-line to RO1–RO3, RQ1–RQ3 and H1–H4, with superseded formulations identified |
+| SF versus SL primary endpoint | OPEN_BLOCKER | Signed/approved decision by the authorised research/SAP owner, consistent across proposal, Chapters 1–3, SAP, code and analysis plan |
+| B5 / DLT | EXPLORATORY_OR_DEFERRED; not a confirmatory hypothesis | Explicit scope decision in approved architecture; any future confirmatory inclusion requires formal protocol revision |
+| Chapter structure | SIX_CHAPTER_WORKING_STRUCTURE | Verify against current institutional/Rushford requirements and approved proposal |
+| Contribution claims | BOUNDED_WORKING_POSITION | Claim-to-evidence matrix; remove universal/first/unique claims not established by reviewed literature and empirical evidence |
+
+**Working six-chapter structure:**  
+1. Introduction  
+2. Literature Review  
+3. Research Methodology  
+4. Framework Design and Implementation  
+5. Experimental Evaluation and Results  
+6. Discussion, Conclusions and Recommendations
+
+This is the working structure and is not represented as institutionally approved until checked against the controlling requirements.
+
+## 3. Six work packages and exit controls
+
+| Work package | Scope | Exit condition | Current status |
+|---|---|---|---|
+| WP1 — Freeze dissertation architecture | Proposal crosswalk; SF/SL; B5/DLT; chapter structure; contribution statements | Approved architecture and crosswalk | BLOCKED_BY_DECISIONS |
+| WP2 — Complete Chapters 1 and 2 | Introduction; literature archive audit; deduplication/screening; bibliographic verification; critical synthesis; novelty boundary | Chapters 1 and 2 independently reviewed and frozen | DRAFTS_EXIST; REVIEW_AND_SOURCE_AUDIT_OPEN |
+| WP3 — Complete Chapter 3 | DSRM; annotation/measurement; eligibility; ethics/privacy/licensing; sampling; SAP | Applicable G1–G5 formally closed and written execution authorization recorded | NOT_CLOSED; AUTHORIZATION_NOT_ESTABLISHED |
+| WP4 — Historical Chapter 4 | Recalculate SCI-10/11/13 from case-level data; provenance reconciliation; implementation/cryptographic results; descriptive tables and limitations | Reviewed historical evidence section with complete case-to-source-to-calculation traceability | PARTIALLY_REPRODUCED; RECONCILIATION_OPEN |
+| WP5 — Confirmatory evaluation | Authorized E1–E4; descriptive/inferential reports; H1–H4 dispositions; reproducibility and review | All planned confirmatory claims have evidence-backed dispositions | BLOCKED; NOT_AUTHORIZED |
+| WP6 — Chapters 5 and 6 | Findings-linked recommendations; answers to each RQ; hypothesis outcomes; limitations; contributions and future research | Six chapters pass final consistency and evidence audit | NOT_STARTED_FOR_CLOSURE |
+
+WP4 and WP5 are distinct: historical fixture reproduction must not be presented as confirmatory evaluation.
+
+## 4. Six-chapter manuscript control
+
+| Chapter | Required content and acceptance criteria | Manuscript status | Evidence status | Chapter closure |
+|---|---|---|---|---|
+| 1 — Introduction | Context, problem, bounded gap, aim, objectives, RQs, H1–H4, scope, definitions, contribution claims and chapter map; traceable to approved proposal | DRAFT_AVAILABLE (v1.1 working draft) | Architecture decisions and citations require final reconciliation | OPEN |
+| 2 — Literature Review | Reproducible search/screening description; deduplicated corpus; verified references; critical synthesis; prior-art comparison; bounded novelty | WORKING_DRAFT_AVAILABLE (v1.0) | Review audit and reference verification remain incomplete | OPEN |
+| 3 — Research Methodology | DSRM phases; design/evaluation logic; sampling; dataset eligibility; annotation/adjudication; measures; SAP; ethics/privacy/licensing; reproducibility | WORKING_DRAFT_AVAILABLE (v1.0) | SAP and applicable approvals not frozen/verified | OPEN |
+| 4 — Framework Design and Implementation | Architecture, contracts, algorithms, implementation, software verification, historical SCI evidence, provenance reconciliation, limitations | WORKING_DRAFT_AVAILABLE (v1.0) | Historical source-case recalculation and traceability reconciliation remain open; confirmatory work separate | OPEN |
+| 5 — Experimental Evaluation and Results | Authorized E1–E4; participant/case flow where applicable; descriptive and inferential results; all null, failed, missing and inconclusive outcomes; H1–H4 dispositions | NOT_ESTABLISHED | Confirmatory execution not authorized or evidenced | OPEN |
+| 6 — Discussion, Conclusions and Recommendations | Direct answers to RQ1–RQ3; interpretation of H1–H4; contributions bounded by evidence; limitations; recommendations and future work | NOT_ESTABLISHED | Depends on reviewed Chapter 4/5 evidence | OPEN |
+
+### Chapter acceptance rule
+
+A chapter can be marked `CLOSED` only when:
+1. Manuscript review is complete and the accepted version/commit is recorded.
+2. Its RQ/objective/hypothesis claims have traceability entries.
+3. Every factual or empirical claim has a source or evidence artifact.
+4. Contradictions with the proposal, SAP and other chapters are reconciled.
+5. Required independent review and institutional checks are recorded.
+6. No critical blocker remains for that chapter.
+
+## 5. RQ / hypothesis / experiment traceability
+
+| Research element | Chapter locations | Experiment / evidence | Dependency | Status |
+|---|---|---|---|---|
+| RO1 / RQ1 | Ch. 1, 2, 3, 4, 5, 6 | Semantic representation, invariant registry, reconciliation and E1–E3 | Stable semantic contracts; approved measurement and annotation protocol; independent ground truth | ENGINEERING_ADVANCING; EMPIRICAL_NOT_EXECUTED |
+| RO2 / RQ2 | Ch. 1, 2, 3, 4, 5, 6 | Canonicalization, content addressing, signatures and E4 | Stable semantic records; key/identity and trust lifecycle; approved provenance-continuity measure | ENGINEERING_PARTIAL; EMPIRICAL_NOT_EXECUTED |
+| RO3 | Ch. 1, 2, 3, 4, 5, 6 | Benchmark contracts, dataset/ground-truth controls, manifests, analysis and replication | Dataset rights; protocol/SAP freeze; DSRM gates; independent rerun | METHOD_DESIGN_PARTIAL; EMPIRICAL_NOT_EXECUTED |
+| H1 | Ch. 1, 3, 5, 6 | E1: B3 vs B1 | SF/SL decision; frozen SAP; authorized eligible dataset; independent review | NOT_EXECUTED |
+| H2 | Ch. 1, 3, 5, 6 | E2: B3 vs B1 | Frozen reconciliation-failure definition and SAP | NOT_EXECUTED |
+| H3 | Ch. 1, 3, 4, 5, 6 | E3: detector vs independent ground truth | Approved codebook, independent annotation/adjudication, positive boundary-case definition | NOT_EXECUTED |
+| H4 | Ch. 1, 3, 4, 5, 6 | E4: B4 vs B3 | End-to-end provenance implementation and approved continuity endpoint | NOT_EXECUTED |
+
+## 6. DSRM and governance control
+
+DSRM remains the approved overarching methodology. The exact phase names, gate definitions and closure evidence must be copied from the controlling approved proposal/protocol; this register must not invent or rename institutional gates.
+
+| Gate / control | Required evidence | Current status |
+|---|---|---|
+| G1 | Use exact approved G1 definition and its required artefacts | NOT_VERIFIED_CLOSED |
+| G2 | Use exact approved G2 definition and its required artefacts | NOT_VERIFIED_CLOSED |
+| G3 | Use exact approved G3 definition and its required artefacts | NOT_VERIFIED_CLOSED |
+| G4 | Use exact approved G4 definition and its required artefacts | NOT_VERIFIED_CLOSED |
+| G5 | Use exact approved G5 definition and its required artefacts | NOT_VERIFIED_CLOSED |
+| G6 / confirmatory execution | Formal G1–G5 closure plus explicit written authorization under the approved governance process | BLOCKED; NO_AUTHORIZATION_EVIDENCED |
+
+### Mandatory governance dependencies
+
+- Approved proposal and formal RQ/objective/hypothesis crosswalk.
+- Authorised resolution of SF versus SL.
+- Approved annotation codebook and adjudication procedure.
+- Dataset eligibility, provenance, licensing and access records.
+- Applicable ethics/institutional determination and privacy/data-protection controls.
+- Sampling and statistical analysis plan freeze.
+- B0–B4 condition manifests and configuration freeze.
+- Independent ground-truth authority and leakage/contamination controls.
+- Independent human/technical review as required by the approved protocol.
+- Explicit written authorization before pilot or confirmatory activity where required.
+
+An ethics determination must be recorded accurately; do not assume either approval or exemption. No dataset access, human annotation, pilot or confirmatory activity is authorised by this register.
+
+## 7. Historical evidence ledger — Chapter 4
+
+The following is the bounded historical evidence position carried into this register. Each entry requires a case-level source-data and calculation crosswalk before Chapter 4 historical closure.
+
+| Evidence item | Known historical result | Required reconciliation | Status |
+|---|---|---|---|
+| SCI-10 v0.2 | 26 fixture cases; 26/26 agreement with declared fixture labels; EQ=6, NEQ=18, IND=2; determinate binary subset=24 | Case-level records, pinned source/manifest, exact calculation, eligibility and fixture-label authority | REPORTED; CASE_LEVEL_RECALCULATION_OPEN |
+| SCI-11 v0.1 | 11 fixture cases; 11/11 endpoint agreement; 10,000 bootstrap resamples, seed 20260927 | Case-level reconciliation; explain descriptive fixture uncertainty, not population confidence intervals | REPORTED; CASE_LEVEL_RECALCULATION_OPEN |
+| SCI-13 v0.1 | 7 fixture cases; 7/7 endpoint agreement; A/D inconclusive, B/C/E confirmed within fixture | Case-level reconciliation and measurement-provenance review | REPORTED; CASE_LEVEL_RECALCULATION_OPEN |
+| Aggregate fixture instances | 44 case instances; not a pooled sample of 44 independent observations | Prevent pooling or independence claims; preserve study/fixture boundaries | BOUNDED |
+| Artifact comparisons | 10/10 applicable artifact comparisons byte-identical | Identify exact compared artifacts, procedure and source hashes | RECONCILIATION_REQUIRED |
+| Historical reproduction | Same-researcher computational reproduction; pinned source commits; environment differences and incomplete standalone stdout capture | Full execution environment, command/log provenance, dependency and worktree reconciliation | PARTIAL_REPRODUCTION |
+
+Historical fixtures are not confirmatory H1–H4 evidence, do not establish independent ground truth, and do not constitute independent operator replication. Do not convert fixture agreement into population performance claims.
+
+## 8. Repository implementation and PR evidence ledger
+
+The authoritative repository is `XXJanusXX/semantic-provenance`. The following PRs are implementation evidence only. PR state must be refreshed before any integration decision.
+
+| Work package / artifact | Branch or PR | Known status at register creation | What it establishes / does not establish |
+|---|---|---|---|
+| WP1 semantic contract hardening | [PR #36](https://github.com/XXJanusXX/semantic-provenance/pull/36) | Open draft; exact-head CI passed; independent review pending | Typed paths and record integrity engineering; no empirical validation |
+| WP2 invariant registry/reconciliation | [PR #40](https://github.com/XXJanusXX/semantic-provenance/pull/40) | Open draft; exact-head CI passed; independent review pending | Applicability and reconciliation software contract; no approved endpoint change |
+| WP3 case-level measurement | [PR #45](https://github.com/XXJanusXX/semantic-provenance/pull/45) | Open draft; exact-head CI passed; independent review pending | Case-level prototype accounting; does not resolve SF/SL or amend SAP |
+| WP4 extraction adapters | [PR #46](https://github.com/XXJanusXX/semantic-provenance/pull/46) | Open draft; exact-head CI passed; independent review pending | Injected ontology/model candidate interfaces; candidate outputs are not ground truth |
+| WP5 validation readiness | [PR #54](https://github.com/XXJanusXX/semantic-provenance/pull/54) | Open draft; exact-head CI was in progress at last check | Annotation and partition validators; CI result and independent review pending |
+
+**Integration-policy discrepancy to resolve:** the current `docs/architecture/research-workstream-architecture.md` describes a stacked RQ1→RQ2→RQ3 PR dependency chain, whereas the recent WP1–WP5 increments were created as separate PRs based on `main`. Before integrating these PRs, update the architecture policy or retarget/rebase the PRs under an explicitly approved integration sequence. Do not silently treat the two topologies as equivalent.
+
+## 9. Required status fields
+
+Every chapter, experiment, dataset and work package must maintain these six independent status dimensions. A single overall status must not conceal a blocker in another dimension.
+
+| Field | Allowed values | Meaning |
+|---|---|---|
+| `manuscript_status` | NOT_STARTED, DRAFT, IN_REVIEW, REVISION_REQUIRED, FROZEN | State of the written chapter/artifact only |
+| `evidence_status` | NOT_STARTED, PLANNED, IN_PROGRESS, PARTIAL, REPRODUCED, INDEPENDENTLY_REVIEWED, ACCEPTED | State of supporting evidence; specify evidence IDs |
+| `methodology_status` | NOT_DEFINED, DRAFT, UNDER_REVIEW, FROZEN, DEVIATION_RECORDED | State of protocol, measures and analysis design |
+| `approval_status` | NOT_REQUIRED_CONFIRMED, NOT_REQUESTED, PENDING, APPROVED, DECLINED, EXEMPTION_CONFIRMED, NOT_VERIFIED | Formal governance/institutional status; record authority and evidence |
+| `repository_status` | NOT_TRACKED, LOCAL, BRANCH, PR_OPEN, CI_PASS, REVIEWED, MERGED, TAGGED | Software/document integration state; CI_PASS is not research acceptance |
+| `chapter_closure_status` | NOT_ASSESSED, OPEN, BLOCKED, READY_FOR_REVIEW, CLOSED | Chapter acceptance state after all relevant dimensions are assessed |
+
+### 9.1 Initial status snapshot
+
+| Workstream | manuscript_status | evidence_status | methodology_status | approval_status | repository_status | chapter_closure_status |
+|---|---|---|---|---|---|---|
+| Chapter 1 | DRAFT | PARTIAL | DRAFT | NOT_VERIFIED | WORKING_DRAFT_OUTSIDE_REPO | OPEN |
+| Chapter 2 | DRAFT | PARTIAL | DRAFT | NOT_VERIFIED | WORKING_DRAFT_OUTSIDE_REPO | OPEN |
+| Chapter 3 | DRAFT | PARTIAL | DRAFT | NOT_VERIFIED | WORKING_DRAFT_OUTSIDE_REPO | BLOCKED |
+| Chapter 4 historical | DRAFT | PARTIAL | DRAFT | NOT_VERIFIED | PR_EVIDENCE_OPEN | OPEN |
+| Chapter 4 confirmatory | NOT_STARTED | NOT_STARTED | DRAFT | NOT_VERIFIED | PR_EVIDENCE_OPEN | BLOCKED |
+| Chapter 5 | NOT_STARTED | NOT_STARTED | NOT_FROZEN | NOT_VERIFIED | NOT_TRACKED | BLOCKED |
+| Chapter 6 | NOT_STARTED | NOT_STARTED | NOT_FROZEN | NOT_VERIFIED | NOT_TRACKED | BLOCKED |
+| Formatting | IN_PROGRESS | NOT_APPLICABLE | NOT_APPLICABLE | INSTITUTIONAL_RULES_NOT_VERIFIED | NOT_TRACKED | OPEN |
+
+The labels above are a conservative initial snapshot, not assertions that the institution has granted or denied any approval. Replace them only when source evidence is indexed.
+
+## 10. Dataset and experiment register
+
+| Item | Intended role | Eligibility / authority | Current status |
+|---|---|---|---|
+| IN22-Gen candidate | Candidate empirical source | Licensing, access, relevance, representativeness and eligibility must be documented | CANDIDATE_ONLY; NOT_ADMITTED |
+| IN22-Conv candidate | Candidate empirical source | Same requirements; do not infer admission from prior mention | CANDIDATE_ONLY; NOT_ADMITTED |
+| Historical SCI-10/11/13 fixtures | Software/historical reproduction | Fixture provenance and declared labels; not independent population ground truth | HISTORICAL_FIXTURE_ONLY |
+| Future development set | Adapter/invariant development | Rights, eligibility, source grouping and separation from validation/held-out | NOT_FROZEN |
+| Future validation set | Protocol/threshold development as approved | No contamination with held-out; protocol defines permitted use | NOT_FROZEN |
+| Future held-out set | Confirmatory evaluation | Prospective freeze, access controls, source-group separation and authorization | NOT_ADMITTED; NOT_AUTHORIZED |
+
+No sample-size target is established by this register. Earlier feasibility targets must not be represented as approved sample sizes.
+
+## 11. Evidence artifact index
+
+Populate this index with immutable identifiers and links. Do not record an artifact as accepted until its content, provenance and review are verified.
+
+| Artifact class | Minimum metadata |
+|---|---|
+| Proposal and approval | Exact version, approval date/authority, file hash, section/page references |
+| SAP and protocol | Version, freeze date, owner, approval evidence, hash, amendments/deviations |
+| Annotation materials | Codebook version, annotator protocol, adjudication log, pseudonymous IDs, access controls |
+| Dataset | Dataset/version ID, licence, source, access authority, eligibility decision, transformation history, hash |
+| Benchmark case | Case ID, source-group ID, partition, condition, invariant registry version, ground-truth authority |
+| Execution | Immutable commit, environment/container digest, dependency lock, command, timestamps, stdout/stderr, exit code |
+| Measurement | Case-level input/output, schema version, calculation implementation, denominator and missing/unknown accounting |
+| Statistical report | SAP version, analysis code commit, input manifest, output hash, deviations and reviewer |
+| CI / software | PR, exact head SHA, workflow run URL, job result, test report, reviewer |
+| Manuscript | Chapter version, source commit/file hash, reviewer, corrections and closure decision |
+
+## 12. Chapter-specific acceptance checklists
+
+### Chapter 1 — Introduction
+- [ ] Approved proposal crosswalk signed/recorded.
+- [ ] RO1–RO3, RQ1–RQ3 and H1–H4 consistent across all controlling documents.
+- [ ] SF/SL endpoint decision reflected consistently.
+- [ ] B5/DLT and exploratory scope stated accurately.
+- [ ] Contribution statements bounded by literature and evidence.
+- [ ] All in-text citations and references verified.
+- [ ] Independent chapter review completed.
+
+### Chapter 2 — Literature Review
+- [ ] Literature archive inventoried and deduplicated.
+- [ ] Search strategy, sources, dates and screening decisions documented.
+- [ ] Inclusion/exclusion log and source-level eligibility retained.
+- [ ] DOI, author, title, year, venue and APA 7 metadata verified.
+- [ ] Critical synthesis compares methods, evidence and limitations.
+- [ ] Novelty boundary reconciled with prior art; no unsupported first/unique claims.
+- [ ] Gaps tied explicitly to objectives and RQs.
+- [ ] Independent review completed.
+
+### Chapter 3 — Research Methodology
+- [ ] Approved DSRM mapping reproduced exactly.
+- [ ] Research design and condition mapping reviewed.
+- [ ] SF/SL endpoint and all estimands resolved by authorised owner.
+- [ ] Annotation codebook, independent adjudication and GT authority approved.
+- [ ] Dataset eligibility, sampling and source grouping frozen.
+- [ ] Applicable ethics/privacy/licensing determinations recorded.
+- [ ] Statistical tests, thresholds, missingness, multiplicity and sample size approved.
+- [ ] SAP and protocol version frozen and hashed.
+- [ ] G1–G5 closure evidence indexed.
+- [ ] Explicit authorization recorded before applicable execution.
+
+### Chapter 4 — Framework Design and Implementation
+- [ ] Architecture and contracts trace to RQ1/RQ2.
+- [ ] Implementation versions and design decisions recorded.
+- [ ] Software tests and CI results tied to immutable commits.
+- [ ] Cryptographic claims limited to demonstrated end-to-end properties.
+- [ ] SCI-10/11/13 case-level data reconciled and recalculated.
+- [ ] Measurement-provenance chain complete.
+- [ ] Historical fixture results separated from confirmatory evidence.
+- [ ] Limitations and negative/inconclusive results reported.
+- [ ] Independent technical/research review completed.
+
+### Chapter 5 — Experimental Evaluation and Results
+- [ ] Confirmatory authorization and frozen protocol verified.
+- [ ] E1–E4 executed only under approved conditions.
+- [ ] Dataset/case flow, exclusions and deviations reported.
+- [ ] Complete case-level results and denominators preserved.
+- [ ] Descriptive and inferential outputs reproducible.
+- [ ] H1–H4 dispositions follow the frozen SAP.
+- [ ] Negative, null, failed, missing and inconclusive outcomes included.
+- [ ] Independent rerun/review completed as required.
+
+### Chapter 6 — Discussion, Conclusions and Recommendations
+- [ ] RQ1 answer directly tied to measured semantic results and limits.
+- [ ] RQ2 answer directly tied to cryptographic/provenance results and limits.
+- [ ] RQ3 answer directly tied to reproducibility evidence.
+- [ ] H1–H4 dispositions accurately stated; no hypothesis inferred from CI.
+- [ ] Contributions separated into demonstrated, designed and proposed.
+- [ ] Recommendations trace to actual findings.
+- [ ] Limitations, validity threats and generalisability bounded.
+- [ ] Future work distinguished from completed research.
+- [ ] Cross-chapter and citation audit completed.
+
+## 13. Formatting and submission control
+
+Formatting is a parallel production workstream, not evidence of research closure.
+
+- [ ] Confirm current institutional/Rushford formatting guide and submission checklist.
+- [ ] Confirm title page, declaration, abstract, acknowledgements and contents requirements.
+- [ ] Verify heading hierarchy, pagination, tables, figures and captions.
+- [ ] Verify APA 7 citations and reference list consistency.
+- [ ] Verify appendices, ethics/data statements and required supporting materials.
+- [ ] Run final document-wide consistency, spelling and accessibility checks.
+- [ ] Archive exact submission PDF and editable source with checksums.
+
+## 14. Register update protocol
+
+1. Update the register in the same PR that changes a material dissertation artifact, or in a dedicated documentation PR.
+2. Every status change must cite an immutable evidence artifact, commit, PR, approval record or reviewer decision.
+3. Record owner, date, prior status, new status, rationale and dependency.
+4. Never infer approval from silence, CI success, PR mergeability or a manuscript draft.
+5. Keep planned, executed, reproduced, independently reviewed and accepted states distinct.
+6. Preserve historical values; do not overwrite a prior result without an auditable correction note.
+7. Review the register at each DSRM review and before any chapter is declared frozen.
+8. Refresh GitHub PR/CI state before reporting repository status; this document's PR snapshot is a dated baseline, not a live feed.
+
+### Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-27 | Initial six-chapter, three-RQ/four-H, DSRM, experiment, evidence and approval control register. |
+
+## 15. Immediate critical path
+
+1. Obtain the approved proposal and approved SAP as controlling source documents; reconcile RQ/objective/hypothesis architecture and SF/SL.
+2. Confirm B5/DLT and six-chapter scope with the authorised academic/research owner.
+3. Complete Chapters 1–2 source/reference and novelty audit.
+4. Close Chapter 3 protocol, dataset, annotation, statistical and applicable approval dependencies; record G1–G5 evidence and authorization.
+5. Recalculate historical SCI-10/11/13 from original case-level source data and reconcile measurement provenance for Chapter 4.
+6. Only after formal authorization, execute E1–E4 and prepare Chapter 5.
+7. Complete Chapter 6 from the actual evidence-backed outcomes.
+8. Run the final six-chapter, reference, formatting and submission audit.
+
+**Current controlling conclusion:** software implementation is advancing, historical fixture evidence is bounded and partially reproduced, but confirmatory research is not ready or authorized on the evidence currently indexed. Dissertation completion must be measured against this register's manuscript, evidence, methodology, approval, repository and chapter-closure dimensions independently.
