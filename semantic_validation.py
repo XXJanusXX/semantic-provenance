@@ -64,6 +64,8 @@ def validate_semantic_record(record: Mapping[str, Any]) -> ValidationReport:
 
     collections: dict[str, list[Mapping[str, Any]]] = {}
     ids: dict[str, set[str]] = {}
+    # IDs share one record-wide namespace across all semantic collections.
+    seen_ids: dict[str, str] = {}
     for name in _COLLECTIONS:
         values = record.get(name)
         if not isinstance(values, list):
@@ -83,8 +85,16 @@ def validate_semantic_record(record: Mapping[str, Any]) -> ValidationReport:
             if not isinstance(identifier, str) or not identifier.strip():
                 issues.append(ValidationIssue("IDENTIFIER", f"{path}.id", "id must be non-empty"))
                 continue
-            if identifier in seen:
-                issues.append(ValidationIssue("DUPLICATE_ID", f"{path}.id", f"duplicate {name} ID: {identifier}"))
+            if identifier in seen_ids:
+                issues.append(
+                    ValidationIssue(
+                        "DUPLICATE_ID",
+                        f"{path}.id",
+                        f"duplicate ID {identifier!r}; first declared at {seen_ids[identifier]}",
+                    )
+                )
+            else:
+                seen_ids[identifier] = f"{path}.id"
             seen.add(identifier)
         ids[name] = seen
 
