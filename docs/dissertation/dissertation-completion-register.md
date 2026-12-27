@@ -41,7 +41,7 @@ The exact endpoint operationalisations, estimands, eligibility rules, thresholds
 | Decision | Current register status | Required closure evidence |
 |---|---|---|
 | Three RQs / four hypotheses | PUBLIC_STRUCTURE_DEFINED; proposal crosswalk pending | Approved proposal mapped line-by-line to RO1–RO3, RQ1–RQ3 and H1–H4, with superseded formulations identified |
-| SF versus SL primary endpoint | OPEN_BLOCKER | Signed/approved decision by the authorised research/SAP owner, consistent across proposal, Chapters 1–3, SAP, code and analysis plan |
+| SF versus SL primary endpoint | PROPOSAL_RESOLVED_AS_SF; SAP_RECONCILIATION_OPEN | Verify the exact approved SAP matches proposal H1=SF, then reconcile denominator, outcome handling, estimand and analysis across Chapters 1–3, code and plan |
 | B5 / DLT | EXPLORATORY_OR_DEFERRED; not a confirmatory hypothesis | Explicit scope decision in approved architecture; any future confirmatory inclusion requires formal protocol revision |
 | Chapter structure | SIX_CHAPTER_WORKING_STRUCTURE | Verify against current institutional/Rushford requirements and approved proposal |
 | Contribution claims | BOUNDED_WORKING_POSITION | Claim-to-evidence matrix; remove universal/first/unique claims not established by reviewed literature and empirical evidence |
@@ -351,7 +351,7 @@ Formatting is a parallel production workstream, not evidence of research closure
 7. Complete Chapter 6 from the actual evidence-backed outcomes.
 8. Run the final six-chapter, reference, formatting and submission audit.
 
-**Current controlling conclusion:** software implementation and synthetic execution tooling are advancing; historical fixture evidence remains bounded and partly reconciled; reference-label authority is under documentation revision; confirmatory research is not ready or authorized on the evidence currently indexed. Dissertation completion must be measured against this register's manuscript, evidence, methodology, approval, repository and chapter-closure dimensions independently.
+**Current controlling conclusion:** the reviewed proposal fixes H1's primary endpoint as SF and requires independent ground truth for H3; software implementation and synthetic execution tooling are advancing; historical fixture evidence remains bounded and partly reconciled; the approved SAP and H3 independent-validation process remain unresolved; confirmatory research is not ready or authorized on the evidence currently indexed. Dissertation completion must be measured against this register's manuscript, evidence, methodology, approval, repository and chapter-closure dimensions independently.
 
 
 ## 16. Architecture reconciliation audit — 2026-12-27
@@ -364,16 +364,16 @@ The controlling approved proposal and a frozen/approved SAP, including their exa
 
 ### 16.2 SF versus SL
 
-The prior proposal review records that Appendix E names semantic fidelity (SF) as the primary endpoint, while the historical controlled SAP text names semantic loss (SL). The SAP has not been established as frozen or institutionally approved. This is a documented source inconsistency, not a decision that can be resolved by editing the repository.
+The reviewed proposal explicitly designates Semantic Fidelity (SF) as the H1 primary endpoint and sole primary inferential comparison (pp. 9–10). The proposal-level choice is therefore **RESOLVED AS SF**. The earlier concern arose from historical SAP text that used Semantic Loss (SL); the exact controlling SAP and its approval/freeze record still require verification.
 
 For the current working architecture:
 - H1 remains the sole primary hypothesis.
-- The public repository describes H1 in terms of semantic fidelity.
-- SF and SL are complementary only under a fixed, fully specified denominator and outcome treatment; `SL = 1 - SF` must not be assumed to resolve differences in missing, unknown, introduced, not-applicable or indeterminate outcomes.
-- No code, chapter or register should silently select, redefine or switch the confirmatory endpoint.
-- The endpoint remains **OPEN — AUTHORISED SAP OWNER DECISION REQUIRED**.
+- SF is the proposal-defined primary endpoint.
+- SF and SL may be complementary only under a fixed, fully specified denominator and outcome treatment; `SL = 1 - SF` must not be assumed to resolve differences in missing, unknown, introduced, not-applicable or indeterminate outcomes.
+- No code, chapter or register should silently redefine the endpoint or denominator.
+- The remaining blocker is **SAP RECONCILIATION AND APPROVAL VERIFICATION**, not an unresolved proposal choice.
 
-Required evidence: exact proposal version and approval record; exact SAP version and approval/freeze record; a signed decision identifying the primary estimand, denominator, treatment of all statuses, comparison direction, analysis method and any multiplicity/missingness rules. Then reconcile every dependent chapter, experiment manifest, metric implementation and analysis script.
+Required evidence: exact SAP version and approval/freeze record; confirmation that it matches H1=SF; a signed specification of the primary estimand, denominator, treatment of all statuses, comparison direction, analysis method and multiplicity/missingness rules. Then reconcile every dependent chapter, experiment manifest, metric implementation and analysis script.
 
 ### 16.3 B5 / DLT
 
