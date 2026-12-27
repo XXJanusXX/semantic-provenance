@@ -122,3 +122,13 @@ def test_contextual_applicability_fails_closed_without_context():
     )
     assert unknown.status is ApplicabilityStatus.UNKNOWN
     assert not_applicable.status is ApplicabilityStatus.NOT_APPLICABLE
+
+
+def test_duplicate_identifiers_fail_across_semantic_collections():
+    record = _record()
+    record["relations"][0]["id"] = record["entities"][0]["id"]
+    report = validate_semantic_record(record)
+    duplicates = [issue for issue in report.errors if issue.code == "DUPLICATE_ID"]
+    assert len(duplicates) == 1
+    assert duplicates[0].path == "$.relations[0].id"
+    assert "$.entities[0].id" in duplicates[0].message
