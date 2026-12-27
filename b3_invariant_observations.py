@@ -151,19 +151,19 @@ def evaluate_b3_invariants(
                 rationale=applicability.rationale,
                 evidence_ref=evidence_ref,
             )
+        elif not source.present and target.present:
+            observation = InvariantObservation(
+                identifier, InvariantStatus.INTRODUCED,
+                target_value=target.value,
+                rationale="Declared semantic path is present only in the target.",
+                evidence_ref=evidence_ref,
+            )
         elif applicability.status is ApplicabilityStatus.NOT_APPLICABLE:
             observation = InvariantObservation(
                 identifier, InvariantStatus.NOT_APPLICABLE,
                 source_value=source.value if source.present else None,
                 target_value=target.value if target.present else None,
                 rationale=applicability.rationale,
-                evidence_ref=evidence_ref,
-            )
-        elif not source.present and target.present:
-            observation = InvariantObservation(
-                identifier, InvariantStatus.INTRODUCED,
-                target_value=target.value,
-                rationale="Declared semantic path is present only in the target.",
                 evidence_ref=evidence_ref,
             )
         elif source.present and not target.present:
