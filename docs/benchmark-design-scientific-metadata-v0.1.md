@@ -55,11 +55,11 @@ Each case must record its generator version, seed, source template (if any), tra
 
 ### Layer B — Dravidian-language parallel benchmark candidate (IN22)
 
-Subject to institutional and dataset-admission review, use the AI4Bharat IN22-Gen and IN22-Conv evaluation resources as the primary multilingual/Dravidian-language candidate. Their dataset cards describe 22-language aligned evaluation sets and identify Tamil (`tam_Taml`), Telugu (`tel_Telu`), Kannada (`kan_Knda`) and Malayalam (`mal_Mlym`) configurations.
+Use the AI4Bharat IN22-Gen and IN22-Conv evaluation resources as the primary multilingual/Dravidian-language candidate after verifying the provider licence, access conditions, exact revision and data-handling requirements. Do not presume institutional ethics review is mandatory for a public, licensed dataset when no human participants or restricted personal data are involved; document the applicability decision where institutional rules require it. Their dataset cards describe 22-language aligned evaluation sets and identify Tamil (`tam_Taml`), Telugu (`tel_Telu`), Kannada (`kan_Knda`) and Malayalam (`mal_Mlym`) configurations.
 
 - IN22-Gen contains 1,024 aligned sentences across 22 languages and 506 directions, covering multiple domains from Wikipedia and web sources.
 - IN22-Conv contains 1,503 conversational sentences across 22 languages and 506 directions, with conversation/document, sentence-order, speaker and turn metadata.
-- The dataset cards state CC-BY-4.0. Hugging Face access requires acceptance of the access conditions and sharing account information. This is a candidate source-level assessment only; obtain institutional determination and review the exact access terms before downloading.
+- The dataset cards state CC-BY-4.0. Hugging Face access requires acceptance of the access conditions and sharing account information. Review and retain the exact access terms, licence evidence, attribution requirements and selected revision before acquisition. Any institutional ethics/privacy review is conditional on applicable institutional rules and the actual data use; it is not presumed solely because the dataset is multilingual.
 - Use only approved language configurations and pin the exact dataset revision, source files and digests. Do not assume the full 22-language set is required for the dissertation.
 - IN22 is a translation benchmark, not ground truth for LENS semantic invariants. The principal researcher may perform the initial case-by-invariant assessment under the approved codebook using source/target evidence, while blinded to detector predictions, condition identity and outcome metrics. These source-derived researcher-assessed labels are not independent ground truth and cannot alone satisfy H3. This is not inter-rater adjudication or external validation.
 - Keep all aligned language variants of the same source sentence in one partition. For IN22-Conv, group by `doc_id` so every turn from one conversation remains in a single partition.
@@ -69,7 +69,7 @@ Official source records: [IN22-Gen dataset card](https://huggingface.co/datasets
 
 ### Layer C — OpenAlex-derived scholarly metadata
 
-Subject to admission review, use a bounded sample of standard OpenAlex Works API records as source templates. Construct controlled transformations over selected metadata fields and relationships. Preserve a link to the source work ID and exact acquisition record.
+After verifying current API terms, selected fields, source provenance and privacy applicability, use a bounded sample of standard OpenAlex Works API records as source templates. Construct controlled transformations over selected metadata fields and relationships. Preserve a link to the source work ID and exact acquisition record.
 
 The real-world layer is therefore a **source-grounded transformation benchmark**, not a claim that provider metadata is complete, error-free or authoritative ground truth about the underlying research.
 
@@ -198,10 +198,10 @@ The final SAP must be completed only after:
 
 No hypothesis testing or pilot/confirmatory execution is authorized by this draft.
 
-## 11. Admission and release gates
+## 11. Source eligibility and release checks
 
 A benchmark release requires:
-1. verified source license and institutional eligibility review;
+1. verified source licence, access conditions, attribution and documented applicability of any institutional privacy/ethics requirements;
 2. acquisition manifest and immutable source-response digests;
 3. approved schema and codebook;
 4. frozen sole-researcher reference-label ledger, source evidence, synthetic-oracle manifest and append-only correction history;
