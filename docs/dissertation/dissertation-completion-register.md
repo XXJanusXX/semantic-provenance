@@ -323,3 +323,52 @@ Formatting is a parallel production workstream, not evidence of research closure
 8. Run the final six-chapter, reference, formatting and submission audit.
 
 **Current controlling conclusion:** software implementation is advancing, historical fixture evidence is bounded and partially reproduced, but confirmatory research is not ready or authorized on the evidence currently indexed. Dissertation completion must be measured against this register's manuscript, evidence, methodology, approval, repository and chapter-closure dimensions independently.
+
+
+## 16. Architecture reconciliation audit — 2026-12-27
+
+### 16.1 Source availability and authority
+
+The public repository currently contains the three-question/four-hypothesis architecture in its research objectives, questions, hypotheses, contribution and boundary documents. These are coherent public research descriptions, but their presence in `main` does not itself establish that they are the formally approved proposal or an institutionally approved SAP.
+
+The controlling approved proposal and a frozen/approved SAP, including their exact version identifiers and approval records, were not available in the repository source tree during this audit. Prior dissertation-work records identify a November 2026 proposal draft/review with three RQs and four hypotheses, but no exact approved version, approval authority or signed approval record has been established. Accordingly, the proposal crosswalk remains **NOT VERIFIED AS FORMALLY APPROVED**.
+
+### 16.2 SF versus SL
+
+The prior proposal review records that Appendix E names semantic fidelity (SF) as the primary endpoint, while the historical controlled SAP text names semantic loss (SL). The SAP has not been established as frozen or institutionally approved. This is a documented source inconsistency, not a decision that can be resolved by editing the repository.
+
+For the current working architecture:
+- H1 remains the sole primary hypothesis.
+- The public repository describes H1 in terms of semantic fidelity.
+- SF and SL are complementary only under a fixed, fully specified denominator and outcome treatment; `SL = 1 - SF` must not be assumed to resolve differences in missing, unknown, introduced, not-applicable or indeterminate outcomes.
+- No code, chapter or register should silently select, redefine or switch the confirmatory endpoint.
+- The endpoint remains **OPEN — AUTHORISED SAP OWNER DECISION REQUIRED**.
+
+Required evidence: exact proposal version and approval record; exact SAP version and approval/freeze record; a signed decision identifying the primary estimand, denominator, treatment of all statuses, comparison direction, analysis method and any multiplicity/missingness rules. Then reconcile every dependent chapter, experiment manifest, metric implementation and analysis script.
+
+### 16.3 B5 / DLT
+
+The public research-questions document explicitly places distributed-ledger anchoring among supporting or exploratory investigations unless the protocol is formally revised. Earlier proposal material describes B5 as LENS plus DLT and Appendix E as exploratory, while older gate/SAP records have deferred or incompletely specified B5.
+
+Therefore, this register retains B5/DLT as **EXPLORATORY / DEFERRED FROM CONFIRMATORY H1–H4** pending an authoritative approved scope decision. It is not added as a hypothesis or confirmatory experiment. Any change to confirmatory status requires formal proposal/protocol/SAP amendment and approval before execution.
+
+### 16.4 DSRM gate definitions
+
+The repository does not contain the controlling approved proposal's exact DSRM G1–G6 (or any extended G1–G8) definitions and acceptance evidence. Prior notes confirm the safeguard that G6/confirmatory execution cannot proceed until the prerequisite gates are closed and explicit written authorization is recorded; they do not supply the approved verbatim gate definitions or closure records.
+
+The register therefore preserves the gate labels as tracking placeholders only. Do not invent gate meanings, infer closure from implementation, or authorize G6. Import the exact definitions and evidence requirements from the approved controlling document when it is indexed.
+
+### 16.5 Integration topology
+
+The current public architecture policy describes stacked RQ1→RQ2→RQ3 dependencies. WP1–WP5 implementation PRs were instead opened against `main`. This is a repository process inconsistency. PR #56 records it as a blocker; it does not change the policy. Before integration, the repository owner/research lead must approve one topology and document how dependent contracts and PR diffs will be reconciled.
+
+### 16.6 PR #56 validation update
+
+- PR #56 exact head: `0a9d25c830d135f618a58e3b336084498c325443`.
+- Pull-request workflow run #52108005652 completed successfully.
+- Push-event workflow lookup returned no run for that exact head; the successful pull-request workflow is the CI evidence recorded here.
+- PR remains open, draft and unmerged; independent review is pending.
+
+### 16.7 Architecture closure decision
+
+**WP1 is not closed.** The public architecture is internally coherent at the 3RQ/4H level, but formal proposal approval, SF/SL SAP resolution, exact DSRM gate definitions and B5/DLT approval status are not evidenced by the authoritative documents currently indexed. The next controlling action is to obtain and index the exact approved proposal and SAP with their approval records, then produce a signed crosswalk and decision log. Until then, maintain the current public architecture as a working baseline only and preserve all execution safeguards.
