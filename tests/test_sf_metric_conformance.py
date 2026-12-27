@@ -35,6 +35,7 @@ def test_sf_matches_metric_spec_equal_weight_determinate_invariants():
     assert report.unknown == 1
     assert report.not_applicable == 1
     assert report.metric_unknown == 2
+    assert report.metric_unknown == 2
     assert report.introduced == 1
     assert report.semantic_fidelity == pytest.approx(0.5)
     assert report.semantic_loss == pytest.approx(0.5)
@@ -53,6 +54,7 @@ def test_non_determinate_only_case_has_undefined_sf_and_sl(status):
 
     assert report.semantic_fidelity is None
     assert report.semantic_loss is None
+    assert report.metric_unknown == 1
 
 
 def test_criticality_does_not_change_primary_equal_weight_metric():
