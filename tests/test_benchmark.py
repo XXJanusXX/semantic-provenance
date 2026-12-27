@@ -97,6 +97,11 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     assert verify_dataset_manifest([first, second], left, _source_register())
     modified = replace(first, source_record={"quantity": 99})
     assert not verify_dataset_manifest([modified, second], left, _source_register())
+
+    unsupported_version = replace(left, schema_version="0.2.0")
+    assert not verify_dataset_manifest(
+        [first, second], unsupported_version, _source_register()
+    )
     changed_register = _source_register()
     changed_register["sources"][-1]["title"] = "Changed synthetic source metadata"
     assert not verify_dataset_manifest([first, second], left, changed_register)
