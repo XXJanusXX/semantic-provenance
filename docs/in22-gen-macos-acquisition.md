@@ -1,0 +1,90 @@
+# IN22-Gen local acquisition on macOS
+
+This procedure downloads AI4Bharat/IN22-Gen to your Mac, pins the exact Hugging Face dataset commit, stores an untouched local copy, and creates a SHA-256 acquisition manifest. It does **not** commit dataset files to Git.
+
+## 1. Prerequisites
+
+From the repository root:
+
+```bash
+python3 --version
+```
+
+Python 3.11 or newer is required. Create or activate the repository virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+Install the project and its research acquisition dependencies:
+
+```bash
+pip install -e ".[research]"
+```
+
+Authenticate with Hugging Face:
+
+```bash
+hf auth login
+hf auth whoami
+```
+
+Before authenticating, open https://huggingface.co/datasets/ai4bharat/IN22-Gen in your browser, sign in, review the current gated-access terms, and accept them only if you agree. The CLI cannot accept terms on your behalf.
+
+## 2. Run acquisition
+
+From the repository root:
+
+```bash
+python scripts/acquire_in22_gen.py
+```
+
+The script resolves the current dataset HEAD to an exact commit SHA, loads that exact revision, saves the dataset under:
+
+```text
+data/external/in22_gen/
+├── acquisition-manifest.json
+└── dataset/
+    └── ... Hugging Face save_to_disk files ...
+```
+
+The manifest records the resolved revision, retrieval timestamp, split names, row counts, feature names/types, dataset fingerprints, and SHA-256/size for every saved dataset file.
+
+To retain a second acquisition separately, choose a new output directory:
+
+```bash
+python scripts/acquire_in22_gen.py --output data/external/in22_gen_reacquisition_YYYYMMDD
+```
+
+Do not overwrite an existing acquisition. Preserve it as evidence.
+
+## 3. Inspect the result
+
+```python
+import json
+from pathlib import Path
+from datasets import load_from_disk
+
+root = Path("data/external/in22_gen")
+manifest = json.loads((root / "acquisition-manifest.json").read_text())
+print("Revision:", manifest["resolved_revision"])
+print("Splits:", manifest["splits"])
+
+ds = load_from_disk(str(root / "dataset"))
+print(ds)
+for split_name, split in ds.items():
+    print(split_name, len(split), split.features)
+    print(split[0])
+```
+
+Share the terminal output and `acquisition-manifest.json` with the research workflow. Do not upload the licensed dataset payload to GitHub. The manifest may be committed after review if it contains no credentials, personal data, or provider-restricted metadata.
+
+## 4. Important research controls
+
+- Acquisition is not dataset admission. The admission record remains pending until rights/access, exact revision, file inventory, integrity, schema, alignment, duplicate, missingness, partition-leakage and research-scope checks are completed.
+- Do not treat translations as semantic-fidelity gold labels automatically.
+- Keep all aligned variants and transformed versions of a source sentence in the same partition.
+- The principal researcher performs the initial reference assessment and analysis. The supervisor-led two-annotator/third-person-adjudication review is a separate post-analysis stage before the dissertation conclusion.
+- Never commit raw dataset files, Hugging Face tokens, local cache files or credentials.
