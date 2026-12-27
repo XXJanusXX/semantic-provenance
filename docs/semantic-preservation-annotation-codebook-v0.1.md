@@ -57,7 +57,7 @@ This study uses the principal researcher as the sole assessor. A second-annotato
 
 ## 5.2 Source-derived and real-world cases
 
-The sole researcher applies the frozen codebook to the named source and transformed evidence. The decision record identifies the source authority and its limits, cites the relevant evidence, states the rationale and records uncertainty. Use UNKNOWN when the permitted evidence cannot support a determinate decision. The resulting label is a researcher-assigned, source-supported reference label, not an independently adjudicated or inter-rater label.
+The principal researcher applies the frozen codebook to the named source and transformed evidence. The decision record identifies the source authority and its limits, cites the relevant evidence, states the rationale and records uncertainty. Use UNKNOWN when the permitted evidence cannot support a determinate decision. The resulting label is a researcher-assigned, source-supported reference label, not an independently adjudicated or inter-rater label.
 
 ## 5.3 Optional external audit
 
@@ -65,14 +65,14 @@ An optional external audit may inspect the frozen ledger and reproduce selected 
 
 ## 6. Intra-rater consistency, exclusions and deviations
 
-Do not delete difficult cases after seeing labels. Record any case that cannot be annotated, any protocol deviation, and the reason. Apply only predeclared exclusion rules. Preserve an immutable record of the original inventory and all adjudication changes.
+Do not delete difficult cases after seeing labels. Record any case that cannot be annotated, any protocol deviation, and the reason. Apply only predeclared exclusion rules. Preserve an immutable record of the original inventory and all reference-label corrections.
 
 ## 7. Approval checklist
 
 Before use, approve:
 - invariant definitions and applicability rules;
 - label definitions and edge-case examples;
-- annotation unit and context available to annotators;
+- annotation unit and context available to the sole researcher;
 - sole-assessor role, domain familiarity and conflict/positionality statement;
 - blinding and outcome-separation procedure;
 - source-authority and UNKNOWN handling rules;
