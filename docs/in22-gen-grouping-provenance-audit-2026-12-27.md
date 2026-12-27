@@ -134,3 +134,24 @@ AI4Bharat, *IN22-Gen dataset card*, Hugging Face. The card defines the context a
 https://huggingface.co/datasets/ai4bharat/IN22-Gen
 
 The card cites Gala et al. (2023), *IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages*, Transactions on Machine Learning Research, and links the preprint (arXiv:2305.16307). Review Appendix E before finalizing claims about reference construction and quality control.
+
+
+## 11. Review of the cited paper (Gala et al., 2023)
+
+The cited paper, *IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages*, was reviewed, including Sections 3.2.1–3.2.3 and Appendix E.1.
+
+The paper clarifies several points material to this audit:
+
+- IN22-Gen comprises two 512-sentence subsets: IN22-Wiki and IN22-Web.
+- The Web Sources subset was mainly sourced from PDFs and sources not accessible or crawlable on the web. This was intended to reduce the likelihood that the sentences were already present in mined data. This explains why a web article URL is not provided in the dataset schema; blank web URLs are expected.
+- For Wikipedia, candidate sentences were selected from article pages and given a three-sentence context block. One sentence was translated; the other sentences provided disambiguating context. The paper explicitly notes that not all sentences in the context block were translated.
+- For Web Sources, Government of India websites and digital libraries were used, with a similar candidate-selection procedure. The paper says PDFs were used to identify sentences likely absent from public crawls.
+- The paper describes the IN22 benchmark as a manually created n-way parallel test set. Its translation workflow included source verification, translation, and review by experienced translators. For the test-set workflow, machine-translation outputs were disabled in Shoonya; a comparison procedure against widely available MT systems was used to detect suspicious overlap, with reassignment to a new annotator where indicated.
+- The published workflow provides evidence that the language references were intentionally human-produced and quality-controlled. It does not establish that every individual row in the acquired snapshot is error-free, as demonstrated by the Tamil alignment anomaly flagged above.
+
+**Research consequence:** the 512 missing web URLs are not a defect. The lack of an exposed document identifier for those web/PDF sources remains a genuine limitation for document-level leakage control. The three-sentence context window is not a document key and the paper explains why only one sentence from each context block is translated. Therefore, identical context windows should be treated as a candidate overlap signal requiring review, not as proof of document identity.
+
+The paper's quality-control description strengthens the provenance of the translation references as human-produced benchmark translations. It does not convert those translations into independent ground truth for LENS Semantic Fidelity: they are references for translation quality, whereas LENS evaluates semantic preservation under its own defined transformations and invariants. Any use as an RQ1 reference standard must be justified in the frozen protocol, with the row-level anomaly retained and handled transparently.
+
+Primary paper source: Gala et al. (2023), *Transactions on Machine Learning Research*, arXiv:2305.16307, Sections 3.2.1–3.2.3 and Appendix E.1:
+https://arxiv.org/abs/2305.16307
