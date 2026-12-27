@@ -24,12 +24,14 @@ Install the project and its research acquisition dependencies:
 pip install -e ".[research]"
 ```
 
-Authenticate with Hugging Face:
+Authenticate with a CLI supported by the declared `huggingface_hub>=0.26` floor:
 
 ```bash
-hf auth login
-hf auth whoami
+huggingface-cli login
+huggingface-cli whoami
 ```
+
+The `hf auth` command family is available in newer Hugging Face Hub releases, but is not assumed by this setup because the minimum supported release is 0.26.x.
 
 Before authenticating, open https://huggingface.co/datasets/ai4bharat/IN22-Gen in your browser, sign in, review the current gated-access terms, and accept them only if you agree. The CLI cannot accept terms on your behalf.
 
@@ -41,16 +43,18 @@ From the repository root:
 python scripts/acquire_in22_gen.py
 ```
 
-The script resolves the current dataset HEAD to an exact commit SHA, loads that exact revision, saves the dataset under:
+The script resolves the current dataset HEAD to an exact commit SHA, downloads the provider repository snapshot at that revision, loads the same revision as a `datasets` object, and stores both separately:
 
 ```text
 data/external/in22_gen/
 ├── acquisition-manifest.json
+├── provider_snapshot/
+│   └── ... original pinned provider repository files ...
 └── dataset/
-    └── ... Hugging Face save_to_disk files ...
+    └── ... Hugging Face save_to_disk representation ...
 ```
 
-The manifest records the resolved revision, retrieval timestamp, split names, row counts, feature names/types, dataset fingerprints, and SHA-256/size for every saved dataset file.
+The manifest records distinct SHA-256/size inventories for the provider snapshot and decoded dataset, as well as the resolved revision, retrieval timestamp, split names, row counts, feature names/types, and dataset fingerprints. The provider snapshot and decoded dataset are separate representations; do not treat one inventory as a substitute for the other.
 
 To retain a second acquisition separately, choose a new output directory:
 
@@ -79,7 +83,7 @@ for split_name, split in ds.items():
     print(split[0])
 ```
 
-Share the terminal output and `acquisition-manifest.json` with the research workflow. Do not upload the licensed dataset payload to GitHub. The manifest may be committed after review if it contains no credentials, personal data, or provider-restricted metadata.
+Share the terminal output and `acquisition-manifest.json` with the research workflow. The script stages downloads in a temporary sibling directory and only promotes the completed acquisition to the requested output path; access or download failures before promotion do not leave an empty default output directory. Inspect any retained staging directory after an interrupted process. Do not upload the licensed dataset payload to GitHub. The manifest may be committed after review if it contains no credentials, personal data, or provider-restricted metadata.
 
 ## 4. Important research controls
 
