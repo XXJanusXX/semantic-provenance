@@ -16,7 +16,7 @@ dependencies = ["cryptography>=42.0"]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "jsonschema>=4.23"]
 
 [tool.setuptools]
-py-modules = ["semantic_provenance", "semantic_extraction", "semantic_provenance_crypto", "benchmark_contract"]
+py-modules = ["semantic_provenance", "semantic_extraction", "semantic_reconciliation", "semantic_provenance_crypto", "benchmark_contract"]
 
 [tool.setuptools.packages.find]
 include = ["semantic_provenance*"]
