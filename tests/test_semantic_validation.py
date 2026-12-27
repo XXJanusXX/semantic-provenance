@@ -1,5 +1,6 @@
-from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
 import pytest
+
+from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
 
 from semantic_paths import (
     SemanticPathError,
