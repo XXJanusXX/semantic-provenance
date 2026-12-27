@@ -102,7 +102,8 @@ def test_b3_model_pipeline_runs_registered_synthetic_fixture_with_bound_evidence
     assert evidence["registry"]["status"] == "STRUCTURE_VALIDATED_ONLY"
     assert evidence["execution_authorized"] is False
     assert evidence["confirmatory"] is False
-    assert evidence["invariant_evaluation_performed"] is False
+    assert evidence["invariant_evaluation_performed"] is True
+    assert evidence["invariant_evaluation"]["confirmatory"] is False
     assert result.model_condition_fields["model_digest"] == "a" * 64
 
 
