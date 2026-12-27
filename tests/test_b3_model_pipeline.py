@@ -105,6 +105,11 @@ def test_b3_model_pipeline_runs_registered_synthetic_fixture_with_bound_evidence
     assert evidence["invariant_evaluation_performed"] is True
     assert evidence["invariant_evaluation"]["confirmatory"] is False
     assert result.model_condition_fields["model_digest"] == "a" * 64
+    invariant_evaluation = evidence["invariant_evaluation"]
+    assert invariant_evaluation["evaluation"]["total"] == 1
+    assert invariant_evaluation["evaluation"]["passed"] == 1
+    assert invariant_evaluation["evaluation"]["failed"] == 0
+    assert invariant_evaluation["registry"]["approved"] is False
 
 
 def test_b3_model_pipeline_rejects_unregistered_fixture_before_model_call():
