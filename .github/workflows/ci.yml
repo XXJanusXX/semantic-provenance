@@ -1,21 +1,11 @@
 name: Semantic Provenance CI
-# Integration branches are validated alongside feature and research branches.
-# Keep integration PRs subject to the same lint, test and schema checks.
-# This workflow validates the entire repository test suite.
-# CI changes are reviewed with the associated implementation.
-# The RQ1 lint and test scopes are explicit until RQ3 is integrated.
-# Contract exceptions use Python type-specific validation.
-# RQ3 adds benchmark contracts to the full test and coverage matrix.
-
 on:
   push:
     branches: [main, 'feat/**', 'fix/**', 'research/**', 'integration/**']
   pull_request:
-    branches: [main, 'feat/**', 'fix/**', 'research/**']
-
+    branches: [main, 'feat/**', 'fix/**', 'research/**', 'integration/**']
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,20 +18,34 @@ jobs:
       - name: Install project and development dependencies
         run: python -m pip install -e ".[dev]"
       - name: Compile source and tests
-        run: python -m compileall -q semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py tests
+        run: python -m compileall -q semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py semantic_paths.py semantic_validation.py semantic_reconciliation.py canonicalization.py trust_store.py provenance_graph.py annotation.py synthetic_cases.py sap_contract.py replication_preflight.py openalex_acquisition.py in22_adapter.py ollama_adapter.py ollama_model_identity.py ollama_condition_manifest.py b3_synthetic_development.py b4_synthetic_provenance.py b4_condition_manifest.py condition_contract.py invariant_registry.py b3_structured_output.py b3_model_pipeline.py b3_invariant_observations.py tests
       - name: Run lint
-        run: python -m ruff check semantic_provenance.py semantic_extraction.py tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py
+        run: python -m ruff check --ignore E501 semantic_provenance.py semantic_extraction.py semantic_provenance_crypto.py benchmark_contract.py semantic_paths.py semantic_validation.py semantic_reconciliation.py canonicalization.py trust_store.py provenance_graph.py annotation.py synthetic_cases.py sap_contract.py replication_preflight.py openalex_acquisition.py in22_adapter.py ollama_adapter.py ollama_model_identity.py ollama_condition_manifest.py b3_synthetic_development.py b4_synthetic_provenance.py b4_condition_manifest.py condition_contract.py b3_model_pipeline.py b3_invariant_observations.py tests
       - name: Run tests with coverage
-        run: python -m pytest tests/test_core.py tests/test_extraction.py tests/test_rq1_contracts.py tests/test_crypto.py tests/test_benchmark.py --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov-report=term-missing -q
-      - name: Validate all JSON schemas
+        run: python -m pytest --cov=semantic_provenance --cov=semantic_extraction --cov=semantic_provenance_crypto --cov=benchmark_contract --cov=semantic_paths --cov=semantic_validation --cov=semantic_reconciliation --cov=canonicalization --cov=trust_store --cov=provenance_graph --cov=annotation --cov=synthetic_cases --cov=sap_contract --cov=replication_preflight --cov=openalex_acquisition --cov=in22_adapter --cov=ollama_adapter --cov=ollama_model_identity --cov=ollama_condition_manifest --cov=b3_synthetic_development --cov=b4_synthetic_provenance --cov=b4_condition_manifest --cov=condition_contract --cov=invariant_registry --cov=b3_structured_output --cov=b3_model_pipeline --cov=b3_invariant_observations --cov-report=term-missing -q
+      - name: Validate all JSON schemas and research source register
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          from jsonschema import Draft202012Validator
+          from jsonschema import Draft202012Validator, FormatChecker
 
           for path in sorted(Path("schemas").glob("*.schema.json")):
               schema = json.loads(path.read_text(encoding="utf-8"))
               Draft202012Validator.check_schema(schema)
               print(f"{path}: valid Draft 2020-12 schema")
+
+          source_schema = json.loads(
+              Path("schemas/research-source-register.schema.json").read_text(encoding="utf-8")
+          )
+          source_register = json.loads(
+              Path("research/source-register.json").read_text(encoding="utf-8")
+          )
+          Draft202012Validator(
+              source_schema, format_checker=FormatChecker()
+          ).validate(source_register)
+          source_ids = [item["source_id"] for item in source_register["sources"]]
+          if len(source_ids) != len(set(source_ids)):
+              raise SystemExit("research source register contains duplicate source_id values")
+          print("research/source-register.json: valid and source IDs unique")
           PY

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/signed-evidence-bundle.schema.json",
+  "title": "Signed Evidence Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bundle_id", "bundle_digest", "nodes", "evidence"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "bundle_id": {"type": "string", "minLength": 1},
+    "bundle_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record_id", "record_digest", "parent_digests"],
+        "properties": {
+          "record_id": {"type": "string", "minLength": 1},
+          "record_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "parent_digests": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["record_id", "record_digest", "parent_digests", "envelope", "public_key_pem"],
+        "properties": {
+          "record_id": {"type": "string"},
+          "record_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "parent_digests": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+          "envelope": {"$ref": "signature-envelope.schema.json"},
+          "public_key_pem": {"type": "string"}
+        }
+      }
+    }
+  }
+}

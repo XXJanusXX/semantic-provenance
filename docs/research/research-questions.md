@@ -4,7 +4,7 @@ The public research programme is organised around three research questions align
 
 ## RQ1 — Semantic preservation
 
-**To what extent can structured semantic-preservation measures detect and quantify the preservation or loss of task-relevant semantic information across AI-driven transformations?**
+**To what extent do the structured measures of semantic preservation capture the preservation or loss of task-related semantics across different types of AI-driven transformations?**
 
 RQ1 examines whether explicit semantic structures and invariant-level evaluation can identify preservation and loss involving entities, relations, constraints, negation, temporal information, quantification, modality, policy, events, quantities and units.
 
@@ -12,7 +12,7 @@ The question concerns measurable performance under specified conditions. It does
 
 ## RQ2 — Cryptographic provenance and integrity
 
-**To what extent can canonicalization, content addressing, digital signatures and provenance verification provide reproducible evidence of integrity and traceability across semantic transformation workflows?**
+**To what extent do canonicalization, content addressing, and digital signatures enable the verification of semantic transformation workflows?**
 
 RQ2 examines deterministic evidence representation and verification across transformation stages. It distinguishes content integrity and provenance traceability from the correctness or fidelity of the semantic content itself.
 
@@ -20,7 +20,7 @@ Digital-signature authenticity is within the evaluated scope only when end-to-en
 
 ## RQ3 — Reproducible empirical evaluation
 
-**How can reproducible datasets, benchmark protocols and experimental procedures be designed to evaluate the effectiveness, reliability and limitations of semantic-preservation and provenance mechanisms?**
+**How should reproducible datasets and evaluation protocols be designed to assess and evaluate mechanisms for semantic preservation and provenance?**
 
 RQ3 concerns the methodological infrastructure required to support or reject the research hypotheses. It includes benchmark construction, independent ground truth, experimental controls, frozen configurations, statistical procedures, execution records and reproducibility evidence.
 

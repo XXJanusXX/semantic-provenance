@@ -1,0 +1,124 @@
+from semantic_paths import (
+    SemanticPathError,
+    parse_semantic_path,
+    resolve_semantic_path,
+)
+from semantic_validation import (
+    ApplicabilityStatus,
+    evaluate_applicability,
+    validate_semantic_record,
+)
+
+
+def _record():
+    return {
+        "schema_version": "0.1.0",
+        "record_id": "r1",
+        "entities": [
+            {
+                "id": "e1",
+                "type": "PERSON",
+                "label": "A",
+                "source_span": {"start": 1, "end": 2},
+            }
+        ],
+        "relations": [
+            {"id": "rel1", "type": "KNOWS", "subject_id": "e1", "object_id": "e1"}
+        ],
+        "attributes": [
+            {"id": "a1", "owner_id": "e1", "name": "role", "value": "author"}
+        ],
+        "constraints": [
+            {"id": "c1", "type": "LIMIT", "subject_id": "e1", "operator": "GTE", "value": 18}
+        ],
+        "events": [
+            {
+                "id": "ev1",
+                "type": "MEETING",
+                "participant_ids": ["e1"],
+                "time_ids": ["t1"],
+                "polarity_id": "p1",
+                "modality_id": "m1",
+            }
+        ],
+        "temporal": [{"id": "t1", "kind": "INSTANT", "value": "2026-01-01"}],
+        "modality": [{"id": "m1", "kind": "ASSERTED"}],
+        "polarity": [{"id": "p1", "value": "POSITIVE"}],
+        "quantities": [{"id": "q1", "value": 2, "unit": "kg", "dimension": "mass"}],
+    }
+
+
+def test_parse_dotted_quoted_and_indexed_paths():
+    assert parse_semantic_path("$.entities[0]['odd.key']") == ("entities", 0, "odd.key")
+    assert parse_semantic_path('$["quoted"]') == ("quoted",)
+
+
+def test_path_resolution_distinguishes_absent_from_null():
+    record = {"a": {"b": None}, "items": [{"value": 3}]}
+    assert resolve_semantic_path(record, "$.a.b").present
+    assert resolve_semantic_path(record, "$.a.b").value is None
+    assert not resolve_semantic_path(record, "$.missing").present
+    assert resolve_semantic_path(record, "$.items[0].value").value == 3
+
+
+def test_path_parser_rejects_malformed_paths():
+    for path in ("", "a.b", "$.", "$.items[-1]", "$.items[0"):
+        try:
+            parse_semantic_path(path)
+        except SemanticPathError:
+            pass
+        else:
+            raise AssertionError(f"expected malformed path to fail: {path}")
+
+
+def test_valid_cross_record_references_pass():
+    assert validate_semantic_record(_record()).valid
+
+
+def test_dangling_event_and_relation_references_fail():
+    record = _record()
+    record["relations"][0]["object_id"] = "missing"
+    record["events"][0]["time_ids"] = ["missing-time"]
+    report = validate_semantic_record(record)
+    assert not report.valid
+    assert {issue.code for issue in report.errors} == {"DANGLING_REFERENCE"}
+
+
+def test_duplicate_identifiers_fail():
+    record = _record()
+    record["entities"].append(dict(record["entities"][0]))
+    codes = {issue.code for issue in validate_semantic_record(record).errors}
+    assert "DUPLICATE_ID" in codes
+
+
+def test_invalid_source_span_fails():
+    record = _record()
+    record["entities"][0]["source_span"] = {"start": 9, "end": 2}
+    codes = {issue.code for issue in validate_semantic_record(record).errors}
+    assert "INVALID_SOURCE_SPAN" in codes
+
+
+def test_when_present_applicability_handles_absence():
+    invariant = {
+        "invariant_id": "i1",
+        "semantic_path": "$.entities[0].label",
+        "applicability": "WHEN_PRESENT",
+    }
+    result = evaluate_applicability(invariant, _record())
+    absent = evaluate_applicability(invariant, {"entities": []})
+    assert result.status is ApplicabilityStatus.APPLICABLE
+    assert absent.status is ApplicabilityStatus.NOT_APPLICABLE
+
+
+def test_contextual_applicability_fails_closed_without_context():
+    invariant = {
+        "invariant_id": "i2",
+        "semantic_path": "$.entities",
+        "applicability": "CONTEXTUAL",
+    }
+    unknown = evaluate_applicability(invariant, _record())
+    not_applicable = evaluate_applicability(
+        invariant, _record(), context={"i2": False}
+    )
+    assert unknown.status is ApplicabilityStatus.UNKNOWN
+    assert not_applicable.status is ApplicabilityStatus.NOT_APPLICABLE

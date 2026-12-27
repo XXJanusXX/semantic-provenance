@@ -74,6 +74,8 @@ class DatasetManifest:
     dataset_version: str
     license_id: str
     source_citations: tuple[str, ...]
+    source_references: tuple[Mapping[str, str], ...]
+    source_registry_digest: str
     case_ids: tuple[str, ...]
     case_digests: tuple[tuple[str, str], ...]
     manifest_digest: str
@@ -124,6 +126,64 @@ def _digest_payload(payload: Mapping[str, Any]) -> str:
     return sha256_digest(dict(payload))
 
 
+def _validated_source_registry(
+    source_register: Mapping[str, Any],
+) -> dict[str, Mapping[str, Any]]:
+    """Validate a parsed source-register document and index entries by source_id."""
+    if not isinstance(source_register, Mapping):
+        raise TypeError("source_register must be a mapping")
+    if source_register.get("schema_version") != "0.1.0":
+        raise ValueError("source register schema_version must be 0.1.0")
+    entries = source_register.get("sources")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("source register must contain a non-empty sources array")
+    indexed: dict[str, Mapping[str, Any]] = {}
+    for entry in entries:
+        if not isinstance(entry, Mapping):
+            raise ValueError("every source register entry must be an object")
+        source_id = entry.get("source_id")
+        citation = entry.get("citation")
+        status = entry.get("status")
+        if not isinstance(source_id, str) or not source_id.strip():
+            raise ValueError("source register entry is missing source_id")
+        if source_id in indexed:
+            raise ValueError(f"duplicate source register ID: {source_id}")
+        if not isinstance(citation, str) or not citation.strip():
+            raise ValueError(f"source register entry {source_id} is missing citation")
+        if status not in {"candidate", "admitted", "excluded", "synthetic-fixture", "reference-only"}:
+            raise ValueError(f"source register entry {source_id} has invalid status: {status!r}")
+        indexed[source_id] = entry
+    return indexed
+
+
+def _resolve_case_source_reference(
+    case: BenchmarkCase,
+    source_registry: Mapping[str, Mapping[str, Any]],
+) -> tuple[str, str, str]:
+    reference = case.metadata.get("source_reference")
+    if not isinstance(reference, Mapping):
+        raise ValueError(f"case {case.case_id} is missing metadata.source_reference")
+    source_id = reference.get("source_id")
+    record_id = reference.get("record_id")
+    citation = reference.get("citation")
+    if not all(isinstance(value, str) and value.strip() for value in (source_id, record_id, citation)):
+        raise ValueError(
+            f"case {case.case_id} source_reference requires source_id, record_id and citation"
+        )
+    registered = source_registry.get(source_id)
+    if registered is None:
+        raise ValueError(f"case {case.case_id} references unregistered source: {source_id}")
+    if registered["status"] not in {"admitted", "synthetic-fixture"}:
+        raise ValueError(
+            f"source {source_id} is not admitted for benchmark use (status={registered['status']!r})"
+        )
+    if registered["citation"] != citation:
+        raise ValueError(
+            f"case {case.case_id} citation does not match source register entry {source_id}"
+        )
+    return source_id, record_id, citation
+
+
 def build_dataset_manifest(
     cases: Sequence[BenchmarkCase],
     *,
@@ -131,6 +191,7 @@ def build_dataset_manifest(
     dataset_version: str,
     license_id: str,
     source_citations: Sequence[str],
+    source_register: Mapping[str, Any],
 ) -> DatasetManifest:
     _require_non_empty(dataset_id, "dataset_id")
     _require_non_empty(dataset_version, "dataset_version")
@@ -139,7 +200,22 @@ def build_dataset_manifest(
         raise ValueError("source_citations must contain non-empty strings")
     if len(source_citations) != len(set(source_citations)):
         raise ValueError("duplicate source citations")
+    source_registry = _validated_source_registry(source_register)
     ordered = sorted(cases, key=lambda case: case.case_id)
+    if not ordered:
+        raise ValueError("dataset manifest requires at least one benchmark case")
+    resolved_references = sorted(
+        {_resolve_case_source_reference(case, source_registry) for case in ordered}
+    )
+    source_references = tuple(
+        {"source_id": source_id, "record_id": record_id, "citation": citation}
+        for source_id, record_id, citation in resolved_references
+    )
+    resolved_citations = sorted({reference["citation"] for reference in source_references})
+    if resolved_citations != sorted(source_citations):
+        raise ValueError(
+            "source_citations must exactly match citations resolved from case source references"
+        )
     ids = [case.case_id for case in ordered]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate benchmark case IDs")
@@ -167,7 +243,9 @@ def build_dataset_manifest(
         "dataset_id": dataset_id,
         "dataset_version": dataset_version,
         "license_id": license_id,
-        "source_citations": sorted(source_citations),
+        "source_citations": resolved_citations,
+        "source_references": [dict(item) for item in source_references],
+        "source_registry_digest": _digest_payload(source_register),
         "case_ids": ids,
         "case_digests": [list(item) for item in case_digests],
     }
@@ -177,6 +255,8 @@ def build_dataset_manifest(
         dataset_version=dataset_version,
         license_id=license_id,
         source_citations=tuple(payload["source_citations"]),
+        source_references=source_references,
+        source_registry_digest=payload["source_registry_digest"],
         case_ids=tuple(ids),
         case_digests=tuple(case_digests),
         manifest_digest=_digest_payload(payload),
@@ -234,6 +314,7 @@ def build_experiment_manifest(
 def verify_dataset_manifest(
     cases: Sequence[BenchmarkCase],
     manifest: DatasetManifest,
+    source_register: Mapping[str, Any],
 ) -> bool:
     """Recompute case and dataset digests to detect changed benchmark inputs."""
     rebuilt = build_dataset_manifest(
@@ -242,6 +323,7 @@ def verify_dataset_manifest(
         dataset_version=manifest.dataset_version,
         license_id=manifest.license_id,
         source_citations=manifest.source_citations,
+        source_register=source_register,
     )
     return (
         rebuilt.manifest_digest == manifest.manifest_digest
@@ -276,10 +358,21 @@ def run_benchmark(
         [Mapping[str, Any], Mapping[str, Any]], Mapping[str, InvariantStatus]
     ],
     run_id: str,
+    source_register: Mapping[str, Any],
 ) -> BenchmarkRun:
-    """Run sequentially in case-ID order; ground truth is withheld from evaluator."""
+    """Run development/validation fixtures only; held-out execution is prohibited.
+
+    This generic contract runner has no institutional authorization verifier and
+    must never be used for held-out or confirmatory cases. A separately reviewed
+    authorized execution pathway is required before those cases can run.
+    """
     _require_non_empty(run_id, "run_id")
-    if not verify_dataset_manifest(cases, dataset_manifest):
+    if any(case.split is BenchmarkSplit.HELD_OUT for case in cases):
+        raise PermissionError(
+            "generic benchmark runner is development-only; HELD_OUT execution "
+            "requires a separately authorized execution pathway"
+        )
+    if not verify_dataset_manifest(cases, dataset_manifest, source_register):
         raise ValueError("benchmark cases do not match the dataset manifest digest")
     if not verify_experiment_manifest(experiment_manifest):
         raise ValueError("experiment manifest digest is invalid")

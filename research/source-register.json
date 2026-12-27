@@ -1,0 +1,176 @@
+{
+  "schema_version": "0.1.0",
+  "sources": [
+    {
+      "source_id": "OPENALEX_API",
+      "source_type": "api",
+      "title": "OpenAlex Works API and standard data",
+      "creator": "OurResearch",
+      "publisher": "OpenAlex",
+      "publication_date": null,
+      "version": "API; schema/version to be recorded at acquisition",
+      "doi": null,
+      "url": "https://help.openalex.org/api/",
+      "api_endpoint": "https://api.openalex.org/works",
+      "query_parameters": {
+        "filter": "type:article,from_publication_date:2020-01-01,to_publication_date:2025-12-31,has_doi:true",
+        "sample": "1-100",
+        "seed": "20261226",
+        "select": "id,doi,display_name,publication_date,type,primary_location,topics,referenced_works"
+      },
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "CC0-1.0 (provider-stated for OpenAlex standard data; underlying work-location rights are distinct)",
+        "url": "https://help.openalex.org/data/licenses/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/",
+      "record_identifier_field": "id (OpenAlex Work ID); DOI retained where present",
+      "research_role": "Supplementary candidate source for non-author-level scholarly metadata and reproducibility tooling; not the primary Dravidian-language benchmark; conditional admission only",
+      "status": "candidate",
+      "notes": "No records acquired. Author names, ORCIDs, authorship details and institutional affiliations are excluded from the selected fields. Excludes abstracts, full text, PDFs and publisher-hosted content. Do not use the legacy MAG-format snapshot. Recheck provider terms and underlying location rights at acquisition."
+    },
+    {
+      "source_id": "AI4BHARAT_IN22_GEN",
+      "source_type": "dataset",
+      "title": "AI4Bharat IN22-Gen multilingual evaluation dataset",
+      "creator": "AI4Bharat",
+      "publisher": "AI4Bharat",
+      "publication_date": null,
+      "version": "Hugging Face dataset release; pin exact revision and file digests at admission",
+      "doi": null,
+      "url": "https://huggingface.co/datasets/ai4bharat/IN22-Gen",
+      "api_endpoint": null,
+      "query_parameters": {
+        "datasets": [
+          "ai4bharat/IN22-Gen"
+        ],
+        "candidate_language_subset": [
+          "kan_Knda",
+          "mal_Mlym",
+          "tam_Taml",
+          "tel_Telu"
+        ],
+        "paired_language": "eng_Latn"
+      },
+      "accessed_on": "2026-12-27",
+      "license": {
+        "identifier": "CC-BY-4.0 (provider-stated on Hugging Face dataset cards; verify exact dataset revision and conditions at admission)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. (2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages. Transactions on Machine Learning Research. https://openreview.net/forum?id=vfT4YuzAYA",
+      "record_identifier_field": "IN22-Gen: configuration/language-pair plus id",
+      "research_role": "Primary candidate for bounded Dravidian-language transformation evaluation using Tamil, Telugu, Kannada and Malayalam configurations; conditional admission only; independent semantic annotation required",
+      "status": "candidate",
+      "notes": "IN22-Gen contains 1,024 aligned sentences across 22 Indic languages and 506 translation directions. Candidate Dravidian configurations are Kannada, Malayalam, Tamil and Telugu. Dataset card states CC-BY-4.0 and requires acceptance of access conditions and sharing Hugging Face account information. No records downloaded or admitted. Translation alignment is not independent LENS semantic ground truth; annotation/adjudication required. Exact revision and file digests must be recorded at admission."
+    },
+    {
+      "source_id": "AI4BHARAT_IN22_CONV",
+      "source_type": "dataset",
+      "title": "AI4Bharat IN22-Conv conversational multilingual evaluation dataset",
+      "creator": "AI4Bharat",
+      "publisher": "AI4Bharat",
+      "publication_date": null,
+      "version": "Hugging Face dataset release; pin exact revision and file digests at admission",
+      "doi": null,
+      "url": "https://huggingface.co/datasets/ai4bharat/IN22-Conv",
+      "api_endpoint": null,
+      "query_parameters": {
+        "datasets": [
+          "ai4bharat/IN22-Conv"
+        ],
+        "candidate_language_subset": [
+          "kan_Knda",
+          "mal_Mlym",
+          "tam_Taml",
+          "tel_Telu"
+        ],
+        "paired_language": "eng_Latn"
+      },
+      "accessed_on": "2026-12-27",
+      "license": {
+        "identifier": "CC-BY-4.0 (provider-stated on Hugging Face dataset cards; verify exact dataset revision and conditions at admission)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Gala, J., Chitale, P. A., Raghavan, A. K., Gumma, V., Doddapaneni, S., et al. (2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages. Transactions on Machine Learning Research. https://openreview.net/forum?id=vfT4YuzAYA",
+      "record_identifier_field": "IN22-Conv: configuration/language-pair plus doc_id, sent_id and id",
+      "research_role": "Primary candidate for bounded Dravidian-language transformation evaluation using Tamil, Telugu, Kannada and Malayalam configurations; conditional admission only; independent semantic annotation required",
+      "status": "candidate",
+      "notes": "IN22-Conv contains 1,503 conversational sentences across 22 Indic languages and 506 translation directions, with document/conversation and turn metadata. Candidate Dravidian configurations are Kannada, Malayalam, Tamil and Telugu. Dataset card states CC-BY-4.0 and requires acceptance of access conditions and sharing Hugging Face account information. No records downloaded or admitted. Keep all turns for each doc_id in one partition. Translation alignment is not independent LENS semantic ground truth; annotation/adjudication required. Exact revision and file digests must be recorded at admission."
+    },
+    {
+      "source_id": "CROSSREF_METADATA",
+      "source_type": "api",
+      "title": "Crossref REST API bibliographic metadata",
+      "creator": "Crossref",
+      "publisher": "Crossref",
+      "publication_date": null,
+      "version": "REST API; version to be recorded at retrieval",
+      "doi": null,
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "api_endpoint": "https://api.crossref.org/works",
+      "query_parameters": null,
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "CC0 for Crossref-generated metadata; abstracts may remain subject to publisher/author rights",
+        "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Crossref. (n.d.). REST API metadata license information. https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "record_identifier_field": "DOI",
+      "research_role": "Secondary bibliographic metadata cross-check; abstracts excluded unless separately cleared",
+      "status": "candidate",
+      "notes": "No records acquired. Preserve source-level field authority and discrepancies; do not silently merge with OpenAlex."
+    },
+    {
+      "source_id": "S2ORC_CORPUS",
+      "source_type": "dataset",
+      "title": "Semantic Scholar Open Research Corpus (S2ORC)",
+      "creator": "Allen Institute for AI",
+      "publisher": "Allen Institute for AI",
+      "publication_date": null,
+      "version": "Repository release/version must be identified before any use",
+      "doi": null,
+      "url": "https://github.com/allenai/s2orc",
+      "api_endpoint": null,
+      "query_parameters": null,
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "ODC-By 1.0 (source-level statement; verify applicable release terms)",
+        "url": "https://opendatacommons.org/licenses/by/1-0/",
+        "assessment_status": "provider-stated"
+      },
+      "citation": "Lo, K., Wang, L. L., Neumann, M., Kinney, R., & Weld, D. (2020). S2ORC: The Semantic Scholar Open Research Corpus. Proceedings of ACL 2020. https://aclanthology.org/2020.acl-main.447/",
+      "record_identifier_field": "Corpus-provided paper identifier; release-specific",
+      "research_role": "Deferred alternative; not selected for the initial benchmark",
+      "status": "excluded",
+      "notes": "Attribution/database-right obligations require separate assessment. No records acquired or included."
+    },
+    {
+      "source_id": "SYNTHETIC_FIXTURES",
+      "source_type": "synthetic",
+      "title": "Semantic Provenance synthetic benchmark fixtures",
+      "creator": "Semantic Provenance research project",
+      "publisher": "Semantic Provenance",
+      "publication_date": null,
+      "version": "0.1.0",
+      "doi": null,
+      "url": "https://github.com/XXJanusXX/semantic-provenance",
+      "api_endpoint": null,
+      "query_parameters": null,
+      "accessed_on": "2026-12-26",
+      "license": {
+        "identifier": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "assessment_status": "not-applicable"
+      },
+      "citation": "Synthetic fixtures generated by semantic-provenance; see synthetic_cases.py and the recorded generator seed/version.",
+      "record_identifier_field": null,
+      "research_role": "Synthetic software-engineering fixtures only; not empirical benchmark observations",
+      "status": "synthetic-fixture",
+      "notes": "These fixtures validate software behavior only. They are not empirical observations or independently adjudicated ground truth."
+    }
+  ]
+}

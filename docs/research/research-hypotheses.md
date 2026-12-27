@@ -8,6 +8,10 @@ The hypothesis statements below are concise public formulations. Exact estimands
 
 ## H1 — Primary: Semantic fidelity
 
+**Approved-proposal wording:** “Implementing explicit semantic governance would improve semantic fidelity compared to a direct transformation baseline.”
+
+**Operational comparison:** B3 versus B1 on the prespecified Semantic Fidelity (SF) endpoint.
+
 **Alternative hypothesis (H1):** Explicit semantic governance produces a statistically significant improvement in semantic fidelity compared with the direct transformation baseline.
 
 **Null hypothesis (H0₁):** Explicit semantic governance does not produce a statistically significant improvement in semantic fidelity compared with the direct transformation baseline.
@@ -16,11 +20,19 @@ H1 is the sole primary hypothesis.
 
 ## H2 — Secondary: Reconciliation failures
 
+**Approved-proposal wording:** “Compared to a direct transformation baseline, implementing explicit semantic governance would reduce the failure rate of reconciliation.”
+
+**Operational comparison:** B3 versus B1 on the prespecified Reconciliation Failure Rate (RFR) endpoint.
+
 **Alternative hypothesis (H2):** Explicit semantic governance significantly reduces the reconciliation failure rate compared with the direct transformation baseline.
 
 **Null hypothesis (H0₂):** Explicit semantic governance does not significantly reduce the reconciliation failure rate compared with the direct transformation baseline.
 
 ## H3 — Secondary: Semantic-loss detection
+
+**Approved-proposal wording:** “The mechanism based on semantic invariants achieves the prespecified level of performance for detection along positive semantic-loss boundary cases.”
+
+**Operational comparison:** Detector outputs versus independent ground truth on prespecified positive semantic-loss boundary cases.
 
 **Alternative hypothesis (H3):** The semantic invariant-based detection mechanism achieves the prespecified detection performance on positive semantic-loss boundary cases.
 
@@ -29,6 +41,10 @@ H1 is the sole primary hypothesis.
 The prespecified performance criterion and positive-case definition must be frozen before confirmatory evaluation. Detection claims are bounded by the tested case classes and ground-truth authority; they do not imply complete detection of all possible semantic loss.
 
 ## H4 — Secondary: Provenance continuity
+
+**Approved-proposal wording:** “When conventional cryptographic mechanisms of provenance and integrity are also used, there is a further improvement in provenance continuity compared to the case of semantic governance.”
+
+**Operational comparison:** B4 versus B3 on the prespecified Provenance Continuity (PC) endpoint.
 
 **Alternative hypothesis (H4):** Adding conventional cryptographic provenance and integrity mechanisms significantly improves provenance continuity compared with the semantic-governance condition without those mechanisms.
 

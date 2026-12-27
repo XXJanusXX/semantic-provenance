@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/research-source-register.schema.json",
+  "title": "Research source register",
+  "description": "Citable, traceable source records used or considered in the semantic-provenance research.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sources"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0" },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" }, "uniqueItems": true }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_type", "title", "creator", "publisher", "url", "accessed_on", "citation", "license", "research_role", "status"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{2,63}$" },
+        "source_type": { "enum": ["dataset", "api", "software", "standard", "publication", "synthetic"] },
+        "title": { "type": "string", "minLength": 1 },
+        "creator": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "publication_date": { "type": ["string", "null"], "format": "date" },
+        "version": { "type": ["string", "null"] },
+        "doi": { "type": ["string", "null"], "format": "uri" },
+        "url": { "type": "string", "format": "uri" },
+        "api_endpoint": { "type": ["string", "null"], "format": "uri" },
+        "query_parameters": { "type": ["object", "null"], "additionalProperties": true },
+        "accessed_on": { "type": "string", "format": "date" },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identifier", "url", "assessment_status"],
+          "properties": {
+            "identifier": { "type": "string", "minLength": 1 },
+            "url": { "type": ["string", "null"], "format": "uri" },
+            "assessment_status": { "enum": ["provider-stated", "independently-verified", "pending", "not-applicable"] }
+          }
+        },
+        "citation": { "type": "string", "minLength": 8 },
+        "record_identifier_field": { "type": ["string", "null"] },
+        "research_role": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["candidate", "admitted", "excluded", "synthetic-fixture", "reference-only"] },
+        "notes": { "type": "string" }
+      },
+      "allOf": [{
+        "if": { "properties": { "source_type": { "enum": ["dataset", "api"] } } },
+        "then": {
+          "required": ["record_identifier_field"],
+          "properties": {
+            "license": { "properties": { "assessment_status": { "enum": ["provider-stated", "independently-verified", "pending"] } } }
+          }
+        }
+      }]
+    }
+  }
+}
