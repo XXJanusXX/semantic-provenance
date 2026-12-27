@@ -28,7 +28,7 @@ Use `UNKNOWN` when a decision is required but cannot be made from available evid
 
 ## 3. Sole-researcher independent validation procedure
 
-The principal researcher performs the reference assessment independently of the detector being evaluated and independently of model/condition outcomes. "Independent" means independent in procedure, evidence access, decision sequence and outcome-blinding; it does not mean a second human annotator, inter-rater adjudication or independent external replication.
+The principal researcher performs the initial reference assessment with procedural separation from the detector and model/condition outcomes. This blinding does not itself establish independent ground truth for H3. H3's independent-ground-truth requirement remains separate and must be satisfied through a ground-truth basis approved in the protocol and frozen SAP. The proposal does not prescribe exactly two human annotators or a third adjudicator.
 
 ### 3.1 Separation and blinding
 
@@ -41,7 +41,7 @@ The principal researcher performs the reference assessment independently of the 
 
 ## 4. Multi-reviewer workflow — not part of this study's current design
 
-This study uses the principal researcher as the sole assessor. A second-annotator/inter-rater/third-adjudicator workflow is not a research requirement or a source of confirmatory labels in this design. Existing software capabilities for multiple annotators may remain as optional technical features, but must not be represented as a requirement or used to create a separate confirmatory label set unless a formally approved protocol amendment changes the design.
+This study uses the principal researcher as the sole initial assessor. A second-annotator/inter-rater/third-adjudicator workflow is not imposed as a study requirement by this codebook. This does not waive H3's separate independent-ground-truth requirement: the approved protocol and SAP must identify the eligible independent reference basis. Existing multi-annotator software capabilities may remain optional technical features; do not treat them as mandatory or as an automatic substitute for a properly specified H3 ground-truth source.
 
 ## 5. Reference-label authority
 
@@ -57,11 +57,11 @@ This study uses the principal researcher as the sole assessor. A second-annotato
 
 ## 5.2 Source-derived and real-world cases
 
-The principal researcher applies the frozen codebook to the named source and transformed evidence. The decision record identifies the source authority and its limits, cites the relevant evidence, states the rationale and records uncertainty. Use UNKNOWN when the permitted evidence cannot support a determinate decision. The resulting label is a researcher-assigned, source-supported reference label, not an independently adjudicated or inter-rater label.
+The principal researcher applies the frozen codebook to the named source and transformed evidence. The decision record identifies the source authority and its limits, cites the relevant evidence, states the rationale and records uncertainty. Use UNKNOWN when the permitted evidence cannot support a determinate decision. The resulting label is a researcher-assigned, source-supported reference label, not independent ground truth and not an independently adjudicated or inter-rater label. It cannot alone satisfy H3.
 
 ## 5.3 Optional external audit
 
-An optional external audit may inspect the frozen ledger and reproduce selected decisions as a robustness exercise. It does not replace the sole researcher's original assessment and is not required unless the controlling institutional determination or a formally approved protocol requires it. Do not calculate or report inter-rater agreement statistics in a single-assessor design. Intra-rater repeatability is reported separately in Section 6.
+An optional external audit may inspect the frozen ledger and reproduce selected decisions as a robustness exercise; where the approved H3 design requires independent ground truth, an audit must be designed and authorized to meet that requirement rather than being described as merely optional. No fixed number of reviewers or third adjudicator is assumed. Do not calculate or report inter-rater agreement statistics in a single-assessor design. Intra-rater repeatability is reported separately in Section 6.
 
 ## 6. Intra-rater consistency, exclusions and deviations
 
