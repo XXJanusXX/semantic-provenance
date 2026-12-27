@@ -69,18 +69,34 @@ def validate_response(payload: Any) -> None:
     metadata = payload.get("meta")
     if not isinstance(metadata, dict):
         raise ValueError("OpenAlex response meta must be an object")
+    matching_count = metadata.get("count")
+    if (
+        not isinstance(matching_count, int)
+        or isinstance(matching_count, bool)
+        or matching_count < 0
+    ):
+        raise ValueError("OpenAlex response meta.count must be a non-negative integer")
     results = payload.get("results")
     if not isinstance(results, list):
         raise ValueError("OpenAlex response results must be a list")
+    seen_ids: set[str] = set()
+    excluded_fields = (
+        "abstract", "abstract_inverted_index", "abstracts",
+        "fulltext", "full_text", "content", "pdf",
+    )
     for index, record in enumerate(results):
         if not isinstance(record, dict):
             raise ValueError(f"OpenAlex result {index} must be an object")
-        if any(field in record for field in ("abstract", "abstract_inverted_index", "fulltext", "content")):
+        if any(field in record for field in excluded_fields):
             raise ValueError(
                 f"OpenAlex result {index} contains excluded abstract/full-text content"
             )
-        if not isinstance(record.get("id"), str) or not record["id"]:
-            raise ValueError(f"OpenAlex result {index} is missing a stable work ID")
+        work_id = record.get("id")
+        if not isinstance(work_id, str) or not OPENALEX_ID_PATTERN.fullmatch(work_id):
+            raise ValueError(f"OpenAlex result {index} is missing a valid stable OpenAlex work ID")
+        if work_id in seen_ids:
+            raise ValueError(f"OpenAlex response contains duplicate work ID: {work_id}")
+        seen_ids.add(work_id)
         doi = record.get("doi")
         if not isinstance(doi, str) or not DOI_PATTERN.fullmatch(doi):
             raise ValueError(f"OpenAlex result {index} is missing a valid DOI URL")
@@ -148,9 +164,11 @@ def acquire(
     if len(payload["results"]) > sample_size:
         raise ValueError("OpenAlex returned more records than the requested sample")
 
-    output_dir.mkdir(parents=True, exist_ok=True)
     response_path = output_dir / "openalex-works-response.json"
     manifest_path = output_dir / "openalex-acquisition-manifest.json"
+    if response_path.exists() or manifest_path.exists():
+        raise ValueError("refusing to overwrite existing acquisition artifacts")
+    output_dir.mkdir(parents=True, exist_ok=True)
     response_path.write_bytes(raw)
     manifest = build_manifest(
         params=params,
