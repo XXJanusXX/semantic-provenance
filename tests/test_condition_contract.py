@@ -75,6 +75,10 @@ def b4_manifest():
             "digest_algorithm": "sha256",
             "provenance_schema_version": "0.1.0",
             "trust_store_digest": "4" * 64,
+            "b3_invariant_evaluation_digest": "5" * 64,
+            "b3_registry_digest": "3" * 64,
+            "b3_source_digest": "6" * 64,
+            "b3_target_digest": "7" * 64,
         }
     )
     return manifest
@@ -113,6 +117,14 @@ def test_b3_b4_matched_pair_passes_and_requires_crypto_metadata():
     del b4["trust_store_digest"]
     with pytest.raises(ConditionManifestError, match="trust_store_digest"):
         validate_condition_manifest(b4)
+
+
+def test_b3_b4_pair_rejects_provenance_registry_mismatch():
+    b3 = b3_manifest()
+    b4 = b4_manifest()
+    b4["b3_registry_digest"] = "9" * 64
+    with pytest.raises(ConditionManifestError, match="registry digest"):
+        validate_b3_b4_pair(b3, b4)
 
 
 def test_b5_is_never_confirmatory():
