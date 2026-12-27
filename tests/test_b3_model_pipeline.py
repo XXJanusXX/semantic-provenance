@@ -1,10 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from b3_model_pipeline import B3ModelDevelopmentError, B3SyntheticModelPipeline
 from ollama_adapter import OllamaChatAdapter
 from ollama_model_identity import OllamaModelIdentity
-import pytest
 from synthetic_cases import generate_synthetic_boundary_cases
 
 
