@@ -29,7 +29,7 @@ The confirmatory mappings are:
 
 - **H1 (primary):** B3 versus B1 on Semantic Fidelity (SF).
 - **H2 (secondary):** B3 versus B1 on Reconciliation Failure Rate (RFR).
-- **H3 (secondary):** semantic-loss detector outputs versus sole-researcher-established reference labels on prespecified positive semantic-loss boundary cases, assessed under a frozen procedure blinded to detector predictions and condition-level results.
+- **H3 (secondary):** semantic-loss detector outputs versus an independently established ground-truth reference on prespecified positive semantic-loss boundary cases. The sole researcher may conduct the initial blinded, source-evidence-based assessment, but those researcher-assigned labels do not by themselves satisfy H3's independent-ground-truth requirement. The independent ground-truth basis and eligible strata must be defined and approved in the SAP before confirmatory use.
 - **H4 (secondary):** B4 versus B3 on Provenance Continuity (PC).
 - **RQ3:** reproducibility criteria and complete execution/evidence accounting; no separate confirmatory hypothesis.
 
@@ -131,9 +131,9 @@ The following are candidate families; final inclusion and operational definition
 
 Do not infer semantic equivalence solely from string similarity. Define normalization rules separately from semantic preservation rules.
 
-## 7. Sole-researcher independent validation and label governance
+## 7. Sole-researcher initial assessment and H3 ground-truth governance
 
-The principal researcher is the sole assessor and reference-label authority. Independence is procedural: the researcher's assessment is separated from detector predictions, model/condition outcomes and hypothesis results. It does not mean inter-rater independence, third-party adjudication or independent operator replication.
+The principal researcher may serve as the sole initial assessor and reference-label decision-maker. This workflow provides procedural separation from detector predictions, model/condition outcomes and hypothesis results; it does not, by itself, establish independent ground truth for H3. H3 requires a separately justified and independently established ground-truth basis, defined under the approved proposal and frozen SAP. The proposal does not prescribe exactly two annotators or a third adjudicator; do not invent either requirement. The independent basis may differ by eligible stratum, but its authority, independence, eligibility and validation procedure must be explicit before confirmatory use.
 
 ### 7.1 Freeze and blind
 
@@ -150,9 +150,9 @@ For each case/invariant, the researcher records one approved label, source and t
 
 ### 7.3 Label-source strata
 
-- **Source-derived cases:** call the output `SOLE_RESEARCHER_SOURCE_ASSESSED_REFERENCE_LABELS`. Claims are limited to fidelity against the named source record and contextual authority.
-- **Controlled synthetic cases:** deterministic generator/operator outcomes may be recorded as `SYNTHETIC_ORACLE_LABELS`, with generator version, seed, operator, source/target digests and expected invariant outcomes. Keep the oracle manifest separate from detector inputs and freeze it before detector outputs are observed. Claims are bounded to encoded operators and invariants.
-- Do not pool these strata as though they have the same authority. The frozen SAP must specify which strata enter H3 and report their results separately.
+- **Source-derived cases:** call the output `SOLE_RESEARCHER_SOURCE_ASSESSED_REFERENCE_LABELS`. These are initial researcher-assessed labels, not independent ground truth. Claims are limited to fidelity against the named source record and contextual authority. They may inform case review or descriptive analysis, but cannot alone serve as H3's independent reference standard.
+- **Controlled synthetic cases:** deterministic generator/operator outcomes may be recorded as `SYNTHETIC_ORACLE_LABELS`, with generator version, seed, operator, source/target digests and expected invariant outcomes. A frozen oracle can provide an independent reference for the specific synthetic cases it deterministically defines, provided it is generated independently of detector outputs, kept separate from detector inputs, and its eligibility is approved in the SAP. Claims are bounded to encoded operators and invariants; synthetic oracle evidence does not establish independent ground truth for real-world/source-derived cases.
+- Do not pool these strata as though they have the same authority. The frozen SAP must specify which independently grounded strata enter H3, justify their eligibility, and report synthetic-oracle and source-derived researcher-assessed results separately. If no eligible independent ground-truth basis exists for a stratum, exclude it from confirmatory H3 or report it as descriptive/exploratory; do not relabel sole-researcher assessments as independent ground truth.
 
 ### 7.4 Repeatability and limitations
 
