@@ -1,4 +1,3 @@
-from __future__ import annotations
 
 #!/usr/bin/env python3
 """Acquire a pinned copy of AI4Bharat/IN22-Gen and write integrity manifests.
@@ -7,6 +6,8 @@ The acquisition preserves a pinned Hugging Face repository snapshot separately
 from the decoded datasets representation. It never commits dataset payloads.
 Authenticate first with the Hugging Face CLI.
 """
+
+from __future__ import annotations
 
 import argparse
 import hashlib
