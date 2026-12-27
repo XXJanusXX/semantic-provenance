@@ -92,3 +92,17 @@ def test_semantic_record_reports_malformed_collection_members():
     report = validate_semantic_record({"entities": [None]})
     assert report.valid is False
     assert report.issues[0].code == "MEMBER_TYPE_INVALID"
+
+def test_semantic_record_preserves_original_indices_after_malformed_members():
+    record = {
+        "entities": [{"id": "E1"}],
+        "relations": [
+            None,
+            {"id": "R1", "subject_id": "E1", "object_id": "MISSING"},
+        ],
+    }
+    report = validate_semantic_record(record)
+    unresolved = [
+        issue.location for issue in report.issues if issue.code == "REFERENCE_UNRESOLVED"
+    ]
+    assert unresolved == ["relations[1].object_id"]
