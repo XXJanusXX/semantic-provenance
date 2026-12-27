@@ -1,4 +1,6 @@
 from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
+import pytest
+
 from semantic_paths import (
     SemanticPathError,
     parse_semantic_path,
@@ -118,11 +120,20 @@ def test_contextual_applicability_fails_closed_without_context():
         "applicability": "CONTEXTUAL",
     }
     unknown = evaluate_applicability(invariant, _record())
-    not_applicable = evaluate_applicability(
+    unresolved = evaluate_applicability(
         invariant, _record(), context={"i2": False}
     )
+    adjudicated = evaluate_applicability(
+        invariant,
+        _record(),
+        context={"i2": False},
+        context_rationales={"i2": "The case evidence establishes that this invariant does not apply."},
+    )
     assert unknown.status is ApplicabilityStatus.UNKNOWN
-    assert not_applicable.status is ApplicabilityStatus.NOT_APPLICABLE
+    assert unresolved.status is ApplicabilityStatus.UNKNOWN
+    assert "without an adjudication rationale" in unresolved.rationale
+    assert adjudicated.status is ApplicabilityStatus.NOT_APPLICABLE
+    assert adjudicated.rationale.startswith("The case evidence")
 
 
 def test_duplicate_identifiers_fail_across_semantic_collections():
@@ -137,3 +148,29 @@ def test_duplicate_identifiers_fail_across_semantic_collections():
 
 def test_applicability_status_type_is_shared_with_governance_contract():
     assert ApplicabilityStatus is GovernanceApplicabilityStatus
+
+
+def test_contextual_applicability_requires_rationale_for_boolean_decision():
+    invariant = {
+        "invariant_id": "i3",
+        "applicability": "CONTEXTUAL",
+    }
+    result = evaluate_applicability(
+        invariant,
+        _record(),
+        context={"i3": True},
+        context_rationales={"i3": "The declared context condition is met."},
+    )
+    assert result.status is ApplicabilityStatus.APPLICABLE
+    assert result.rationale == "The declared context condition is met."
+
+
+def test_contextual_applicability_rejects_non_string_rationale():
+    invariant = {"invariant_id": "i4", "applicability": "CONTEXTUAL"}
+    with pytest.raises(ValueError, match="rationale must be a string"):
+        evaluate_applicability(
+            invariant,
+            _record(),
+            context={"i4": True},
+            context_rationales={"i4": 1},  # type: ignore[dict-item]
+        )
