@@ -14,13 +14,15 @@ Cross-cutting interfaces should be introduced in the earliest owning workstream 
 
 ## Pull-request topology
 
-The integration sequence is intentionally stacked:
+The default research integration sequence is dependency-stacked where shared contracts are required:
 
-1. RQ1 implementation PR targets the existing v0.2 extraction baseline branch while PRs #1 and #2 remain open.
-2. RQ2 implementation PR targets the RQ1 branch while RQ1 is unmerged.
-3. RQ3 implementation PR targets the RQ2 branch while its dependencies remain unmerged.
+1. RQ1 owns and proposes the semantic representation and invariant contracts.
+2. RQ2 consumes the reviewed RQ1 contract version for canonicalization, signing and provenance verification.
+3. RQ3 consumes the reviewed RQ1/RQ2 contracts for benchmark manifests, runners and statistical reporting.
 
-After each dependency PR is approved and merged, retarget the next PR to the newly integrated base. Before merging, verify the PR diff contains only the intended incremental workstream changes.
+A PR may target `main` only when it is intentionally self-contained and its diff does not depend on unmerged work. Otherwise it must target the appropriate dependency branch. A PR targeting `main` must not be treated as integrated merely because it is open, CI-passing or mergeable. Before merging any dependent PR, retarget/rebase it to the approved integrated base and verify the diff contains only its intended incremental changes.
+
+The 2026-12-27 implementation increments include both main-based WP PRs and dependency-stacked execution-readiness PRs. This is a mixed topology, not evidence that either all-main or all-stacked is universally correct. Each PR's base, dependency chain and diff scope must be recorded in the dissertation completion register.
 
 No workstream PR is automatically merged. Passing CI is necessary engineering evidence, not approval or scientific validation.
 
