@@ -5,6 +5,8 @@ from free text or perform model-based semantic parsing.
 """
 from __future__ import annotations
 
+import json
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
@@ -56,6 +58,14 @@ class ExtractionStatus(StrEnum):
     FAILED = "FAILED"
 
 
+class ValueState(StrEnum):
+    """Distinguishes a missing path, explicit null and a concrete value."""
+
+    MISSING = "MISSING"
+    NULL = "NULL"
+    PRESENT = "PRESENT"
+
+
 @dataclass(frozen=True, slots=True)
 class ExtractionResult:
     """Adapter-neutral result; it does not imply independent ground truth."""
@@ -84,7 +94,7 @@ class StructuredRecordExtractor:
     """Reference adapter for explicitly declared paths in structured records."""
 
     adapter_id = "structured-record-paths"
-    adapter_version = "0.1.0"
+    adapter_version = "0.2.0"
 
     def extract(
         self,
@@ -114,22 +124,108 @@ class StructuredRecordExtractor:
         )
 
 
-def _path_segments(path: str) -> tuple[str, ...]:
+_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
+
+
+def _path_segments(path: str) -> tuple[str | int, ...]:
+    """Parse a constrained JSONPath-like path.
+
+    Supported forms: $, $.object.property, $[0], $.items[0].name,
+    and bracket-quoted object keys such as $['key.with.dots'] or
+    $["a\\\"b"]. Wildcards, slices, filters and recursive descent are
+    deliberately unsupported so extraction remains deterministic.
+    """
+    if not isinstance(path, str) or not path:
+        raise ValueError("semantic path must be a non-empty string")
     if path == "$":
         return ()
-    if not path.startswith("$."):
-        raise ValueError("semantic paths must use '$' or '$.object.property' notation")
-    segments = tuple(path[2:].split("."))
-    if any(not segment for segment in segments):
-        raise ValueError(f"invalid semantic path: {path}")
-    return segments
+    if not path.startswith("$"):
+        raise ValueError("semantic paths must start with '$'")
+
+    segments: list[str | int] = []
+    index = 1
+    while index < len(path):
+        if path[index] == ".":
+            index += 1
+            match = _IDENTIFIER.match(path, index)
+            if match is None:
+                raise ValueError(f"invalid semantic path at position {index}: {path}")
+            segments.append(match.group())
+            index = match.end()
+            continue
+        if path[index] == "[":
+            close = index + 1
+            if close >= len(path):
+                raise ValueError(f"unclosed bracket in semantic path: {path}")
+            if path[close].isdigit():
+                end = close
+                while end < len(path) and path[end].isdigit():
+                    end += 1
+                if end >= len(path) or path[end] != "]":
+                    raise ValueError(f"invalid array index in semantic path: {path}")
+                segments.append(int(path[close:end]))
+                index = end + 1
+                continue
+            if path[close] in {"'", '"'}:
+                quote = path[close]
+                end = close + 1
+                escaped = False
+                while end < len(path):
+                    char = path[end]
+                    if char == quote and not escaped:
+                        break
+                    if char == "\\" and not escaped:
+                        escaped = True
+                    else:
+                        escaped = False
+                    end += 1
+                if end >= len(path) or end + 1 >= len(path) or path[end + 1] != "]":
+                    raise ValueError(f"invalid quoted key in semantic path: {path}")
+                token = path[close : end + 1]
+                if quote == "'":
+                    token = '"' + token[1:-1].replace('"', '\\"') + '"'
+                try:
+                    key = json.loads(token)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"invalid quoted key in semantic path: {path}") from exc
+                if not isinstance(key, str) or not key:
+                    raise ValueError(f"quoted semantic path key must be non-empty: {path}")
+                segments.append(key)
+                index = end + 2
+                continue
+            raise ValueError(f"unsupported bracket expression in semantic path: {path}")
+        raise ValueError(f"invalid semantic path at position {index}: {path}")
+    return tuple(segments)
+
+
+def _resolve_path(payload: Any, segments: tuple[str | int, ...]) -> tuple[bool, Any]:
+    current = payload
+    for segment in segments:
+        if isinstance(segment, int):
+            if not isinstance(current, list) or segment >= len(current):
+                return False, None
+            current = current[segment]
+        else:
+            if not isinstance(current, Mapping) or segment not in current:
+                return False, None
+            current = current[segment]
+    return True, current
+
+
+def value_state(field: ExtractedSemanticField) -> ValueState:
+    """Return MISSING, NULL or PRESENT without conflating explicit null with absence."""
+    if not field.present:
+        return ValueState.MISSING
+    if field.value is None:
+        return ValueState.NULL
+    return ValueState.PRESENT
 
 
 def extract_semantic_fields(
     payload: Mapping[str, Any],
     fields: Iterable[SemanticField],
 ) -> tuple[ExtractedSemanticField, ...]:
-    """Extract declared object fields without interpreting or normalising their meaning."""
+    """Extract declared structured values without interpreting their meaning."""
     if not isinstance(payload, Mapping):
         raise TypeError("payload must be a mapping")
     declared = list(fields)
@@ -139,19 +235,13 @@ def extract_semantic_fields(
 
     extracted: list[ExtractedSemanticField] = []
     for field in declared:
-        current: Any = payload
-        present = True
-        for segment in _path_segments(field.semantic_path):
-            if not isinstance(current, Mapping) or segment not in current:
-                present = False
-                break
-            current = current[segment]
+        present, value = _resolve_path(payload, _path_segments(field.semantic_path))
         extracted.append(
             ExtractedSemanticField(
                 field_id=field.field_id,
                 semantic_path=field.semantic_path,
                 present=present,
-                value=current if present else None,
+                value=value,
             )
         )
     return tuple(extracted)
@@ -227,6 +317,8 @@ __all__ = [
     "SemanticExtractor",
     "SemanticField",
     "StructuredRecordExtractor",
+    "ValueState",
     "detect_semantic_changes",
     "extract_semantic_fields",
+    "value_state",
 ]
