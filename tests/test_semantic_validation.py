@@ -1,7 +1,6 @@
 import pytest
 
 from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
-
 from semantic_paths import (
     SemanticPathError,
     parse_semantic_path,
