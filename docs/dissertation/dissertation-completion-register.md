@@ -1,6 +1,6 @@
 # Dissertation Completion Register
 
-**Register version:** 0.3.0  
+**Register version:** 0.4.0  
 **Last reconciled:** 2026-12-27  
 **Status:** Initial controlling dashboard proposal; requires approval against the signed/approved dissertation proposal and institutional requirements.  
 **Repository:** `XXJanusXX/semantic-provenance` (authoritative dissertation repository)
@@ -31,7 +31,7 @@ RQ3 is methodological and has no separate confirmatory statistical hypothesis.
 |---|---|---|---|
 | H1 — Semantic fidelity | Sole primary | E1: B3 versus B1; approved semantic-fidelity endpoint and estimand | NOT_EXECUTED; endpoint conflict unresolved |
 | H2 — Reconciliation failure | Secondary | E2: B3 versus B1; approved reconciliation-failure definition | NOT_EXECUTED |
-| H3 — Semantic-loss detection | Secondary | E3: detector against independent ground truth on prespecified positive semantic-loss boundary cases | NOT_EXECUTED; independent ground-truth authority and population not established |
+| H3 — Semantic-loss detection | Secondary | E3: detector against independent ground truth on prespecified positive semantic-loss boundary cases | NOT_EXECUTED; sole-researcher blinded reference-assessment population and SAP eligibility not frozen |
 | H4 — Provenance continuity | Secondary | E4: B4 versus B3 | NOT_EXECUTED |
 
 The exact endpoint operationalisations, estimands, eligibility rules, thresholds, missing-outcome handling, multiplicity and statistical tests are governed by the approved Statistical Analysis Plan (SAP). This register does not amend that plan.
@@ -99,12 +99,12 @@ A chapter can be marked `CLOSED` only when:
 | RO3 | Ch. 1, 2, 3, 4, 5, 6 | Benchmark contracts, dataset/ground-truth controls, manifests, analysis and replication | Dataset rights; protocol/SAP freeze; DSRM gates; independent rerun | METHOD_DESIGN_PARTIAL; EMPIRICAL_NOT_EXECUTED |
 | H1 | Ch. 1, 3, 5, 6 | E1: B3 vs B1 | SF/SL decision; frozen SAP; authorized eligible dataset; independent review | NOT_EXECUTED |
 | H2 | Ch. 1, 3, 5, 6 | E2: B3 vs B1 | Frozen reconciliation-failure definition and SAP | NOT_EXECUTED |
-| H3 | Ch. 1, 3, 4, 5, 6 | E3: detector vs independent ground truth | Independent ground-truth authority/process, approved codebook, source evidence, detector-output separation, positive boundary-case definition and frozen population | NOT_EXECUTED |
+| H3 | Ch. 1, 3, 4, 5, 6 | E3: detector vs independent ground truth | Approved sole-researcher codebook, blinded assessment view, source-evidence ledger, label-population eligibility, positive boundary-case definition and frozen population | NOT_EXECUTED |
 | H4 | Ch. 1, 3, 4, 5, 6 | E4: B4 vs B3 | End-to-end provenance implementation and approved continuity endpoint | NOT_EXECUTED |
 
 ### 2.4 Reference-label authority — current protocol direction
 
-The reviewed proposal uploaded on 2026-12-27 (20-page Turnitin-rendered copy of the November 2026 proposal) explicitly requires H3 evaluation against independent ground truth on prespecified positive semantic-loss boundary cases (proposal pp. 9–10; Appendix E, p. 17). It allows a documented independent process to validate ground truth if human validation cannot be satisfied (p. 10), but it does not waive independence. PR #55's sole-researcher source-supported labels may form an initial annotation record; standing alone, they do not satisfy H3. Its repeat assessment can establish intra-rater consistency, not independent ground truth. A separately documented independent validation/adjudication step remains necessary unless an authorised protocol amendment changes this requirement. The evidence classes must remain distinct:
+The reviewed proposal uploaded on 2026-12-27 (20-page Turnitin-rendered copy of the November 2026 proposal) explicitly requires H3 evaluation against independent ground truth on prespecified positive semantic-loss boundary cases (proposal pp. 9–10; Appendix E, p. 17). It allows a documented independent process to validate ground truth if human validation cannot be satisfied (p. 10), but it does not waive independence. Under the researcher's clarified design, the principal researcher is the sole assessor. The reference assessment is procedurally independent of detector predictions and condition outcomes through frozen rules, opaque case IDs, blinded source/target review, a separate label ledger and pre-unblinding freeze. This is not inter-rater agreement, third-party adjudication or external replication. Repeat assessment measures intra-rater repeatability only. The sole-researcher method is now specified in a draft protocol; SAP and institutional review remain outstanding. The evidence classes must remain distinct:
 
 | Label source | Permitted description | Evidence boundary |
 |---|---|---|
@@ -113,9 +113,9 @@ The reviewed proposal uploaded on 2026-12-27 (20-page Turnitin-rendered copy of 
 | Optional second/external reviewer | Separate robustness assessment | Preserve the original researcher label and reviewer assessment independently |
 | Unresolved case | UNKNOWN | Do not force a determinate label |
 
-PR #55 proposes codebook/registry/inventory freeze, detector-output blinding until labels are frozen, evidence/rationale and append-only correction history, plus a predeclared repeat-assessment subset and washout interval. These are useful provenance safeguards, but do not replace the proposal's independent-ground-truth requirement for H3. The proposal does not prescribe a fixed number of annotators; it allows human validation or an independent documented validation process. PR #54's two-annotator validator is a software capability, not itself an approved sampling or annotation requirement.
+PR #55 supplied an initial single-researcher direction. The dedicated protocol in PR #61 makes the operational safeguards explicit: freeze/hash the codebook and inventory; mask detector, condition and outcome information; make case-level decisions from permitted source/target evidence; retain an append-only ledger; freeze the ledger before unblinding; and record the controlled join to detector outputs. The design is procedural independence within a sole-researcher study; it does not claim inter-rater reliability or external replication. PR #54's multi-annotator validator remains an optional software feature, not a study requirement.
 
-**Decision against the reviewed proposal:** do not adopt PR #55's sole-researcher procedure as the complete H3 reference-label protocol. It may be retained as a researcher annotation and audit-trail component only if an independent validation step is added and approved. Any deviation requires authorised proposal/protocol/SAP amendment before confirmatory execution.
+**Decision for this study's design:** adopt sole-researcher blinded reference assessment as the proposed H3 procedure, documenting that independence is procedural separation from detector and condition outcomes, not a second assessor. Preserve the single-assessor bias limitation, source authority, label provenance, conservative UNKNOWN handling and intra-rater repeatability. This procedure remains provisional until reconciled with the approved SAP and any applicable institutional determination. It does not authorize empirical assessment or execution.
 
 ## 6. DSRM and governance control
 
@@ -339,6 +339,7 @@ Formatting is a parallel production workstream, not evidence of research closure
 | 0.1.0 | 2026-12-27 | Initial six-chapter, three-RQ/four-H, DSRM, experiment, evidence and approval control register. |
 | 0.2.0 | 2026-12-27 | Refreshed PR ledger; recorded sole-researcher reference-label proposal, synthetic oracle distinction, B0 reference runner, execution evidence envelope and proposed mixed PR topology policy. |
 | 0.3.0 | 2026-12-27 | Reconciled against the uploaded reviewed proposal: H3 retains independent ground truth; sole-researcher labels and intra-rater repeat assessment alone are insufficient; H1 SF is the sole primary endpoint; H2 RFR and H4 PC comparisons and B5 deferral confirmed. |
+| 0.4.0 | 2026-12-27 | Applied user clarification: sole researcher performs H3 reference assessment with procedural independence from detector/condition outcomes; added explicit blind workflow, source-evidence ledger, unblinding control, source/oracle strata and repeatability limits. Pending SAP/institutional reconciliation. |
 
 ## 15. Immediate critical path
 
@@ -448,4 +449,26 @@ Therefore:
 
 ### 17.6 Updated controlling conclusion
 
-The proposal baseline supports the three-RQ/four-H structure, H1 SF as the primary endpoint, B3-vs-B1 H1/H2 comparisons, H3 independent ground truth, B4-vs-B3 H4 comparison, and B5/DLT deferral. The remaining critical protocol dependency is to obtain and reconcile the exact approved SAP and approval record, plus define an independent H3 ground-truth validation process. The uploaded proposal does not authorize dataset admission, human recruitment, pilot execution or confirmatory execution.
+The proposal baseline supports the three-RQ/four-H structure, H1 SF as the primary endpoint, B3-vs-B1 H1/H2 comparisons, H3 independent ground truth, B4-vs-B3 H4 comparison, and B5/DLT deferral. The remaining critical protocol dependency is to obtain and reconcile the exact approved SAP and approval record, plus define an sole-researcher blinded H3 reference-assessment process. The uploaded proposal does not authorize dataset admission, human recruitment, pilot execution or confirmatory execution.
+
+
+## 18. Sole-researcher reference validation clarification — 2026-12-27
+
+The researcher has explicitly designated the principal researcher as the sole assessor and reference-label authority. The intended independence is **procedural independence from detector predictions, model/condition outcomes and hypothesis results**. It is achieved through a frozen inventory and decision rules, opaque case identifiers, a blind source/target assessment view, a separate reference-label ledger, ledger freeze/hash before unblinding, and a controlled post-freeze join to detector results.
+
+The repository protocol is `docs/rq1-sole-researcher-reference-validation-protocol-v0.1.md` (proposed in PR #61). The codebook, benchmark design, H3 statement, readiness matrix, boundaries, dissertation traceability matrix and README have corresponding updates on the same branch.
+
+The sole-researcher method does not claim inter-rater agreement, third-party adjudication, or independent external replication. Intra-rater repeat assessment is reported only as repeatability. Source-derived labels are limited to the named source record and permitted context; deterministic synthetic oracle labels are a separate stratum limited to the generator/operator specification. The frozen SAP must state which strata enter H3 and how they are reported.
+
+This is a provisional procedural specification, not an authorization. No dataset acquisition, annotation exercise, pilot, or confirmatory execution is authorized by this PR. SAP alignment, institutional determination and applicable execution gates remain separate.
+
+| Control | Current position |
+|---|---|
+| Sole assessor | Design decision recorded; principal researcher |
+| Detector/condition blinding | Specified in protocol and codebook; not yet empirically exercised |
+| Source/target evidence ledger | Schema/procedure specified; no empirical label ledger exists |
+| Synthetic oracle stratum | Separate, generator-bounded stratum; no admitted benchmark |
+| Source-derived stratum | Sole-researcher assessed; no source cases acquired/admitted |
+| Intra-rater repeatability | Required design element; subset/washout not frozen |
+| SAP population and analysis | Not frozen/verified |
+| Institutional determination and execution authorization | Not evidenced; no empirical execution authorized |
