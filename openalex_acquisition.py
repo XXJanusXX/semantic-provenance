@@ -25,6 +25,7 @@ LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 PROVIDER_LICENSE_URL = "https://help.openalex.org/data/licenses/"
 SOURCE_CITATION = "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/"
 DOI_PATTERN = re.compile(r"https?://doi\.org/10\.\d{4,9}/\S+", re.IGNORECASE)
+OPENALEX_ID_PATTERN = re.compile(r"https://openalex\.org/W[0-9]+")
 SELECT_FIELDS = (
     "id",
     "doi",
