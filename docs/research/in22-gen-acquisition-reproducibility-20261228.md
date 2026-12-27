@@ -47,13 +47,23 @@ This does not establish provider-snapshot reproducibility because the original p
 
 The comparison utility's overall status remains `DIFFERENCES FOUND` by design because the provider snapshot inventories are not comparable. This status must not be interpreted as a decoded dataset mismatch.
 
+## Runtime environment recorded by the researcher
+
+- Python: `3.13.5`
+- `datasets`: `5.2.0`
+- `huggingface_hub`: `2.8.0`
+- `pyarrow`: `27.0.0`
+- OS/kernel: Darwin `27.2.0`
+- Architecture: `arm64`
+
+The runtime details above were reported from the local acquisition environment. They do not constitute a cross-machine replication.
+
 ## Limitations and outstanding checks
 
 1. Preserve both acquisition directories and both manifests unchanged.
-2. Record Python, `datasets`, `huggingface_hub`, `pyarrow`, OS and architecture versions for the acquisition runtime.
-3. Retain the JSON output from `scripts/compare_in22_gen_acquisitions.py --json` as execution evidence. The output should be checked for valid JSON and its exact path/size/hash recorded.
-4. A future acquisition should preserve provider snapshot inventory from the outset. Do not retrofit or imply a historical provider inventory for the original acquisition.
-5. Dataset eligibility, URL-grouping policy, source/document leakage limitations, translation/reference suitability, and the approved statistical analysis plan remain separate research decisions.
+2. Re-run JSON report generation after the comparison utility's JSON-output correction, validate it with `python -m json.tool`, and record the final file's path, size and SHA-256.
+3. A future acquisition should preserve provider snapshot inventory from the outset. Do not retrofit or imply a historical provider inventory for the original acquisition.
+4. Dataset eligibility, URL-grouping policy, source/document leakage limitations, translation/reference suitability, and the approved statistical analysis plan remain separate research decisions.
 
 ## Admission state
 
