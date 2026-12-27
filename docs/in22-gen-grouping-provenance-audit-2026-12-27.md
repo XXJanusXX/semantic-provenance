@@ -75,3 +75,62 @@ This is a consistency diagnostic only. It does not establish the provider's form
 The audit is read-only and was run locally against the revision stated above. The console output reported:
 
 `AUDIT COMPLETE — read-only; no partitions or admission decision created.`
+
+
+## 7. Targeted inspection results (local execution)
+
+The expanded read-only audit inspected all 22 cross-domain context groups, both multiple-URL groups, and the repeated Tamil value.
+
+### 7.1 Cross-domain context groups
+
+All 22 groups are included in the captured console output. The examples demonstrate that a shared context hash can occur across different domain labels and candidate English sentences. Examples include Mangal Pandey records across culture/education, Bagh Caves across culture/tourism, and multiple government/news records.
+
+This is not evidence that the rows share a source document. The provider's dataset card defines `context` as a **three-sentence context window**, typically including one sentence before and one after the candidate sentence. Therefore, context is a contextual text field, not a documented document identifier. It must not be used as the source-document key. The observed cross-domain collisions further reinforce that decision.
+
+### 7.2 Multiple-URL groups
+
+Two groups were reported:
+
+- Rows 562 and 803 share `https://en.wikipedia.org/wiki/Banking_in_India` but have different context windows and domains. This is consistent with multiple candidate sentences being extracted from one article.
+- Rows 607 and 841 use two spellings of the Wikipedia maintenance-template page URL (`Maintainance` versus `Maintenance`). These may be aliases or distinct page paths; canonical equivalence has not been established. Preserve both raw URLs and verify redirects/canonical page identity before grouping them together.
+
+A second example of a shared URL across domains is rows 572 and 718 (Banking Regulation Act, 1949); other shared-URL examples are present in the targeted output. This supports URL/article identity as a useful Wikipedia grouping signal, but it does not establish a complete source-level key for web records.
+
+### 7.3 Repeated Tamil value
+
+Rows 302 and 325 contain exactly the same Tamil string, while their English candidate sentences differ materially:
+
+- Row 302 English: “This has brought focused attention of all concerned towards chemical-free farming, including organic farming, and techniques that recover, revitalize, and restore the soil and the environment.”
+- Row 325 English: “It is submitted that thereafter the elections to the State Assembly were held on 11.04.2019 and Shri Y. Jaganmohan Reddy became the Chief Minister and took oath on 30.05.2019.”
+
+The Tamil value in both rows describes the latter political/election sentence, not the former agriculture sentence. This is a strong **candidate alignment anomaly** for row 302. It is not yet a formally adjudicated translation error: retain the raw record, flag it in a data-quality issue register, and seek corroboration from the provider's source/parallel data. Do not silently correct it, remove it, or use it as a reference label.
+
+## 8. Authoritative provider metadata reconciliation
+
+The AI4Bharat Hugging Face dataset card states:
+
+- IN22-Gen is a 1,024-sentence evaluation subset drawn from Wikipedia and web sources, distributed across 22 Indic languages and 506 translation directions.
+- The `context` field is a three-sentence context window, typically one sentence before and one after the candidate.
+- The `url` field is the English article URL and is available only for Wikipedia-sourced candidates.
+- The dataset card's source/domain distribution is balanced exactly as observed in this local audit (512 web, 512 Wikipedia; 40 per source/domain cell, except 32 per source in news).
+- The dataset card identifies CC-BY-4.0 and requires agreement to gated access conditions to access files.
+
+Consequently, the 512 blank URLs for `source=web` are **expected by the published schema**, not missingness defects. The prior requirement to investigate their absence as a possible provenance defect is superseded. Web-source article identity remains unexposed in the published fields, however, and is still a limitation for document-level leakage control.
+
+The dataset card points to Appendix E of the IndicTrans2 preprint for detailed curation, annotation, and quality-control procedures. That appendix should be reviewed and cited in the dissertation before making claims about the independence or nature of translation references. Dataset card alignment and the CC-BY-4.0 label do not by themselves establish independent ground truth for LENS Semantic Fidelity.
+
+## 9. Updated grouping assessment
+
+- **Context:** not a document identifier; do not use alone as a partition key.
+- **Wikipedia:** raw article URL is the strongest currently exposed document-level grouping signal. Preserve raw values; canonicalize only after deterministic redirect/alias verification. Rows sharing the same verified canonical article URL must remain in one partition.
+- **Web:** the dataset card confirms URLs are intentionally unavailable. No provider-exposed web document identifier is present in the inspected schema. Document-level leakage cannot currently be ruled out for these rows using the available metadata.
+- **Context overlap:** retain as an additional related-record diagnostic, not a substitute for source-document identity. If a validated source ID becomes available, use it; otherwise group exact/near-duplicate contexts conservatively only as an explicitly labelled proxy and disclose the limitation. Do not claim this resolves document-level leakage.
+- **Tamil row 302:** flag as a suspected alignment anomaly pending corroboration; preserve original content and maintain a separate issue record.
+- **Admission:** remains **NOT ADMITTED** for confirmatory RQ1. The dataset may still be useful for a constrained diagnostic or descriptive study if the approved protocol defines its role and limitations, but it cannot yet support an unqualified confirmatory RQ1 claim.
+
+## 10. External source
+
+AI4Bharat, *IN22-Gen dataset card*, Hugging Face. The card defines the context and URL fields, source/domain distribution, evaluation scope, access gate, and points to the paper's Appendix E:
+https://huggingface.co/datasets/ai4bharat/IN22-Gen
+
+The card cites Gala et al. (2023), *IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages*, Transactions on Machine Learning Research, and links the preprint (arXiv:2305.16307). Review Appendix E before finalizing claims about reference construction and quality control.
