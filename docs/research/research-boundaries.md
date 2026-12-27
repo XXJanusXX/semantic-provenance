@@ -23,7 +23,7 @@ This document defines public claim boundaries for the research. It is intended t
 ## Empirical evidence
 
 - Pilot, exploratory and confirmatory evidence must be labelled distinctly.
-- Confirmatory claims require frozen protocols, benchmark definitions, independent ground truth and the applicable analysis plan.
+- Confirmatory claims require frozen protocols, benchmark definitions, a prespecified reference-label process separated from detector predictions and condition-level outcomes, and the applicable analysis plan. Under the sole-researcher design, the principal researcher is the sole assessor and must complete source-evidence-based reference decisions while blinded to detector predictions and outcome metrics. Report this as sole-researcher reference assessment, not inter-rater adjudication or independent external validation; disclose the limits of single-assessor interpretation and preserve repeatability checks separately.
 - Failed executions, missing outcomes, unknown classifications and exclusions must be reported transparently.
 - A successful software test suite or CI workflow is not equivalent to scientific validation.
 - Negative and inconclusive findings are valid research outcomes and must not be omitted.
