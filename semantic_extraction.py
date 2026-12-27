@@ -5,7 +5,7 @@ from free text or perform model-based semantic parsing.
 """
 from __future__ import annotations
 
-import json
+import ast
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -182,11 +182,9 @@ def _path_segments(path: str) -> tuple[str | int, ...]:
                 if end >= len(path) or end + 1 >= len(path) or path[end + 1] != "]":
                     raise ValueError(f"invalid quoted key in semantic path: {path}")
                 token = path[close : end + 1]
-                if quote == "'":
-                    token = '"' + token[1:-1].replace('"', '\\"') + '"'
                 try:
-                    key = json.loads(token)
-                except json.JSONDecodeError as exc:
+                    key = ast.literal_eval(token)
+                except (SyntaxError, ValueError) as exc:
                     raise ValueError(f"invalid quoted key in semantic path: {path}") from exc
                 if not isinstance(key, str) or not key:
                     raise ValueError(f"quoted semantic path key must be non-empty: {path}")
