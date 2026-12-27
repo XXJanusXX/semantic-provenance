@@ -46,7 +46,7 @@ def inventory(
     key: str,
     label: str,
     base: Path,
-) -> dict[str, dict[str, Any]]:
+) -> dict[str, dict[str, Any]] | None:
     """Validate/index an inventory, or hash a legacy local dataset directory."""
     if key not in manifest:
         if key == "provider_snapshot":
@@ -55,7 +55,7 @@ def inventory(
                 "provider snapshot comparison is unavailable for this acquisition.",
                 file=sys.stderr,
             )
-            return {}
+            return None
         legacy_dir = base / "dataset"
         if not legacy_dir.is_dir():
             raise ValueError(
@@ -101,7 +101,15 @@ def inventory(
             raise ValueError(f"{label} {key} has invalid size for {path}")
         if not isinstance(digest, str) or not SHA256_PATTERN.fullmatch(digest):
             raise ValueError(f"{label} {key} has invalid SHA-256 for {path}")
-        indexed[path] = item
+        directory = section.get("directory")
+        if isinstance(directory, str) and directory:
+            prefix = directory.rstrip("/") + "/"
+            if path.startswith(prefix):
+                path = path[len(prefix):]
+        indexed[path] = {
+            **item,
+            "path": path,
+        }
     return indexed
 
 
@@ -114,6 +122,19 @@ def compare_inventory(
 ) -> dict[str, Any]:
     left = inventory(original, key, "Original", original_dir)
     right = inventory(reacquired, key, "Reacquired", reacquired_dir)
+    if left is None or right is None:
+        return {
+            "comparable": False,
+            "reason": "A file inventory is unavailable for one acquisition.",
+            "original_files": None if left is None else len(left),
+            "reacquired_files": None if right is None else len(right),
+            "identical_files": None,
+            "changed_files": [],
+            "added_files": [],
+            "removed_files": [],
+            "byte_identical": None,
+        }
+
     common = left.keys() & right.keys()
     changed = sorted(
         path
@@ -125,6 +146,7 @@ def compare_inventory(
     removed = sorted(left.keys() - right.keys())
     identical = len(common) - len(changed)
     return {
+        "comparable": True,
         "original_files": len(left),
         "reacquired_files": len(right),
         "identical_files": identical,
@@ -211,6 +233,10 @@ def main() -> int:
         print(f"Same revision: {report['same_revision']}")
         for key, result in report["inventories"].items():
             print(f"\n{key}")
+            if not result["comparable"]:
+                print("  Comparison:       NOT COMPARABLE")
+                print(f"  Reason:           {result['reason']}")
+                continue
             print(f"  Original files:   {result['original_files']}")
             print(f"  Reacquired files: {result['reacquired_files']}")
             print(f"  Identical files:  {result['identical_files']}")
@@ -229,7 +255,10 @@ def main() -> int:
 
     all_identical = (
         report["same_revision"]
-        and all(item["byte_identical"] for item in report["inventories"].values())
+        and all(
+            item["comparable"] and item["byte_identical"]
+            for item in report["inventories"].values()
+        )
         and report["same_splits"]
         and report["same_admission"]
     )
