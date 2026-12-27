@@ -39,9 +39,9 @@ The principal researcher performs the reference assessment independently of the 
 5. Freeze and hash the completed label ledger before unblinding detector predictions or joining reference labels to detector outputs.
 6. Preserve the unblinding event, join script/version, joined-dataset digest and any deviations.
 
-## 4. Legacy multi-reviewer workflow — superseded for this study
+## 4. Multi-reviewer workflow — not part of this study's current design
 
-The earlier two-annotator/inter-rater and third-adjudicator procedure is not part of the current sole-researcher design. Existing software capabilities for multiple annotators may remain as optional technical features, but must not be represented as a research requirement or used to generate a separate confirmatory label set unless the approved proposal/protocol is formally amended.
+This study uses the principal researcher as the sole assessor. A second-annotator/inter-rater/third-adjudicator workflow is not a research requirement or a source of confirmatory labels in this design. Existing software capabilities for multiple annotators may remain as optional technical features, but must not be represented as a requirement or used to create a separate confirmatory label set unless a formally approved protocol amendment changes the design.
 
 ## 5. Reference-label authority
 
@@ -53,7 +53,7 @@ The earlier two-annotator/inter-rater and third-adjudicator procedure is not par
 4. Select exactly one label.
 5. Record a concise rationale and evidence reference. Record source/target values where the annotation interface permits.
 6. If uncertain, use `UNKNOWN`; do not guess.
-7. Submit independently without seeing the other annotator's labels.
+7. Complete the assessment before any detector predictions, condition outcomes or hypothesis results are unblinded.
 
 ## 5.2 Source-derived and real-world cases
 
