@@ -10,25 +10,27 @@
     "semantic_schema_version": { "const": "0.1.0" },
     "registry_id": { "type": "string", "minLength": 1 },
     "invariants": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
+        "type": "object", "additionalProperties": false,
         "required": ["invariant_id", "description", "semantic_path", "category", "criticality", "comparator", "applicability"],
         "properties": {
-          "invariant_id": { "type": "string", "minLength": 1 },
+          "invariant_id": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$" },
           "description": { "type": "string", "minLength": 1 },
-          "semantic_path": { "type": "string", "pattern": "^\\$(\\.[A-Za-z_][A-Za-z0-9_]*)*$" },
+          "semantic_path": { "type": "string", "minLength": 1, "pattern": "^\\$" },
           "category": { "enum": ["ENTITY", "RELATION", "ATTRIBUTE", "CONSTRAINT", "EVENT", "TEMPORAL", "MODALITY", "POLARITY", "QUANTITY", "OTHER"] },
           "criticality": { "enum": ["REQUIRED", "OPTIONAL"] },
           "comparator": { "enum": ["EXACT", "SET_EQUAL", "NUMERIC_TOLERANCE"] },
           "tolerance": { "type": "number", "minimum": 0 },
           "applicability": { "enum": ["ALWAYS", "WHEN_PRESENT", "CONTEXTUAL"] },
-          "rationale": { "type": "string" },
+          "applicability_rationale": { "type": "string", "minLength": 1 },
+          "failure_modes": { "type": "array", "uniqueItems": true, "items": { "enum": ["OMISSION", "SUBSTITUTION", "POLARITY_REVERSAL", "RELATION_CHANGE", "TEMPORAL_SHIFT", "MODALITY_CHANGE", "QUANTITY_UNIT_ERROR", "CONTRADICTION"] } },
+          "rationale": { "type": "string", "minLength": 1 },
           "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
         },
         "allOf": [
-          { "if": { "properties": { "comparator": { "const": "NUMERIC_TOLERANCE" } }, "required": ["comparator"] }, "then": { "required": ["tolerance"] } }
+          { "if": { "properties": { "comparator": { "const": "NUMERIC_TOLERANCE" } }, "required": ["comparator"] }, "then": { "required": ["tolerance"] }, "else": { "not": { "required": ["tolerance"] } } },
+          { "if": { "properties": { "applicability": { "const": "CONTEXTUAL" } }, "required": ["applicability"] }, "then": { "required": ["applicability_rationale"] } }
         ]
       }
     }
