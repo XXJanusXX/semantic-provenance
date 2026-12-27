@@ -8,7 +8,6 @@ from ollama_adapter import OllamaChatAdapter
 from ollama_model_identity import OllamaModelIdentity
 from synthetic_cases import generate_synthetic_boundary_cases
 
-
 ROOT = Path(__file__).parents[1]
 SEMANTIC_SCHEMA = json.loads(
     (ROOT / "schemas" / "semantic-representation.schema.json").read_text(encoding="utf-8")
