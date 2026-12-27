@@ -102,3 +102,6 @@ python scripts/audit_in22_gen_groups.py
 The audit reports source/domain URL coverage, context-group consistency, language-column duplicate counts, and word-count diagnostics. Its targeted inspection sections print every multi-row context group that crosses domains, every multi-row context group containing multiple non-empty URLs, and the row-level records for repeated Tamil values. English and Tamil excerpts are included to support manual source-record inspection.
 
 This diagnostic does not establish document identity, select a partition key, create partitions, assign labels, exclude records, or admit the dataset. Review the output against authoritative provider metadata and record each disposition in the versioned research protocol before any partitioning.
+
+
+The audit also prints a Wikipedia article-URL grouping profile (unique raw URLs, group-size distribution, and repeated-URL row groups). This is a diagnostic inventory only: it does not canonicalize redirects or automatically create partitions. For the repeated Tamil value, it prints the full context excerpt and whether the row's English candidate sentence occurs within that context, to help distinguish a candidate alignment defect from a context-window interpretation issue.
