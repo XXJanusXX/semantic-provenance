@@ -65,6 +65,19 @@ The runtime details above were reported from the local acquisition environment. 
 3. A future acquisition should preserve provider snapshot inventory from the outset. Do not retrofit or imply a historical provider inventory for the original acquisition.
 4. Dataset eligibility, URL-grouping policy, source/document leakage limitations, translation/reference suitability, and the approved statistical analysis plan remain separate research decisions.
 
+## Final local comparison report integrity
+
+After the comparison utility's JSON-mode correction, the researcher regenerated
+`data/external/in22_gen_acquisition_comparison.json` and successfully validated
+it with `python -m json.tool`.
+
+- JSON validation: passed (exit status 0).
+- SHA-256: `6990515c6573a3020c23b206d07a9ad58afb790980a8825bd0833da4c582c20f`
+- Local report path: `data/external/in22_gen_acquisition_comparison.json`
+
+The JSON report was generated after the corrected utility was fetched and executed
+locally. The hash above is the value reported by the researcher.
+
 ## Admission state
 
 `PENDING_RESEARCHER_REVIEW`
