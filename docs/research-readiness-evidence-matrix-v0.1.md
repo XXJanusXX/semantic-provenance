@@ -30,7 +30,7 @@ The approved proposal is the controlling research-scope reference. It establishe
 |---|---|---|---|---|
 | H1 — Explicit semantic governance improves semantic fidelity versus direct transformation baseline | Primary | Predeclared semantic-fidelity endpoint, comparison population, effect estimate and uncertainty | Semantic representation, invariant evaluation and deterministic benchmark runner | Final operational definition, estimand, scale, analysis population, missingness, test and sample-size rationale in approved SAP; no outcome data |
 | H2 — Explicit semantic governance reduces reconciliation failure rate | Secondary | Predeclared failure definition, denominator and between-condition comparison | Reconciliation taxonomy and run accounting | Freeze failure definition, denominator, estimand and analysis method; no outcome data |
-| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Adjudicated positive-case inventory, selected performance measure and uncertainty | Synthetic boundary generator, annotation contracts and reconciliation outputs | Independent ground truth, metric/threshold, confidence interval and sample-size rationale; no adjudicated evaluation |
+| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Frozen positive-case inventory, sole-researcher source-evidence assessment blinded to detector/condition outcomes, selected performance measure and uncertainty | Synthetic boundary generator, provisional sole-researcher codebook and reconciliation outputs | Frozen blinding and label-ledger protocol, source-authority rules, metric/threshold, confidence interval and sample-size rationale; no empirical evaluation |
 | H4 — Cryptographic provenance improves provenance continuity versus condition without those mechanisms | Secondary | Predeclared provenance continuity/verification endpoint and comparison | Canonicalization, signing, trust checks, graph and bundle verification | Operational definition, comparison condition, estimand and analysis method; no empirical comparison |
 
 RQ3 remains methodological and has no separate confirmatory hypothesis. The matrix intentionally does not select tests, thresholds, sample size, effect sizes, alpha allocation or missing-data handling.
@@ -57,20 +57,23 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 
 **Current dataset decision:** IN22-Gen/IN22-Conv are the primary Dravidian-language benchmark candidates, conditional on institutional review, exact access-term verification, revision pinning and formal admission. The initial candidate language subset is Tamil, Telugu, Kannada and Malayalam. OpenAlex is supplementary only. No records have been downloaded, acquired, admitted, frozen or annotated. The source register is a candidate inventory, not evidence that these sources were used.
 
-## 5. Annotation and ground-truth gate
+## 5. Sole-researcher reference-assessment gate
+
+The principal researcher is the sole assessor and reference-label decision-maker. In this design, independence means **procedural separation from detector predictions, condition identities and outcome results**. It does not mean inter-rater independence, a third-party adjudicator or independent external replication. This design is proposed and remains subject to the approved proposal, institutional determination and frozen SAP.
 
 | Gate ID | Required evidence | Existing artifact | Status | Closure criterion |
 |---|---|---|---|---|
-| A-01 | Versioned annotation codebook | `docs/semantic-preservation-annotation-codebook-v0.1.md` | DRAFT | Expert/investigator review and approved version |
-| A-02 | Final invariant applicability rules and case unit | Semantic representation and benchmark design | DRAFT | Explicitly approved case/invariant annotation unit |
-| A-03 | Annotator qualification and conflict-of-interest rules | Not recorded | PENDING | Documented selection and conflict checks |
-| A-04 | Independent annotation procedure | Provisional codebook | DRAFT | Two distinct annotators, blinded independent labels |
-| A-05 | Frozen annotation inventory | No inventory | NOT STARTED | Inventory digest fixed before annotation |
-| A-06 | Adjudication procedure | Provisional codebook; `annotation.py` | DRAFT | Third independent adjudicator and reasoned decisions |
-| A-07 | Agreement reporting | Cohen's kappa implementation | ENGINEERING COMPLETE | Approved statistic/reporting policy and real annotation data |
-| A-08 | Ground-truth release | No empirical ground truth | BLOCKED | Preserve original votes, adjudication, evidence references and provenance |
+| A-01 | Versioned sole-researcher codebook | `docs/semantic-preservation-annotation-codebook-v0.1.md` | DRAFT | Investigator review, approved version and dated freeze |
+| A-02 | Final invariant applicability rules and case unit | Semantic representation and benchmark design | DRAFT | Frozen invariant registry, comparator, applicability and evidence rules |
+| A-03 | Sole-assessor role and conflict/positionality statement | Not recorded | PENDING | Record researcher role, domain familiarity, known prior exposure, potential conflicts and mitigation |
+| A-04 | Detector/condition blinding and evidence separation | Provisional codebook; benchmark design update branch | DRAFT | Opaque case IDs; detector predictions, model/condition identity and outcome metrics hidden until label ledger frozen |
+| A-05 | Frozen case inventory | No inventory | NOT STARTED | Inventory and source-group digests fixed before assessment |
+| A-06 | Append-only sole-researcher label ledger | Codebook draft; annotation software | DRAFT | One decision per case/invariant with source/target evidence, rationale, applicability, uncertainty, assessor, timestamp and codebook digest |
+| A-07 | Intra-rater repeatability | Provisional repeat-assessment design | PENDING | Predeclared subset and washout interval; exact agreement and label-transition table; describe only as intra-rater repeatability |
+| A-08 | Reference-label release and detector join | No empirical label ledger | BLOCKED | Freeze/hash ledger before unblinding; preserve unblinding event, join script and joined-data digest; report UNKNOWN/missing and deviations |
 
-Synthetic generator labels remain engineering fixtures. They must not be described as independently adjudicated empirical ground truth.
+Synthetic oracle outcomes remain a separate label stratum bounded to the encoded generator/operators and invariant outcomes. Do not pool them with sole-researcher source-assessed labels without an approved, justified SAP estimand and explicit stratum reporting. No empirical annotation or validation run is authorized by this matrix.
+
 
 ## 6. Statistical Analysis Plan gate
 
@@ -95,7 +98,7 @@ The SAP freeze function's approval-reference field is a software gate only. It d
 |---|---|---|
 | E-01 | Approved research protocol under applicable institutional/investigator process | BLOCKED |
 | E-02 | Dataset admission and handling approval | BLOCKED |
-| E-03 | Approved annotation instrument and independent annotator arrangements | BLOCKED |
+| E-03 | Approved sole-researcher reference-assessment instrument, blinding procedure and label-ledger controls | BLOCKED |
 | E-04 | Frozen SAP and verified approval evidence | BLOCKED |
 | E-05 | Explicit authorization for any pilot or confirmatory execution | BLOCKED |
 | E-06 | Approved condition manifests, seeds, environment and stopping/failure rules | BLOCKED |
@@ -131,8 +134,8 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 4. Pin the exact IN22 revision and verify CC-BY-4.0 terms, attribution and the account-information access gate before authorized acquisition.
 5. Inspect the acquired IN22 language subset and record its eligibility decision before benchmark construction.
 6. Retain OpenAlex only as a supplementary source-grounded metadata benchmark, subject to its separate admission gate.
-7. Finalise the annotation instrument and independent annotation arrangements.
-8. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
+7. Finalise the sole-researcher codebook, blinded reference-assessment workflow, source-authority rules, append-only label ledger and intra-rater repeatability design.
+8. Complete the SAP only after the benchmark population, H3 label-source strata, sole-researcher blinding/reference-assessment process, endpoints and missing-outcome rules are sufficiently defined.
 9. Obtain explicit execution authorization before any pilot or confirmatory work.
 10. Validate source-reference completeness and register integrity against real, independently admitted source records before dataset admission.
 11. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
