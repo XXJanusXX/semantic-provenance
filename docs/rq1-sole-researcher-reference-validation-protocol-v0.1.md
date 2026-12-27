@@ -6,7 +6,7 @@
 
 ## 1. Meaning and limits of procedural blinding
 
-The principal researcher conducts the initial assessment alone. This provides procedural separation from detector predictions, model/condition outcomes, metric outputs and hypothesis results; it does not itself establish independent ground truth for H3. Reports must call these outputs sole-researcher reference assessments and disclose the limitations of a single assessor. H3's independent-ground-truth requirement remains separate and must be satisfied through a ground-truth basis whose authority, independence and eligible population are defined in the approved protocol and frozen SAP. The proposal does not prescribe exactly two annotators or a third adjudicator.
+The principal researcher conducts the independent reference assessment alone. Independence is procedural and evidentiary: decisions are grounded in frozen source evidence, declared invariants and prespecified rules, and are made without access to detector predictions, condition outcomes, metric outputs or hypothesis results. This sole-researcher process may establish H3 ground truth for the defined eligible cases; it does not claim inter-rater reliability or independent-person replication. The proposal does not prescribe exactly two annotators or a third adjudicator. The SAP must freeze the source/oracle authority, eligible population, performance criterion and analysis.
 
 ## 2. Pre-assessment freeze
 
@@ -60,7 +60,7 @@ Known transformation generators may supply `SYNTHETIC_ORACLE_LABELS` when their 
 
 ### 5.3 Analysis separation and H3 eligibility
 
-Do not pool source-derived sole-researcher labels with synthetic oracle labels as if they have identical authority. Source-derived sole-researcher labels are not, by themselves, independent ground truth and cannot alone satisfy H3. A deterministic synthetic oracle may serve as an independent reference only for the controlled cases and operators it defines, provided the oracle is generated independently of detector outputs, kept separate from detector inputs, frozen before unblinding and admitted by the SAP. It does not establish ground truth for real-world/source-derived cases. The frozen SAP must specify which independently grounded strata contribute to H3, why they are eligible, and how each stratum will be reported. If a stratum lacks an eligible independent reference basis, it must not be used for confirmatory H3. No confirmatory stratum or endpoint is selected by this document.
+Do not pool source-derived sole-researcher labels with synthetic oracle labels as if they have identical authority. Sole-researcher source-derived labels may serve as H3 independent reference ground truth for the bounded source-fidelity construct when they are based on an identified source authority, prespecified invariants and evidence rules, and are recorded before detector outputs or condition outcomes are revealed. They do not assert wider-world truth beyond that source/context. A deterministic synthetic oracle may serve as reference ground truth for the controlled cases and operators it defines, provided its expected outcomes are fixed independently of detector outputs, kept separate from detector inputs, frozen before unblinding and admitted by the SAP. Report source-derived and synthetic strata separately unless a justified estimand permits aggregation. The SAP must specify their eligibility and reporting. No confirmatory stratum or endpoint is selected by this document.
 
 ## 6. Repeatability and bias controls
 
@@ -87,7 +87,7 @@ After unblinding:
 
 ## 8. Governance boundaries
 
-This document does not authorize dataset acquisition, empirical annotation, pilot or confirmatory execution. Before H3 execution, reconcile the exact approved SAP and applicable institutional determination with this procedure. If the controlling authority requires independent external review, a sole-researcher-only process cannot waive that requirement; obtain a formal approved amendment or perform the required review.
+This document does not authorize dataset acquisition, empirical annotation, pilot or confirmatory execution. Before H3 execution, reconcile the exact approved SAP and applicable institutional determination with this procedure. If a controlling institutional or supervisory determination explicitly requires external review, follow that determination; the proposal itself does not prescribe a second annotator or third adjudicator.
 
 ## 9. Acceptance checklist
 
