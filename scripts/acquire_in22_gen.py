@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Acquire a pinned copy of AI4Bharat/IN22-Gen and write integrity manifests.
 
