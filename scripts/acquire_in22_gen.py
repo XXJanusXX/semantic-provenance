@@ -6,7 +6,6 @@ The acquisition preserves a pinned Hugging Face repository snapshot separately
 from the decoded datasets representation. It never commits dataset payloads.
 Authenticate first with the Hugging Face CLI.
 """
-
 from __future__ import annotations
 
 import argparse
