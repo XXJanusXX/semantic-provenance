@@ -54,7 +54,7 @@ The exact endpoint operationalisations, estimands, eligibility rules, thresholds
 5. Recommendations  
 6. Conclusion  
 
-The institutional guidelines specify Harvard referencing. The existing Chapter 4 Framework Design and Implementation draft is to be repositioned as implementation-analysis content within Chapter 4, not retained as a separate chapter.
+The institutional guidelines specify Harvard referencing. The existing Chapter 4 Analysis and Interpretation draft is to be repositioned as implementation-analysis content within Chapter 4, not retained as a separate chapter.
 
 This is the working structure and is not represented as institutionally approved until checked against the controlling requirements.
 
@@ -261,7 +261,7 @@ Populate this index with immutable identifiers and links. Do not record an artif
 - [ ] Literature archive inventoried and deduplicated.
 - [ ] Search strategy, sources, dates and screening decisions documented.
 - [ ] Inclusion/exclusion log and source-level eligibility retained.
-- [ ] DOI, author, title, year, venue and APA 7 metadata verified.
+- [ ] DOI, author, title, year and venue metadata verified; Harvard author-date bibliography normalized.
 - [ ] Critical synthesis compares methods, evidence and limitations.
 - [ ] Novelty boundary reconciled with prior art; no unsupported first/unique claims.
 - [ ] Gaps tied explicitly to objectives and RQs.
@@ -279,46 +279,42 @@ Populate this index with immutable identifiers and links. Do not record an artif
 - [ ] G1–G5 closure evidence indexed.
 - [ ] Explicit authorization recorded before applicable execution.
 
-### Chapter 4 — Framework Design and Implementation
-- [ ] Architecture and contracts trace to RQ1/RQ2.
-- [ ] Implementation versions and design decisions recorded.
-- [ ] Software tests and CI results tied to immutable commits.
-- [ ] Cryptographic claims limited to demonstrated end-to-end properties.
-- [ ] SCI-10/11/13 case-level data reconciled and recalculated.
-- [ ] Measurement-provenance chain complete.
-- [ ] Historical fixture results separated from confirmatory evidence.
-- [ ] Limitations and negative/inconclusive results reported.
-- [ ] Independent technical/research review completed.
+### Chapter 4 — Analysis and Interpretation
+- [ ] Evaluated artefact and implementation baseline identified by immutable commit.
+- [ ] Descriptive results presented before any inferential analysis.
+- [ ] Software tests and CI results tied to exact commits and classified as engineering evidence.
+- [ ] SCI-10/11/13 historical results reconciled with source artefacts and limitations.
+- [ ] Measurement-provenance chain and raw-byte checks reported with scope limits.
+- [ ] H1–H4 confirmatory status stated accurately; no result inferred from CI or historical fixtures.
+- [ ] SF/SL discrepancy and SAP freeze status disclosed.
+- [ ] Negative, null, missing, failed and inconclusive outcomes reported where applicable.
+- [ ] Analysis and interpretation structured around RQs and objectives.
 
-### Chapter 5 — Experimental Evaluation and Results
-- [ ] Confirmatory authorization and frozen protocol verified.
-- [ ] E1–E4 executed only under approved conditions.
-- [ ] Dataset/case flow, exclusions and deviations reported.
-- [ ] Complete case-level results and denominators preserved.
-- [ ] Descriptive and inferential outputs reproducible.
-- [ ] H1–H4 dispositions follow the frozen SAP.
-- [ ] Negative, null, failed, missing and inconclusive outcomes included.
-- [ ] Independent rerun/review completed as required.
+### Chapter 5 — Recommendations
+- [ ] Recommendations trace to the Chapter 4 evidence and approved objectives.
+- [ ] Engineering recommendations are distinguished from empirical-effectiveness claims.
+- [ ] Sole-researcher reference assessment and H3 independent-ground-truth boundaries are respected.
+- [ ] Dataset, protocol, SAP and reproducibility prerequisites are stated accurately.
+- [ ] Practical and organizational implications are bounded by the tested context.
+- [ ] Alternative explanations and comparison with literature are addressed.
+- [ ] Limitations and future research priorities are explicit.
 
-### Chapter 6 — Discussion, Conclusions and Recommendations
-- [ ] RQ1 answer directly tied to measured semantic results and limits.
-- [ ] RQ2 answer directly tied to cryptographic/provenance results and limits.
-- [ ] RQ3 answer directly tied to reproducibility evidence.
-- [ ] H1–H4 dispositions accurately stated; no hypothesis inferred from CI.
+### Chapter 6 — Conclusion
+- [ ] RQ1–RQ3 answers accurately summarize the evidence and limits established in Chapter 4.
+- [ ] H1–H4 dispositions accurately stated; no hypothesis inferred from CI or bounded fixtures.
 - [ ] Contributions separated into demonstrated, designed and proposed.
-- [ ] Recommendations trace to actual findings.
-- [ ] Limitations, validity threats and generalisability bounded.
-- [ ] Future work distinguished from completed research.
+- [ ] No new arguments or results introduced in the conclusion.
+- [ ] Final limitations and future-work statements match Chapters 4 and 5.
 - [ ] Cross-chapter and citation audit completed.
 
 ## 13. Formatting and submission control
 
 Formatting is a parallel production workstream, not evidence of research closure.
 
-- [ ] Confirm current institutional/Rushford formatting guide and submission checklist.
+- [ ] Apply the current Rushford DBA formatting and submission guide (six chapters; Harvard referencing).
 - [ ] Confirm title page, declaration, abstract, acknowledgements and contents requirements.
 - [ ] Verify heading hierarchy, pagination, tables, figures and captions.
-- [ ] Verify APA 7 citations and reference list consistency.
+- [ ] Verify Harvard author-date citations and bibliography consistency.
 - [ ] Verify appendices, ethics/data statements and required supporting materials.
 - [ ] Run final document-wide consistency, spelling and accessibility checks.
 - [ ] Archive exact submission PDF and editable source with checksums.
