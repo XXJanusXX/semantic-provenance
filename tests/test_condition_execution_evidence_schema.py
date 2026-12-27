@@ -61,6 +61,12 @@ def base(condition: str = "B0", status: str = "COMPLETED") -> dict:
             "model_id": "synthetic-model",
             "model_digest": digest("f"),
             "instruction_digest": digest("1"),
+            "task_instruction_digest": digest("9"),
+            "system_instruction_digest": digest("8"),
+            "source_input_digest": digest("7"),
+            "request_digest": digest("2"),
+            "response_digest": digest("3"),
+            "output_digest": digest("4"),
             "generation": {"seed": 7, "temperature": 0.0, "top_p": 0.9, "num_predict": 32},
         }
         if status == "COMPLETED":
