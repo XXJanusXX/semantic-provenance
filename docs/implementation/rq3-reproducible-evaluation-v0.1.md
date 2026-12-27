@@ -13,7 +13,7 @@ A case contains:
 - stable case and condition identifiers;
 - an explicit DEVELOPMENT, VALIDATION or HELD_OUT split;
 - source and transformed structured records;
-- independently adjudicated ground-truth labels with adjudication references;
+- reference labels with explicit authority metadata (synthetic oracle specification or researcher-assigned source-supported label record), evidence references and codebook/version identifiers;
 - metadata.
 
 The evaluator callback receives only the source and transformed records. Ground-truth labels are retained separately and compared only after the evaluator returns. This is an interface-level separation; external evaluator implementations must still be audited for indirect leakage.
@@ -32,13 +32,13 @@ The experiment manifest binds protocol and SAP version labels, code revision, da
 
 ### Deterministic runner
 
-The runner executes sequentially in case-ID order, rejects duplicate IDs and condition/dataset mismatches, separates ground truth from evaluator arguments, and records failed cases rather than silently dropping them. Missing predictions are retained as disagreements against the adjudicated label inventory. The run output is hashed.
+The runner executes sequentially in case-ID order, rejects duplicate IDs and condition/dataset mismatches, separates ground truth from evaluator arguments, and records failed cases rather than silently dropping them. Missing predictions are retained as non-evaluable/missing detector outcomes against the frozen reference-label inventory; they are not silently treated as disagreements unless the SAP defines that treatment. The run output is hashed.
 
 ## Important methodological limits
 
 - This is a runner contract, not a full benchmark programme.
 - No licensed external dataset is bundled or acquired by this increment.
-- Ground-truth labels are supplied by the caller; annotation workflow, adjudicator independence and dispute resolution are not implemented.
+- Reference labels are supplied by the caller; the runner does not itself perform researcher annotation, derive synthetic oracle labels or verify the substantive authority of a reference label.
 - The runner does not generate transformations, call LLMs or define experimental conditions.
 - No statistical tests, confidence intervals, multiplicity adjustment or SAP endpoint calculations are implemented.
 - A reproducible run is not necessarily scientifically valid; construct validity, ground-truth quality, protocol compliance and independent replication remain separate requirements.
@@ -58,7 +58,7 @@ The IN22 dataset remains a candidate and is not admitted. The current institutio
 
 - Licensed dataset acquisition and source-level licence review.
 - Synthetic case generation with explicit semantic-loss categories.
-- Independent annotation/adjudication protocol and inter-rater analysis.
+- Approved researcher-led reference-label protocol, synthetic oracle separation, intra-rater consistency procedure and optional external review policy.
 - Frozen B0–B4 condition manifests and protocol/SAP reconciliation.
 - Environment/container digest capture and adapter-specific seed controls.
 - Statistical analysis implementation strictly from the approved frozen SAP.
@@ -67,7 +67,7 @@ The IN22 dataset remains a candidate and is not admitted. The current institutio
 
 ## M4 annotation and synthetic boundary dataset increment
 
-The validation-sequence branch adds independent annotation vote contracts, two-rater Cohen's kappa, and explicit adjudicator decisions. The adjudication function requires two distinct annotators and a separate adjudicator; it does not silently apply majority voting. A deterministic synthetic boundary generator covers preservation, omission, introduction, substitution, polarity reversal, relation changes, temporal shifts, modality changes, unit conversion/error and a limited constraint contradiction pattern. These generated cases are engineering fixtures, not external data or empirical ground truth.
+The validation-sequence branch contains optional multi-reviewer annotation vote and adjudication contracts, including two-rater agreement utilities. These are optional software capabilities, not protocol requirements. The approved provisional research design is single-researcher annotation, with deterministic synthetic oracle labels where the transformation specification supplies an unambiguous expected outcome, source-supported researcher-assigned labels for real-world cases, detector-output blinding, and a predeclared intra-rater consistency check. A deterministic synthetic boundary generator covers preservation, omission, introduction, substitution, polarity reversal, relation changes, temporal shifts, modality changes, unit conversion/error and a limited constraint contradiction pattern. Generated cases remain engineering fixtures until their oracle manifests are frozen and they are admitted under the research protocol.
 
 ## M5 SAP-governed analysis orchestration increment
 
