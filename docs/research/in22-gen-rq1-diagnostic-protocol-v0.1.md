@@ -61,7 +61,7 @@ No random row-level split or new train/validation/test partition is authorized.
 
 ## 4. Case selection and scope freeze
 
-Before selecting any rows, use the versioned selection decision record at `docs/research/in22-gen-rq1-diagnostic-selection-decision-v0.1.md`, which fixes the four target languages and the Wikipedia source stratum. The record defines a census of the eligible Wikipedia rows rather than a random sample. Verify actual eligibility and counts against the local pinned acquisition before generating the final selected-row inventory. Do not silently substitute a sample or alter the selected languages. The selection record contains:
+The selection decision record at `docs/research/in22-gen-rq1-diagnostic-selection-decision-v0.1.md` fixed the four target languages and Wikipedia source stratum before selection. The census selection was executed against the pinned local acquisition. The resulting inventory contains 512 source rows, 410 exact-raw-URL groups and 2,048 language-pair observations (512 per language pair), with zero rows excluded. Inventory SHA-256: `18c8cea7ad53a0fe8db25542c718403da5399c7a51490edbada3b6b4b9c992e5`. The inventory is metadata-only; it does not copy segment text or create partitions. Do not silently substitute a sample or alter the selected languages. The selection record contains:
 
 - selected Indic language(s) and rationale;
 - source stratum(s) (`wiki` only for source-group-aware diagnostics unless a separate descriptive web stratum is declared);
@@ -71,7 +71,7 @@ Before selecting any rows, use the versioned selection decision record at `docs/
 - treatment of missing, empty, malformed or anomalous text;
 - exact script/version and input manifest hash.
 
-The exact sample size, seed and selection algorithm are intentionally not guessed in this protocol. They must be entered and frozen in that selection record before selection or reference assessment. If those decisions are not recorded, case selection must not begin.
+The selection is a deterministic census, so no random seed is required. The selection script and versioned decision record define the selection algorithm; preserve their commit and input-manifest provenance with the inventory.
 
 For the first source-group-aware diagnostic, use the Wikipedia stratum and retain all selected rows from each selected raw-URL group. Do not sample individual rows from a repeated group in a way that separates members of that group. Any web-source descriptive analysis must be reported separately and must not be combined with the source-group-aware subset.
 
@@ -221,7 +221,7 @@ H3 additionally requires a separately justified eligible reference basis, includ
 
 **Protocol status:** v0.1; admitted for bounded RQ1 diagnostic assessment under the recorded dataset admission decision.  
 **Dataset admission:** `ADMITTED_FOR_RQ1_DIAGNOSTIC_SOURCE_EVIDENCE_ONLY`.  
-**Selection status:** 512 selected source rows and 410 raw-URL groups; selection inventory SHA-256 is recorded in the admission record.  
+**Selection status:** Executed census; 512 selected source rows, 410 raw-URL groups, 2,048 language-pair observations, zero exclusions. Inventory SHA-256: `18c8cea7ad53a0fe8db25542c718403da5399c7a51490edbada3b6b4b9c992e5`.  
 **Confirmatory authorization:** Granted separately; confirmatory execution remains gated by the executable SAP and pre-execution controls.
 
-This protocol permits planning and preparation only. It does not create a benchmark partition, modify dataset manifests, admit the dataset, or authorize confirmatory testing.
+This protocol permits the bounded RQ1 diagnostic assessment within the admitted scope. It does not create a confirmatory benchmark partition or authorize confirmatory H1/H3 testing. The separately granted confirmatory execution authorization remains subject to completion of the executable SAP and all pre-execution gates.
