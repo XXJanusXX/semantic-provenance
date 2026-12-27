@@ -97,6 +97,11 @@ class EvaluationReport:
     def has_introduced_information(self) -> bool:
         return self.introduced > 0
 
+    @property
+    def metric_unknown(self) -> int:
+        """Metric-spec UNKNOWN count, including non-applicable diagnostic states."""
+        return self.unknown + self.not_applicable
+
 
 def _normalise(value: Any, path: str = "$") -> Any:
     if value is None or isinstance(value, (bool, int)):

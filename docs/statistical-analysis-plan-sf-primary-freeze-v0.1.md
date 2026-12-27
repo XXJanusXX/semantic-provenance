@@ -115,10 +115,38 @@ The post-analysis review does not retroactively make the initial sole-researcher
 - [ ] Missingness, exclusions, UNKNOWN and NOT_APPLICABLE rules frozen.
 - [ ] Secondary-outcome multiplicity/reporting policy frozen.
 - [ ] SAP version, approval date, approver and SHA-256 recorded.
-- [ ] Confirmatory execution authorization recorded separately.
+- [x] Principal-researcher confirmatory execution authorization recorded separately (2026-12-28); execution remains blocked pending completion of all executable SAP and pre-execution gates.
 
 ## 8. Freeze boundary
 
 This record resolves endpoint priority and records the user's approval direction. It does not certify that every technical SAP parameter, dataset, metric implementation, benchmark, sample size or execution authorization is already frozen. The final SAP must be internally consistent with the approved proposal, metric specification, benchmark manifest and analysis code before confirmatory execution.
 
 No confirmatory results are claimed by this record.
+
+
+## 9. Confirmatory execution authorization — 2026-12-28
+
+The principal researcher explicitly granted confirmatory execution authorization on 2026-12-28. The authorization is recorded as `confirmatory_execution_authorized: true` in the IN22-Gen admission record.
+
+This approval does not certify completion of the executable SAP. The freeze checklist above remains authoritative: exact test family, alpha, randomization/bootstrap settings and seeds, sample-size/precision rationale, missingness/exclusion/UNKNOWN/NOT_APPLICABLE rules, multiplicity, metric implementation verification, proposal/metric version hashes and SAP hash must be completed and validated before any confirmatory execution. The matched B1/B3 case inventory, condition manifests, source-group/partition policy and applicable governance controls must also be frozen.
+
+**Authorization:** GRANTED.  
+**Execution readiness:** BLOCKED_PENDING_SAP_AND_PRE-EXECUTION_GATES.  
+**Approver:** Principal researcher (sole researcher).  
+**Approval date:** 2026-12-28.
+
+
+## 10. Executable readiness audit — 2026-12-28
+
+The metric implementation and SAP readiness were reviewed in `docs/research/sf-sap-executable-readiness-audit-v0.1.md`. Executable conformance coverage was added in `tests/test_sf_metric_conformance.py`. The arithmetic evaluator is provisionally consistent with the Metric Specification v0.2 PASS/FAIL ratio and equal-weight policy. The status convention is now resolved by the versioned metric-status mapping decision. The exact inferential settings, multiplicity, precision rationale, language/source-group analysis structure and remaining pre-execution controls are also not frozen.
+
+**Readiness:** `BLOCKED_PENDING_EXECUTABLE_SAP_PARAMETERS_AND_PRE-EXECUTION_GATES`.  
+**Authorization:** Granted separately; not rescinded.  
+**Execution:** Not started.  
+
+
+## 11. Metric status mapping clarification — 2026-12-28
+
+The status convention is resolved by `docs/research/metric-status-mapping-decision-v0.1.md`. The semantic layer may retain `NOT_APPLICABLE` as a typed internal diagnostic state. At the metric-reporting boundary, it is included in the metric-level UNKNOWN count and separately reported as a non-applicable diagnostic subcount. The metric-level count is `unknown + not_applicable`. Neither state enters the PASS/FAIL denominator or is converted to PASS/FAIL. This is an implementation clarification of Metric Specification v0.2 and does not change the SF/SL arithmetic.
+
+The remaining statistical and pre-execution parameters listed in the freeze checklist remain open. No confirmatory execution is yet authorized operationally until those gates are completed, notwithstanding the principal researcher's prospective authorization.

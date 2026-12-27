@@ -53,7 +53,7 @@ def test_invariant_evaluation_accounts_for_unknown_and_not_applicable():
     ]
     report = evaluate_invariants(definitions, observations)
     assert (report.total, report.passed, report.failed) == (4, 1, 1)
-    assert (report.unknown, report.not_applicable) == (1, 1)
+    assert (report.unknown, report.not_applicable, report.metric_unknown) == (1, 1, 2)
     assert report.semantic_fidelity == 0.5
     assert report.semantic_loss == 0.5
     assert report.has_material_failure

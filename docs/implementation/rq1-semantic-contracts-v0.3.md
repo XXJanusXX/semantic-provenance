@@ -38,8 +38,8 @@ This contract allows future ontology- or model-mediated adapters without embeddi
 - Required and optional invariants are both included in the unweighted prototype fidelity/loss ratio, preserving the existing metric definition.
 - Required-invariant failures are separately exposed as `critical_failed`; this is a diagnostic count, not a new confirmatory endpoint.
 - A target-only declared field is `INTRODUCED`, not `NOT_APPLICABLE`. Introduced information is counted separately and is not folded into the preservation/loss ratio.
-- A field absent from both source and target is `NOT_APPLICABLE`.
-- Missing observations remain `UNKNOWN`.
+- A field absent from both source and target may be represented internally as `NOT_APPLICABLE` to preserve the applicability reason. At the metric-reporting layer, `NOT_APPLICABLE` is included in the Metric Specification v0.2 `UNKNOWN` count and retained as a separate diagnostic subcount; it is never treated as PASS or FAIL.
+- Missing observations remain `UNKNOWN`. The metric-level UNKNOWN total is `UNKNOWN + NOT_APPLICABLE`; the evaluator exposes both the underlying UNKNOWN count and the non-applicable diagnostic count.
 - The evaluator does not infer semantic equivalence from natural language.
 
 The existing fidelity and loss ratios remain prototype software conventions. Confirmatory estimands and treatment of introduced/unknown outcomes are governed by the frozen Statistical Analysis Plan, not by these implementation defaults.
