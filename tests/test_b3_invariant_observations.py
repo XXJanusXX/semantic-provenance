@@ -102,13 +102,21 @@ def test_numeric_tolerance_boundary(target, expected):
     assert result.report.observations[0].status is expected
 
 
-@pytest.mark.parametrize("value", [True, float("inf"), float("nan")])
-def test_numeric_comparison_rejects_boolean_and_non_finite_values(value):
+def test_numeric_comparison_rejects_boolean_values():
     registry = _registry(
         _invariant("NUM", "$.measurement", comparator="NUMERIC_TOLERANCE", tolerance=0.5)
     )
-    result = _evaluate({"measurement": 10.0}, {"measurement": value}, registry)
+    result = _evaluate({"measurement": 10.0}, {"measurement": True}, registry)
     assert result.report.observations[0].status is InvariantStatus.FAIL
+
+
+@pytest.mark.parametrize("value", [float("inf"), float("nan")])
+def test_non_finite_records_fail_closed_before_digesting(value):
+    registry = _registry(
+        _invariant("NUM", "$.measurement", comparator="NUMERIC_TOLERANCE", tolerance=0.5)
+    )
+    with pytest.raises(B3InvariantObservationError, match="canonical finite JSON"):
+        _evaluate({"measurement": 10.0}, {"measurement": value}, registry)
 
 
 def test_contextual_without_decision_is_unknown_and_explicit_false_is_not_applicable():
