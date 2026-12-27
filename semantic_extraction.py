@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any, Protocol
 
+from semantic_paths import SemanticPathError, parse_semantic_path, resolve_semantic_path
 from semantic_provenance import (
     EvaluationReport,
     InvariantDefinition,
@@ -50,6 +51,12 @@ class ExtractedSemanticField:
     value: Any = None
 
 
+class ValueState(StrEnum):
+    MISSING = "MISSING"
+    NULL = "NULL"
+    PRESENT = "PRESENT"
+
+
 class ExtractionStatus(StrEnum):
     COMPLETE = "COMPLETE"
     PARTIAL = "PARTIAL"
@@ -84,7 +91,7 @@ class StructuredRecordExtractor:
     """Reference adapter for explicitly declared paths in structured records."""
 
     adapter_id = "structured-record-paths"
-    adapter_version = "0.1.0"
+    adapter_version = "0.2.0"
 
     def extract(
         self,
@@ -114,15 +121,21 @@ class StructuredRecordExtractor:
         )
 
 
-def _path_segments(path: str) -> tuple[str, ...]:
-    if path == "$":
-        return ()
-    if not path.startswith("$."):
-        raise ValueError("semantic paths must use '$' or '$.object.property' notation")
-    segments = tuple(path[2:].split("."))
-    if any(not segment for segment in segments):
-        raise ValueError(f"invalid semantic path: {path}")
-    return segments
+def _path_segments(path: str) -> tuple[str | int, ...]:
+    """Compatibility wrapper around the canonical semantic-path parser."""
+    try:
+        return parse_semantic_path(path)
+    except SemanticPathError as exc:
+        raise ValueError(str(exc)) from exc
+
+
+def value_state(field: ExtractedSemanticField) -> ValueState:
+    """Distinguish a missing path from explicit null and a concrete value."""
+    if not field.present:
+        return ValueState.MISSING
+    if field.value is None:
+        return ValueState.NULL
+    return ValueState.PRESENT
 
 
 def extract_semantic_fields(
@@ -139,19 +152,16 @@ def extract_semantic_fields(
 
     extracted: list[ExtractedSemanticField] = []
     for field in declared:
-        current: Any = payload
-        present = True
-        for segment in _path_segments(field.semantic_path):
-            if not isinstance(current, Mapping) or segment not in current:
-                present = False
-                break
-            current = current[segment]
+        try:
+            resolution = resolve_semantic_path(payload, field.semantic_path)
+        except SemanticPathError as exc:
+            raise ValueError(str(exc)) from exc
         extracted.append(
             ExtractedSemanticField(
                 field_id=field.field_id,
                 semantic_path=field.semantic_path,
-                present=present,
-                value=current if present else None,
+                present=resolution.present,
+                value=resolution.value,
             )
         )
     return tuple(extracted)
@@ -227,6 +237,8 @@ __all__ = [
     "SemanticExtractor",
     "SemanticField",
     "StructuredRecordExtractor",
+    "ValueState",
     "detect_semantic_changes",
     "extract_semantic_fields",
+    "value_state",
 ]
