@@ -127,7 +127,6 @@ def test_b3_model_pipeline_rejects_unregistered_fixture_before_model_call():
             comparison_pair_id="TEST-PAIR-001",
         )
     assert transport.calls == []
-    assert transport.calls == []
 
 
 def test_b3_model_pipeline_rejects_missing_model_identity():
@@ -166,3 +165,4 @@ def test_b3_model_pipeline_rejects_invalid_registry_before_accepting_output():
             invariant_registry_schema=REGISTRY_SCHEMA,
             comparison_pair_id="TEST-PAIR-001",
         )
+    assert transport.calls == []
