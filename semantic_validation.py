@@ -179,19 +179,17 @@ def evaluate_applicability(
         # A contextual boolean without its adjudication rationale is not a
         # completed decision. Preserve UNKNOWN until both are supplied.
         if supplied is not None and not rationale.strip():
-            decision = decide_applicability(rule, source_present=True)
-            decision = ApplicabilityResult(
+            return ApplicabilityResult(
                 invariant_id,
-                decision.status,
+                ApplicabilityStatus.UNKNOWN,
                 "Contextual value supplied without an adjudication rationale; decision remains UNKNOWN.",
             )
-        else:
-            decision = decide_applicability(
-                rule,
-                source_present=True,
-                context_applicable=supplied,
-                rationale=rationale,
-            )
+        decision = decide_applicability(
+            rule,
+            source_present=True,
+            context_applicable=supplied,
+            rationale=rationale,
+        )
     return ApplicabilityResult(invariant_id, decision.status, decision.rationale)""
 from __future__ import annotations
 
