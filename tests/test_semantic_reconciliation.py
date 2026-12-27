@@ -99,3 +99,18 @@ def test_reconciliation_rejects_ids_reused_across_collections(duplicate_side):
     source, target = (invalid, valid) if duplicate_side == "source" else (valid, invalid)
     with pytest.raises(ValueError, match="across collections"):
         reconcile_semantic_records(source, target)
+
+
+def test_reconciliation_detects_membership_constraint_contradiction():
+    source = {
+        "constraints": [
+            {"id": "c-membership", "subject_id": "e1", "operator": "IN", "value": ["A", "B"]}
+        ]
+    }
+    target = {
+        "constraints": [
+            {"id": "c-membership", "subject_id": "e1", "operator": "NOT_IN", "value": ["A", "B"]}
+        ]
+    }
+    report = reconcile_semantic_records(source, target)
+    assert report.changes[0].change_type is SemanticChangeType.CONTRADICTION
