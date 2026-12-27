@@ -86,7 +86,7 @@ def test_response_accepts_empty_results() -> None:
         ({"results": []}, "meta"),
         ({"meta": {"count": 0}, "results": {}}, "results"),
         ({"meta": {"count": 1}, "results": ["not-a-record"]}, "must be an object"),
-        ({"meta": {"count": 1}, "results": [{"doi": "https://doi.org/10.1234/x"}]}, "stable work ID"),
+        ({"meta": {"count": 1}, "results": [{"doi": "https://doi.org/10.1234/x"}]}, "stable OpenAlex work ID"),
     ],
 )
 def test_response_rejects_malformed_envelopes(payload, message: str) -> None:
