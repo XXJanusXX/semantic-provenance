@@ -88,3 +88,17 @@ Share the terminal output and `acquisition-manifest.json` with the research work
 - Keep all aligned variants and transformed versions of a source sentence in the same partition.
 - The principal researcher performs the initial reference assessment and analysis. The supervisor-led two-annotator/third-person-adjudication review is a separate post-analysis stage before the dissertation conclusion.
 - Never commit raw dataset files, Hugging Face tokens, local cache files or credentials.
+
+
+## 5. Targeted grouping and provenance diagnostics
+
+After acquisition and the initial profile, run the read-only grouping audit:
+
+```bash
+python -m py_compile scripts/audit_in22_gen_groups.py
+python scripts/audit_in22_gen_groups.py
+```
+
+The audit reports source/domain URL coverage, context-group consistency, language-column duplicate counts, and word-count diagnostics. Its targeted inspection sections print every multi-row context group that crosses domains, every multi-row context group containing multiple non-empty URLs, and the row-level records for repeated Tamil values. English and Tamil excerpts are included to support manual source-record inspection.
+
+This diagnostic does not establish document identity, select a partition key, create partitions, assign labels, exclude records, or admit the dataset. Review the output against authoritative provider metadata and record each disposition in the versioned research protocol before any partitioning.
