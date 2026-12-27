@@ -10,7 +10,7 @@ This reconciliation distinguishes (a) component/software verification, (b) bound
 
 ## 2. E0 — Component and integration readiness
 
-**Status: PARTIAL — expanded synthetic engineering coverage; CI passed on commit `a37536c055768fcc9ae7cc40bdd10bd430e2bdd1`.**
+**Status: PARTIAL — expanded synthetic engineering coverage; latest verified CI run #970 passed on commit `c1d9e2dd1ba79e426acd1933b4c7d2cb708adb7d`.**
 
 Evidence available:
 - Existing semantic record validation and structured reconciliation components.
@@ -18,12 +18,14 @@ Evidence available:
 - B1/B3 manifest-field binding helper and matched-condition contract validator.
 - New `b3_synthetic_development.py`: fail-closed harness accepting only unchanged repository-generated synthetic fixtures; validates source and target records before reconciliation; emits input/output digests and explicit `SYNTHETIC_DEVELOPMENT_ONLY` / `confirmatory=false` labels.
 - New `b4_synthetic_provenance.py`: two-stage synthetic provenance chain, input/output digest binding, chain verification and tamper-detection tests.
-- New tests for all 11 registered synthetic boundary fixtures, matched B1/B3 controls, matched B3/B4 controls and B4 provenance/trust-store tampering.
+- New tests for all 11 registered synthetic boundary fixtures, matched B1/B3 controls, matched B3/B4 controls, B4 provenance/trust-store tampering, strict B3 model output parsing, invariant registry structure and diagnostic B3 invariant observation generation.
+- B3 invariant observations resolve caller-declared semantic paths and apply EXACT, SET_EQUAL and NUMERIC_TOLERANCE comparators; applicability is explicit and unresolved CONTEXTUAL decisions remain UNKNOWN. Source-only omissions, target-only introductions and fields absent from both records are distinguished.
+- The B3 model-development pipeline now emits diagnostic invariant observations bound to the caller-supplied registry digest and source/target record digests. Its registry remains TEST-ONLY-NOT-APPROVED in tests; this is not an approved study instrument.
 - CI push run #690 and PR run #691 passed on commit `a37536c055768fcc9ae7cc40bdd10bd430e2bdd1`, including compilation, Ruff, tests with coverage, and JSON Schema/source-register validation.
 - `docs/research/b3-condition-level-integration-design-v0.1.md` now specifies the fail-closed synthetic B3 condition-level integration boundary and explicit prerequisites. This is an engineering design, not an approved protocol amendment.
 
 Limits:
-- B3 harness is not a complete Ollama-to-LENS end-to-end condition runner. It exercises the semantic validation/reconciliation stage against fixed synthetic targets.
+- B3 harness is not a complete approved Ollama-to-LENS condition runner. It now performs one synthetic model transformation, strict semantic output validation, registry-structure validation, diagnostic invariant comparison and reconciliation against registered synthetic fixtures. B3 intervention wording, approved registry authority and contextual applicability policy remain unresolved.
 - B4 helper verifies hash-chain integrity and content binding only. It does not authenticate signer identity, establish trusted-key status, or prove independent attestation.
 - No production/enterprise workload or admitted research dataset is used.
 - PR #11 remains open and unmerged.
