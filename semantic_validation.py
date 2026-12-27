@@ -6,7 +6,11 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
 
-from reconciliation_governance import ApplicabilityStatus
+from reconciliation_governance import (
+    ApplicabilityRule,
+    ApplicabilityStatus,
+    decide_applicability,
+)
 from semantic_paths import SemanticPathError, resolve_semantic_path
 
 
@@ -142,15 +146,21 @@ def evaluate_applicability(
     semantic_record: Mapping[str, Any],
     *,
     context: Mapping[str, bool] | None = None,
+    context_rationales: Mapping[str, str] | None = None,
 ) -> ApplicabilityResult:
-    """Evaluate registry applicability; contextual rules fail closed when unspecified."""
+    """Evaluate applicability; contextual outcomes require an adjudication rationale."""
     invariant_id = invariant.get("invariant_id")
     if not isinstance(invariant_id, str) or not invariant_id.strip():
         raise ValueError("invariant_id must be a non-empty string")
-    rule = invariant.get("applicability")
-    if rule == "ALWAYS":
-        return ApplicabilityResult(invariant_id, ApplicabilityStatus.APPLICABLE, "Registry rule is ALWAYS.")
-    if rule == "WHEN_PRESENT":
+    rule_value = invariant.get("applicability")
+    try:
+        rule = ApplicabilityRule(rule_value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("applicability must be ALWAYS, WHEN_PRESENT or CONTEXTUAL") from exc
+
+    if rule is ApplicabilityRule.ALWAYS:
+        decision = decide_applicability(rule, source_present=True)
+    elif rule is ApplicabilityRule.WHEN_PRESENT:
         path = invariant.get("semantic_path")
         if not isinstance(path, str):
             raise ValueError("semantic_path is required")
@@ -158,21 +168,26 @@ def evaluate_applicability(
             result = resolve_semantic_path(semantic_record, path)
         except SemanticPathError as exc:
             raise ValueError(f"invalid semantic_path: {exc}") from exc
-        status = ApplicabilityStatus.APPLICABLE if result.present else ApplicabilityStatus.NOT_APPLICABLE
-        return ApplicabilityResult(invariant_id, status, "Path is present." if result.present else "Path is absent.")
-    if rule == "CONTEXTUAL":
+        decision = decide_applicability(rule, source_present=result.present)
+    else:
         supplied = (context or {}).get(invariant_id)
-        if supplied is None:
-            return ApplicabilityResult(invariant_id, ApplicabilityStatus.UNKNOWN, "No contextual applicability decision was supplied.")
-        if not isinstance(supplied, bool):
+        if supplied is not None and not isinstance(supplied, bool):
             raise ValueError("contextual applicability values must be booleans")
-        status = ApplicabilityStatus.APPLICABLE if supplied else ApplicabilityStatus.NOT_APPLICABLE
-        return ApplicabilityResult(invariant_id, status, "Context explicitly marks the invariant applicable." if supplied else "Context explicitly marks the invariant not applicable.")
-    raise ValueError("applicability must be ALWAYS, WHEN_PRESENT or CONTEXTUAL")
-
-
-__all__ = [
-    "ApplicabilityResult", "ApplicabilityStatus", "IssueSeverity",
-    "ValidationIssue", "ValidationReport", "evaluate_applicability",
-    "validate_semantic_record",
-]
+        rationale = (context_rationales or {}).get(invariant_id, "")
+        if not isinstance(rationale, str):
+            raise ValueError("contextual applicability rationale must be a string")
+        # A contextual boolean without its adjudication rationale is not a
+        # completed decision. Preserve UNKNOWN until both are supplied.
+        if supplied is not None and not rationale.strip():
+            return ApplicabilityResult(
+                invariant_id,
+                ApplicabilityStatus.UNKNOWN,
+                "Contextual value supplied without an adjudication rationale; decision remains UNKNOWN.",
+            )
+        decision = decide_applicability(
+            rule,
+            source_present=True,
+            context_applicable=supplied,
+            rationale=rationale,
+        )
+    return ApplicabilityResult(invariant_id, decision.status, decision.rationale)
