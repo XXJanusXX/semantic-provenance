@@ -6,7 +6,7 @@
 
 | Candidate | Proposed role | Source-level license assessment | Decision |
 |---|---|---|---|
-| AI4Bharat IN22-Gen / IN22-Conv | Primary Dravidian-language parallel evaluation candidate (Tamil, Telugu, Kannada, Malayalam configurations) | Dataset cards state CC-BY-4.0; Hugging Face access is gated by acceptance of access conditions and sharing account information. | Preferred primary candidate for review; conditional admission only |
+| AI4Bharat IN22-Gen / IN22-Conv | Primary Dravidian-language parallel evaluation candidate (Tamil, Telugu, Kannada, Malayalam configurations) | Dataset cards state CC-BY-4.0; Hugging Face access is gated by acceptance of access conditions and sharing account information. | Preferred primary candidate; source terms and exact revision must be verified |
 | OpenAlex standard API / standard snapshot | Supplementary scholarly-metadata source for source-record fidelity and reproducibility tooling | OpenAlex states that standard data is CC0, including API and standard snapshot data, with reuse and redistribution permitted. | Supplementary candidate; conditional admission only |
 | Crossref bibliographic metadata | Secondary source / cross-check | Crossref states that most bibliographic metadata is reusable without restriction and Crossref-generated data is CC0. Abstracts retain publisher/author copyright. | Secondary candidate; exclude abstracts unless separately cleared |
 | Semantic Scholar Open Research Corpus (S2ORC) | Not selected | S2ORC is distributed under ODC-By 1.0, which introduces attribution and database-right obligations. | Defer; assess only if needed |
@@ -36,8 +36,8 @@ The preferred primary candidate for the approved proposal's Dravidian-language e
 - **IN22-Gen:** 1,024 aligned sentences across 22 Indic languages and 506 translation directions, drawn from Wikipedia and web sources across multiple domains.
 - **IN22-Conv:** 1,503 conversational sentences across 22 Indic languages and 506 directions, with conversation/document identifiers, sentence order, speaker and turn metadata.
 - Candidate Dravidian configurations: Kannada (`kan_Knda`), Malayalam (`mal_Mlym`), Tamil (`tam_Taml`) and Telugu (`tel_Telu`), paired with English or other approved language configurations where justified.
-- The Hugging Face dataset cards state CC-BY-4.0. They also require acceptance of access conditions and sharing Hugging Face account information before file access. Treat that access condition as a separate gate; do not download until institutional review and authorization are recorded.
-- IN22 is a translation evaluation resource, not pre-adjudicated ground truth for LENS semantic invariants. Selected cases still require an approved codebook and independent annotations/adjudication.
+- The Hugging Face dataset cards state CC-BY-4.0 and require acceptance of access conditions and sharing Hugging Face account information before file access. Verify and retain those terms, attribution requirements and the exact dataset revision before acquisition. Do not presume institutional ethics review is mandatory for a public, licensed dataset where no human participants or restricted personal data are involved; document applicability where institutional rules require it.
+- IN22 is a translation evaluation resource, not pre-adjudicated ground truth for LENS semantic invariants. Selected cases require the frozen sole-researcher blinded reference-assessment procedure. Source-derived researcher labels must remain distinct from the independent-reference basis required for H3; deterministic synthetic oracle labels, if used, are limited to their declared operators and must be admitted by the frozen SAP.
 - Preserve all aligned translations of the same source sentence in one partition. For IN22-Conv, keep every turn from a `doc_id` in the same partition to prevent conversation leakage.
 - The initial candidate does not cover every Dravidian language (for example, Tulu) and does not by itself establish enterprise generalisability.
 
@@ -62,9 +62,9 @@ Do not merge OpenAlex and Crossref fields into a single presumed ground-truth re
 | License | Exact license text/version and dated evidence | CC0 stated by provider; acquisition-time verification pending |
 | Redistribution | Explicit permission to package or redistribute data, if required | Provider-level permission stated for standard OpenAlex data; final review pending |
 | Attribution | Required citation, notices and attribution text | Record provider citation and access date; final review pending |
-| Privacy and ethics | Data minimisation, public-source assessment, no human participants in baseline scope, institutional ethics/privacy determination | Project-level safeguards specified; institutional determination pending |
+| Privacy and ethics | Data minimisation, public-source assessment and documented applicability of institutional ethics/privacy requirements; no external human participants in the baseline design | Source-specific applicability to be recorded; no blanket review requirement assumed |
 | Dataset quality | Coverage, missingness, known bias, representativeness and limitations | Pending sample inspection |
-| Annotation suitability | Unit of analysis, codebook fit and adjudication feasibility | Proposed case-by-invariant design; pending review |
+| Reference-assessment suitability | Unit of analysis, codebook fit, sole-researcher feasibility and H3 independent-reference eligibility | Proposed case-by-invariant design; pending review |
 | Leakage controls | Duplicate detection, source overlap and train/test separation | Pending |
 | Reproducibility | Query, API/schema version where available, response archive, manifest and content digests | Acquisition procedure proposed; pending execution |
 | Independent access | Confirmation that an independent evaluator can lawfully access the same version | Provider access is public; independent rerun not yet tested |
@@ -82,15 +82,15 @@ For each acquired dataset release, record:
 - research, modification, publication and redistribution permissions;
 - data dictionary and schema;
 - inclusion/exclusion criteria and record counts at each stage;
-- privacy/ethics review reference;
+- any applicable privacy/ethics determination or documented reason that no institutional review is required;
 - raw response archive digest and normalized manifest digest;
 - case inventory digest and benchmark generator version;
 - known limitations and residual risks;
 - approval decision, approver and date.
 
-## Admission rule
+## Source eligibility rule
 
-A candidate must not enter an empirical benchmark until its license, research-use permissions, data provenance, privacy/ethics position and reproducibility conditions have been reviewed. Do not infer redistribution rights from public availability. Do not commit restricted or copyrighted source data to this repository.
+A candidate may be used in an empirical benchmark after its licence, access conditions, research-use permissions, data provenance, privacy/data-handling applicability and reproducibility conditions have been checked and recorded. Institutional ethics review is not presumed for every public, licensed, non-participant dataset; follow the applicable institutional rules and document the decision. Do not infer redistribution rights from public availability. Do not commit restricted or copyrighted source data to this repository.
 
 No dataset is bundled by this document. Synthetic software fixtures remain engineering tests and must not be relabelled as empirical observations or independent ground truth.
 
@@ -109,4 +109,4 @@ Important distinction: the CC0 statement applies to OpenAlex's own data release.
 - Crossref metadata licensing: https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/
 - S2ORC license statement: https://github.com/allenai/s2orc
 
-**Scope rule:** IN22-Gen/IN22-Conv are the primary Dravidian-language dataset candidates, subject to institutional review, access conditions, annotation and admission. OpenAlex may support bounded supplementary scholarly-metadata transformation and provenance demonstrations only. Enterprise-style synthetic/anonymized cases remain a separate supporting layer and cannot be inferred from IN22 results. **Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records applicable institutional approval.
+**Scope rule:** IN22-Gen/IN22-Conv are the primary Dravidian-language dataset candidates, subject to source licence/access verification, exact revision pinning, sample inspection and the sole-researcher reference-assessment protocol. No blanket institutional review or formal dataset-admission requirement is presumed for public, licensed, non-participant use; document any determination required by institutional rules. OpenAlex may support bounded supplementary scholarly-metadata transformation and provenance demonstrations only. Enterprise-style synthetic/anonymized cases remain a separate supporting layer and cannot be inferred from IN22 results. **Freeze rule:** This register remains a draft until the investigator verifies current terms, completes sample inspection and records the source-eligibility decision.
