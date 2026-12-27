@@ -43,16 +43,18 @@ The exact endpoint operationalisations, estimands, eligibility rules, thresholds
 | Three RQs / four hypotheses | PUBLIC_STRUCTURE_DEFINED; proposal crosswalk pending | Approved proposal mapped line-by-line to RO1–RO3, RQ1–RQ3 and H1–H4, with superseded formulations identified |
 | SF versus SL primary endpoint | PROPOSAL_RESOLVED_AS_SF; SAP_RECONCILIATION_OPEN | Verify the exact approved SAP matches proposal H1=SF, then reconcile denominator, outcome handling, estimand and analysis across Chapters 1–3, code and plan |
 | B5 / DLT | EXPLORATORY_OR_DEFERRED; not a confirmatory hypothesis | Explicit scope decision in approved architecture; any future confirmatory inclusion requires formal protocol revision |
-| Chapter structure | SIX_CHAPTER_WORKING_STRUCTURE | Verify against current institutional/Rushford requirements and approved proposal |
+| Chapter structure and referencing | INSTITUTIONAL_GUIDELINES_VERIFIED | Six chapters: Ch. 4 Analysis and Interpretation; Ch. 5 Recommendations; Ch. 6 Conclusion. Harvard author-date referencing is required. |
 | Contribution claims | BOUNDED_WORKING_POSITION | Claim-to-evidence matrix; remove universal/first/unique claims not established by reviewed literature and empirical evidence |
 
-**Working six-chapter structure:**  
+**Institutional six-chapter structure (Rushford DBA Dissertation Guidelines, pp. 18–20):**  
 1. Introduction  
 2. Literature Review  
 3. Research Methodology  
-4. Framework Design and Implementation  
-5. Experimental Evaluation and Results  
-6. Discussion, Conclusions and Recommendations
+4. Analysis and Interpretation  
+5. Recommendations  
+6. Conclusion  
+
+The institutional guidelines specify Harvard referencing. The existing Chapter 4 Framework Design and Implementation draft is to be repositioned as implementation-analysis content within Chapter 4, not retained as a separate chapter.
 
 This is the working structure and is not represented as institutionally approved until checked against the controlling requirements.
 
@@ -76,9 +78,9 @@ WP4 and WP5 are distinct: historical fixture reproduction must not be presented 
 | 1 — Introduction | Context, problem, bounded gap, aim, objectives, RQs, H1–H4, scope, definitions, contribution claims and chapter map; traceable to approved proposal | DRAFT_AVAILABLE (v1.1 working draft) | Architecture decisions and citations require final reconciliation | OPEN |
 | 2 — Literature Review | Reproducible search/screening description; deduplicated corpus; verified references; critical synthesis; prior-art comparison; bounded novelty | WORKING_DRAFT_AVAILABLE (v1.0) | Review audit and reference verification remain incomplete | OPEN |
 | 3 — Research Methodology | DSRM phases; design/evaluation logic; sampling; dataset eligibility; annotation/adjudication; measures; SAP; ethics/privacy/licensing; reproducibility | WORKING_DRAFT_AVAILABLE (v1.0) | SAP and applicable approvals not frozen/verified | OPEN |
-| 4 — Framework Design and Implementation | Architecture, contracts, algorithms, implementation, software verification, historical SCI evidence, provenance reconciliation, limitations | WORKING_DRAFT_AVAILABLE (v1.0) | Historical source-case recalculation and traceability reconciliation remain open; confirmatory work separate | OPEN |
-| 5 — Experimental Evaluation and Results | Authorized E1–E4; participant/case flow where applicable; descriptive and inferential results; all null, failed, missing and inconclusive outcomes; H1–H4 dispositions | NOT_ESTABLISHED | Confirmatory execution not authorized or evidenced | OPEN |
-| 6 — Discussion, Conclusions and Recommendations | Direct answers to RQ1–RQ3; interpretation of H1–H4; contributions bounded by evidence; limitations; recommendations and future work | NOT_ESTABLISHED | Depends on reviewed Chapter 4/5 evidence | OPEN |
+| 4 — Analysis and Interpretation | Architecture, contracts, algorithms, implementation, software verification, historical SCI evidence, provenance reconciliation, limitations | WORKING_DRAFT_AVAILABLE (v1.0) | Historical source-case recalculation and traceability reconciliation remain open; confirmatory work separate | OPEN |
+| 5 — Recommendations | Authorized E1–E4; participant/case flow where applicable; descriptive and inferential results; all null, failed, missing and inconclusive outcomes; H1–H4 dispositions | NOT_ESTABLISHED | Confirmatory execution not authorized or evidenced | OPEN |
+| 6 — Conclusion | Direct answers to RQ1–RQ3; interpretation of H1–H4; contributions bounded by evidence; limitations; recommendations and future work | NOT_ESTABLISHED | Depends on reviewed Chapter 4/5 evidence | OPEN |
 
 ### Chapter acceptance rule
 
