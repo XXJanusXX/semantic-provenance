@@ -308,7 +308,10 @@ def test_replication_preflight_rejects_duplicate_source_references(tmp_path: Pat
     dataset_path = root / "dataset.json"
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     payload = {key: value for key, value in dataset.items() if key != "manifest_digest"}
-    payload["source_references"].append(dict(payload["source_references"][0]))
+    duplicate = dict(payload["source_references"][0])
+    duplicate["citation"] = "A conflicting citation for the same source record."
+    payload["source_references"].append(duplicate)
+    payload["source_citations"].append(duplicate["citation"])
     _write_hashed(dataset_path, payload, "manifest_digest")
     with pytest.raises(ValueError, match="contain duplicates"):
         _verify(root, lock)
