@@ -1,12 +1,12 @@
 # IN22-Gen RQ1 diagnostic protocol v0.1
 
-**Status:** Protocol draft for researcher approval; not an execution authorization  
+**Status:** Protocol v0.1 admitted for bounded RQ1 diagnostic assessment; not the confirmatory H1 protocol  
 **Dataset:** `ai4bharat/IN22-Gen`  
 **Pinned revision:** `e042ab3d3063110b1a85efa0a59bdbf8553bb928`  
 **Provider split:** `test` (1,024 rows)  
 **Methodology:** Design Science Research Methodology (DSRM)  
 **Researcher role:** Sole researcher for the initial diagnostic stage  
-**Dataset admission:** `PENDING_RESEARCHER_REVIEW`
+**Dataset admission:** `ADMITTED_FOR_RQ1_DIAGNOSTIC_SOURCE_EVIDENCE_ONLY`
 
 ## 1. Purpose and scope
 
@@ -99,7 +99,7 @@ Distinguish at least:
 - `NOT_APPLICABLE`: the invariant does not apply to the source case under its declared applicability rule;
 - `DATA_QUALITY_FLAG`: an anomaly is retained and disclosed, not automatically excluded.
 
-These protocol labels are audit categories; they do not redefine the evaluator's `InvariantStatus` enum or settle confirmatory SAP denominators.
+These protocol labels are audit categories. For metric reporting under Metric Specification v0.2, `NOT_APPLICABLE` is represented as an internal diagnostic substate but included in the metric-level `UNKNOWN` count; neither state enters the PASS/FAIL denominator.
 
 ### 5.3 Known anomaly and metadata limitations
 
@@ -219,9 +219,9 @@ H3 additionally requires a separately justified eligible reference basis, includ
 
 ## 12. Current decision
 
-**Protocol status:** Draft v0.1; requires researcher approval and completion of the selection decision record before case selection.  
-**Dataset admission:** `PENDING_RESEARCHER_REVIEW`.  
-**Execution status:** No diagnostic cases selected or assessed under this protocol by this document.  
-**Confirmatory authorization:** Not granted.
+**Protocol status:** v0.1; admitted for bounded RQ1 diagnostic assessment under the recorded dataset admission decision.  
+**Dataset admission:** `ADMITTED_FOR_RQ1_DIAGNOSTIC_SOURCE_EVIDENCE_ONLY`.  
+**Selection status:** 512 selected source rows and 410 raw-URL groups; selection inventory SHA-256 is recorded in the admission record.  
+**Confirmatory authorization:** Granted separately; confirmatory execution remains gated by the executable SAP and pre-execution controls.
 
 This protocol permits planning and preparation only. It does not create a benchmark partition, modify dataset manifests, admit the dataset, or authorize confirmatory testing.
