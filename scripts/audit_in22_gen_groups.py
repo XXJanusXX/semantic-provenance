@@ -15,6 +15,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from in22_gen_url_grouping import canonicalize_wikipedia_article_url
+
 from datasets import load_from_disk
 
 ROOT = Path("data/external/in22_gen")
@@ -216,6 +218,44 @@ def main() -> int:
                 "context_group_count": len({digest(text(data[i]["context"])) for i in indices}),
                 "english_segments": [text(data[i]["eng_Latn"])[:240] for i in indices],
             }, ensure_ascii=False))
+
+    print("\\n=== DETERMINISTIC WIKIPEDIA URL NORMALIZATION PROFILE ===")
+    normalized_wiki_groups: dict[str, list[int]] = defaultdict(list)
+    normalization_errors: list[dict[str, object]] = []
+    for i in range(len(data)):
+        if str(data[i]["source"]).lower() != "wiki" or not text(data[i]["url"]):
+            continue
+        raw_url = text(data[i]["url"])
+        try:
+            key = canonicalize_wikipedia_article_url(raw_url)
+        except ValueError as exc:
+            normalization_errors.append({
+                "row_index": i,
+                "raw_url": raw_url,
+                "error": str(exc),
+            })
+            continue
+        normalized_wiki_groups[key].append(i)
+    normalized_sizes = Counter(len(indices) for indices in normalized_wiki_groups.values())
+    print(
+        f"normalized_wiki_groups={len(normalized_wiki_groups)}, "
+        f"rows_grouped={sum(len(v) for v in normalized_wiki_groups.values())}, "
+        f"group_size_distribution={dict(sorted(normalized_sizes.items()))}, "
+        f"normalization_errors={len(normalization_errors)}"
+    )
+    for item in normalization_errors:
+        print(json.dumps(item, ensure_ascii=False))
+    for key, indices in sorted(normalized_wiki_groups.items()):
+        if len(indices) > 1 and len({text(data[i]["url"]) for i in indices}) > 1:
+            print(json.dumps({
+                "normalized_key": key,
+                "row_indices": indices,
+                "raw_urls": sorted({text(data[i]["url"]) for i in indices}),
+            }, ensure_ascii=False))
+    print(
+        "Note: lexical normalization is offline; it does not resolve redirects "
+        "or establish canonical page identity."
+    )
 
     print("\n=== TARGETED TAMIL DUPLICATE INSPECTION ===")
     if "tam_Taml" in columns:
