@@ -83,6 +83,10 @@ _CRYPTO_FIELDS = (
     "digest_algorithm",
     "provenance_schema_version",
     "trust_store_digest",
+    "b3_invariant_evaluation_digest",
+    "b3_registry_digest",
+    "b3_source_digest",
+    "b3_target_digest",
 )
 _LEDGER_FIELDS = ("ledger_network", "ledger_chain_id", "ledger_contract", "ledger_contract_version")
 
@@ -166,6 +170,8 @@ def validate_condition_manifest(manifest: Mapping[str, Any]) -> ConditionId:
     if condition in {ConditionId.B4, ConditionId.B5}:
         _required_fields(manifest, _CRYPTO_FIELDS)
         _digest(manifest, "trust_store_digest")
+        for key in ("b3_invariant_evaluation_digest", "b3_registry_digest", "b3_source_digest", "b3_target_digest"):
+            _digest(manifest, key)
         if manifest["digest_algorithm"].lower() != "sha256":
             raise ConditionManifestError("digest_algorithm must be sha256 for this contract")
 
@@ -239,6 +245,8 @@ def validate_b3_b4_pair(b3: Mapping[str, Any], b4: Mapping[str, Any]) -> None:
             "reconciliation_version",
         ),
     )
+    if b4.get("b3_registry_digest") != b3.get("invariant_registry_digest"):
+        raise ConditionManifestError("B4 provenance registry digest does not match the matched B3 registry")
 
 
 def validate_h3_evidence_manifest(manifest: Mapping[str, Any]) -> None:
