@@ -40,7 +40,7 @@ class B3ModelDevelopmentResult:
     evidence_scope: str = "SYNTHETIC_MODEL_DEVELOPMENT_ONLY"
     confirmatory: bool = False
     execution_authorized: bool = False
-    invariant_evaluation_performed: bool = False
+    invariant_evaluation_performed: bool = True
 
     def to_evidence_dict(self) -> dict[str, Any]:
         return {
