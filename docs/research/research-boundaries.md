@@ -23,7 +23,7 @@ This document defines public claim boundaries for the research. It is intended t
 ## Empirical evidence
 
 - Pilot, exploratory and confirmatory evidence must be labelled distinctly.
-- Confirmatory claims require frozen protocols, benchmark definitions, independent ground truth and the applicable analysis plan.
+- Confirmatory claims require frozen protocols, benchmark definitions, a prespecified reference-label process separated from detector predictions and condition-level outcomes, and the applicable analysis plan. The principal researcher may establish H3 reference ground truth as the sole assessor through a source/evidence-based assessment using frozen decision rules, while blinded to detector predictions and outcome metrics. Independence is from detector outputs, condition outcomes and post-hoc decision changes; it does not require a second human assessor. The approved protocol and frozen SAP must specify source/oracle authority, eligible population and validation procedure. Synthetic oracle labels may qualify only for the controlled cases and operators they deterministically define, subject to SAP approval; they do not establish real-world ground truth. Do not impose exactly two annotators or a third adjudicator unless the controlling protocol requires it. Disclose single-assessor limitations and report intra-rater repeatability separately.
 - Failed executions, missing outcomes, unknown classifications and exclusions must be reported transparently.
 - A successful software test suite or CI workflow is not equivalent to scientific validation.
 - Negative and inconclusive findings are valid research outcomes and must not be omitted.

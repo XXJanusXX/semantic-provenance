@@ -28,7 +28,7 @@ Each workstream is delivered through its own pull request. The PR dependency cha
 
 An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system.
 
-Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
+Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark, a sole-researcher independent reference assessment, with decisions grounded in frozen source evidence and made blind to detector and condition outcomes, the H3 performance criteria in the statistical analysis plan and explicit execution authorisation. Independence is from detector outputs and outcome leakage; it does not require a second annotator, inter-rater adjudication or external replication.
 
 The canonicalization profile is constrained and is not claimed as full RFC 8785/JCS compliance. Digital-signature authenticity is not yet implemented. A successful integrity or provenance check does not establish semantic correctness.
 
@@ -39,6 +39,8 @@ The canonicalization profile is constrained and is not claimed as full RFC 8785/
 - [Research hypotheses](docs/research/research-hypotheses.md)
 - [Research contributions](docs/research/research-contributions.md)
 - [Research boundaries and limitations](docs/research/research-boundaries.md)
+- [Sole-researcher reference validation protocol v0.1](docs/rq1-sole-researcher-reference-validation-protocol-v0.1.md)
+- [H3 ground-truth and SAP reconciliation v0.1](docs/h3-ground-truth-and-sap-reconciliation-v0.1.md)
 - [Core prototype notes](docs/implementation/core-prototype-v0.1.md)
 - [RQ1 semantic contract increment v0.3](docs/implementation/rq1-semantic-contracts-v0.3.md)
 - [RQ2 cryptographic provenance increment v0.1](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
