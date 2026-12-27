@@ -34,7 +34,7 @@ Establish reproducible datasets, benchmark protocols, software artifacts and exp
 
 **Evaluation focus**
 
-- Maintain independently established ground truth.
+- Establish and document reference-label authority: deterministic oracle outcomes for controlled synthetic transformations and researcher-assigned, source-supported labels for real-world cases.
 - Freeze benchmark definitions, configurations and analysis procedures before confirmatory execution.
 - Record complete case-level outcomes, including failures and undefined results.
 - Preserve execution provenance and evidence hashes.
