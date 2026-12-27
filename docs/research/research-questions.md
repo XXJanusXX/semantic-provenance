@@ -22,7 +22,7 @@ Digital-signature authenticity is within the evaluated scope only when end-to-en
 
 **How should reproducible datasets and evaluation protocols be designed to assess and evaluate mechanisms for semantic preservation and provenance?**
 
-RQ3 concerns the methodological infrastructure required to support or reject the research hypotheses. It includes benchmark construction, independent ground truth, experimental controls, frozen configurations, statistical procedures, execution records and reproducibility evidence.
+RQ3 concerns the methodological infrastructure required to support or reject the research hypotheses. It includes benchmark construction, reference-label authority (deterministic synthetic oracle labels and researcher-assigned source-supported labels), detector-output separation, experimental controls, frozen configurations, statistical procedures, execution records and reproducibility evidence.
 
 RQ3 is methodological. It does not require a separate confirmatory statistical hypothesis.
 
