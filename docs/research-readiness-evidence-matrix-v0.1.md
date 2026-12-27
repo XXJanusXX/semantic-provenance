@@ -20,7 +20,7 @@ The approved proposal is the controlling research-scope reference. It establishe
 
 | Research question | Required research evidence | Software / document trace | Current status | Closure criterion |
 |---|---|---|---|---|
-| RQ1 — Semantic preservation | Operational semantic representation, invariant definitions, evaluation rules, independently assessed preservation outcomes | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `ollama_adapter.py`; `condition_contract.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts implemented; empirical validity pending | Approved invariant registry and codebook; adjudicated benchmark; approved endpoint and analysis |
+| RQ1 — Semantic preservation | Operational semantic representation, invariant definitions, evaluation rules, reference-labelled preservation outcomes with explicit label authority | `schemas/semantic-representation.schema.json`; `schemas/invariant-registry.schema.json`; `semantic_validation.py`; `semantic_reconciliation.py`; `ollama_adapter.py`; `condition_contract.py`; `docs/implementation/rq1-semantic-contracts-v0.3.md` | Engineering contracts implemented; empirical validity pending | Approved invariant registry and codebook; frozen synthetic oracle and/or researcher-assigned reference-label inventory; approved endpoint and analysis |
 | RQ2 — Cryptographic provenance and integrity | Canonicalization, digest/signature verification, provenance continuity and threat-model evidence | `canonicalization.py`; `semantic_provenance_crypto.py`; `trust_store.py`; `provenance_graph.py`; `condition_contract.py`; `docs/implementation/rq2-cryptographic-provenance-v0.1.md` | Core primitives implemented; production trust and empirical evaluation pending | Versioned canonicalization profile; documented trust assumptions; interoperability/security evidence; approved provenance endpoint |
 | RQ3 — Reproducible evaluation | Reconstructable dataset, frozen benchmark/protocol/SAP, deterministic run artifacts and independent rerun | `benchmark_contract.py`; `in22_adapter.py`; `condition_contract.py`; `ollama_adapter.py`; `sap_contract.py`; `replication_preflight.py`; `docs/benchmark-design-scientific-metadata-v0.1.md`; `replication/README.md` | Contracts, conditional IN22 normalization/leakage adapter, Ollama transport adapter and B0–B5 matched-manifest validation implemented; local runtime and empirical package pending | Admitted dataset, frozen protocol/SAP, complete environment evidence and independent rerun |
 
@@ -30,7 +30,7 @@ The approved proposal is the controlling research-scope reference. It establishe
 |---|---|---|---|---|
 | H1 — Explicit semantic governance improves semantic fidelity versus direct transformation baseline | Primary | Predeclared semantic-fidelity endpoint, comparison population, effect estimate and uncertainty | Semantic representation, invariant evaluation and deterministic benchmark runner | Final operational definition, estimand, scale, analysis population, missingness, test and sample-size rationale in approved SAP; no outcome data |
 | H2 — Explicit semantic governance reduces reconciliation failure rate | Secondary | Predeclared failure definition, denominator and between-condition comparison | Reconciliation taxonomy and run accounting | Freeze failure definition, denominator, estimand and analysis method; no outcome data |
-| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Adjudicated positive-case inventory, selected performance measure and uncertainty | Synthetic boundary generator, annotation contracts and reconciliation outputs | Independent ground truth, metric/threshold, confidence interval and sample-size rationale; no adjudicated evaluation |
+| H3 — Invariant detection achieves prespecified performance on positive semantic-loss boundary cases | Secondary | Frozen positive-case reference-label inventory (synthetic oracle and/or researcher-assigned source-supported labels), selected performance measure and uncertainty | Synthetic boundary generator, annotation contracts and reconciliation outputs | Reference-label authority, metric/threshold, confidence interval and sample-size rationale; no frozen empirical reference-label inventory |
 | H4 — Cryptographic provenance improves provenance continuity versus condition without those mechanisms | Secondary | Predeclared provenance continuity/verification endpoint and comparison | Canonicalization, signing, trust checks, graph and bundle verification | Operational definition, comparison condition, estimand and analysis method; no empirical comparison |
 
 RQ3 remains methodological and has no separate confirmatory hypothesis. The matrix intentionally does not select tests, thresholds, sample size, effect sizes, alpha allocation or missing-data handling.
@@ -63,14 +63,14 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 |---|---|---|---|---|
 | A-01 | Versioned annotation codebook | `docs/semantic-preservation-annotation-codebook-v0.1.md` | DRAFT | Expert/investigator review and approved version |
 | A-02 | Final invariant applicability rules and case unit | Semantic representation and benchmark design | DRAFT | Explicitly approved case/invariant annotation unit |
-| A-03 | Annotator qualification and conflict-of-interest rules | Not recorded | PENDING | Documented selection and conflict checks |
-| A-04 | Independent annotation procedure | Provisional codebook | DRAFT | Two distinct annotators, blinded independent labels |
+| A-03 | Researcher role, expertise, conflicts and annotation-bias controls | Not recorded | PENDING | Document the principal researcher's role, relevant competence, potential conflicts and safeguards; no second annotator is presumed required |
+| A-04 | Researcher-led annotation and detector blinding | Provisional codebook | DRAFT | Frozen codebook/inventory; detector outputs concealed until labels are frozen; source evidence and rationale recorded |
 | A-05 | Frozen annotation inventory | No inventory | NOT STARTED | Inventory digest fixed before annotation |
-| A-06 | Adjudication procedure | Provisional codebook; `annotation.py` | DRAFT | Third independent adjudicator and reasoned decisions |
-| A-07 | Agreement reporting | Cohen's kappa implementation | ENGINEERING COMPLETE | Approved statistic/reporting policy and real annotation data |
-| A-08 | Ground-truth release | No empirical ground truth | BLOCKED | Preserve original votes, adjudication, evidence references and provenance |
+| A-06 | Uncertainty and correction procedure | Provisional codebook; `annotation.py` | DRAFT | UNKNOWN used for unresolved cases; append-only correction history; optional external review only if selected |
+| A-07 | Intra-rater consistency | Repeat-assessment design not frozen | PENDING | Predeclared subset and washout interval; report exact agreement and label-transition table; no mandatory Cohen's kappa |
+| A-08 | Reference-label release | No empirical reference-label inventory | BLOCKED | Preserve label authority, source evidence, rationale, codebook/version, inventory digest, timestamps and correction history |
 
-Synthetic generator labels remain engineering fixtures. They must not be described as independently adjudicated empirical ground truth.
+Synthetic generator outputs remain engineering fixtures until their generator/operator specification and oracle manifest are frozen and admitted. When so admitted, call them deterministic synthetic oracle labels, not independently adjudicated human labels. Source-derived labels assigned by the researcher must be called researcher-assigned, source-supported reference labels.
 
 ## 6. Statistical Analysis Plan gate
 
@@ -95,7 +95,7 @@ The SAP freeze function's approval-reference field is a software gate only. It d
 |---|---|---|
 | E-01 | Approved research protocol under applicable institutional/investigator process | BLOCKED |
 | E-02 | Dataset admission and handling approval | BLOCKED |
-| E-03 | Approved annotation instrument and independent annotator arrangements | BLOCKED |
+| E-03 | Approved annotation instrument and researcher-led reference-label procedure | BLOCKED |
 | E-04 | Frozen SAP and verified approval evidence | BLOCKED |
 | E-05 | Explicit authorization for any pilot or confirmatory execution | BLOCKED |
 | E-06 | Approved condition manifests, seeds, environment and stopping/failure rules | BLOCKED |
@@ -131,8 +131,8 @@ No pilot, confirmatory, LENS or SCI-12 execution is authorized by this matrix. D
 4. Pin the exact IN22 revision and verify CC-BY-4.0 terms, attribution and the account-information access gate before authorized acquisition.
 5. Inspect the acquired IN22 language subset and record its eligibility decision before benchmark construction.
 6. Retain OpenAlex only as a supplementary source-grounded metadata benchmark, subject to its separate admission gate.
-7. Finalise the annotation instrument and independent annotation arrangements.
-8. Complete the SAP only after the benchmark population, endpoints and ground-truth process are sufficiently defined.
+7. Finalise the annotation instrument, researcher-led labelling safeguards, synthetic oracle separation and intra-rater consistency plan.
+8. Complete the SAP only after the benchmark population, endpoints and reference-label authority and population are sufficiently defined.
 9. Obtain explicit execution authorization before any pilot or confirmatory work.
 10. Validate source-reference completeness and register integrity against real, independently admitted source records before dataset admission.
 11. Reconcile dissertation in-text citations, reference list, tables and figures before submission.
