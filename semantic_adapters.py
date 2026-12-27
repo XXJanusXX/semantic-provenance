@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
+from math import isfinite
 from typing import Any, Protocol
 
 from semantic_extraction import (
@@ -44,7 +45,7 @@ class ExtractionCandidate:
         if self.confidence is not None:
             if isinstance(self.confidence, bool) or not isinstance(self.confidence, (int, float)):
                 raise ValueError("confidence must be numeric or None")
-            if not 0 <= self.confidence <= 1:
+            if not isfinite(self.confidence) or not 0 <= self.confidence <= 1:
                 raise ValueError("confidence must be between 0 and 1")
         for name, value in (("evidence_ref", self.evidence_ref), ("rationale", self.rationale)):
             if value is not None and not isinstance(value, str):
