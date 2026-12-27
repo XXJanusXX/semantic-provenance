@@ -57,17 +57,11 @@ This study uses the principal researcher as the sole assessor. A second-annotato
 
 ## 5.2 Source-derived and real-world cases
 
-- Two distinct annotators label the same frozen case/invariant inventory independently.
-- Annotators must not coordinate labels or inspect each other's work before submission.
-- A third adjudicator resolves disagreements after both submissions are locked.
-- The adjudicator records the selected label and a reasoned decision; no automatic majority rule is applied.
-- Preserve both original votes, adjudicated label, annotator IDs, adjudicator ID, codebook version and case-inventory digest.
+The sole researcher applies the frozen codebook to the named source and transformed evidence. The decision record identifies the source authority and its limits, cites the relevant evidence, states the rationale and records uncertainty. Use UNKNOWN when the permitted evidence cannot support a determinate decision. The resulting label is a researcher-assigned, source-supported reference label, not an independently adjudicated or inter-rater label.
 
-## 5.3 Optional external review
+## 5.3 Optional external audit
 
-Calculate unweighted Cohen's kappa for the two independent annotators on the same non-empty item inventory. Report the number of items, observed agreement, expected agreement and kappa. If kappa is undefined because expected agreement equals one, report it as undefined rather than substituting a value.
-
-The final protocol must additionally decide whether category-specific agreement, prevalence-sensitive statistics, confidence intervals or stratified analyses are required. No acceptability threshold is set in this provisional codebook.
+An optional external audit may inspect the frozen ledger and reproduce selected decisions as a robustness exercise. It does not replace the sole researcher's original assessment and is not required unless the controlling institutional determination or a formally approved protocol requires it. Do not calculate or report inter-rater Cohen's kappa in a single-assessor design. Intra-rater repeatability is reported separately in Section 6.
 
 ## 6. Intra-rater consistency, exclusions and deviations
 
