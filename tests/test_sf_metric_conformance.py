@@ -34,6 +34,7 @@ def test_sf_matches_metric_spec_equal_weight_determinate_invariants():
     assert report.failed == 1
     assert report.unknown == 1
     assert report.not_applicable == 1
+    assert report.metric_unknown == 2
     assert report.introduced == 1
     assert report.semantic_fidelity == pytest.approx(0.5)
     assert report.semantic_loss == pytest.approx(0.5)
