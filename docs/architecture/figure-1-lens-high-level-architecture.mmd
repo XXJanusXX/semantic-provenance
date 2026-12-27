@@ -47,7 +47,7 @@ flowchart TB
 
         subgraph REPRO["LAYER 3 — REPRODUCIBLE EMPIRICAL EVALUATION"]
             direction TB
-            DATA["Benchmark Dataset<br/>Transformation Cases<br/>Independent Ground Truth<br/>Semantic-Loss Boundaries"]
+            DATA["Benchmark Dataset<br/>Transformation Cases<br/>Reference Labels<br/>Synthetic Oracle · Researcher-Assessed<br/>Semantic-Loss Boundaries"]
             CONDITIONS["Controlled Experimental Conditions<br/>B0 Direct · B1 Ollama Direct · B2 Semantic/Ontology · B3 LENS · B4 Provenance<br/>B5 Optional / Deferred"]
             EXEC["Execution and Evidence Capture<br/>Model and Configuration<br/>Source Revision · Dependencies<br/>Manifests · Logs · Outputs"]
             ANALYSIS["Statistical Analysis<br/>H1 — Primary: Semantic Fidelity<br/>H2 — Secondary: RFR<br/>H3 — Secondary: Detection Performance<br/>H4 — Secondary: Provenance Continuity"]
