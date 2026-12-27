@@ -155,3 +155,17 @@ The paper's quality-control description strengthens the provenance of the transl
 
 Primary paper source: Gala et al. (2023), *Transactions on Machine Learning Research*, arXiv:2305.16307, Sections 3.2.1–3.2.3 and Appendix E.1:
 https://arxiv.org/abs/2305.16307
+
+## 12. Wikipedia article-URL grouping profile (latest local execution)
+
+The expanded script reports the following profile for the 512 Wikipedia-sourced rows:
+
+- Unique raw Wikipedia URLs: **410**
+- URL group-size distribution: **337 singleton articles, 51 groups of 2 rows, 16 groups of 3, 5 groups of 4, and 1 group of 5**.
+- Therefore, 73 raw-URL groups contain more than one row (175 rows in those repeated-URL groups).
+
+The inspection output includes the row indices, domains, context-group counts, and English segments for each repeated raw URL. Examples include multiple candidate sentences from the same article (e.g., *Banking in India*, *Chilika Lake*, and *Bangalore*), sometimes across domain labels. This reinforces that raw article URL is a stronger currently exposed grouping signal than context or domain for the Wikipedia subset.
+
+**Protocol implication:** before any partition is generated, preserve each raw URL and establish a deterministic canonicalization procedure (including URL decoding/normalization and redirect/alias verification) that is specified and frozen in advance. All rows sharing a verified canonical article identity must be assigned to the same partition. Do not merge the two maintenance-template URLs merely because their spellings are similar; verify their canonical identity first. Do not infer article identity for Web rows from this Wiki profile.
+
+The profile is descriptive evidence only. It does not create partitions, prove that the 410 raw URL values are 410 distinct canonical documents, resolve the Web-source identity limitation, or change the current **NOT ADMITTED** status for confirmatory RQ1 evaluation.
