@@ -138,9 +138,9 @@ This approval does not certify completion of the executable SAP. The freeze chec
 
 ## 10. Executable readiness audit — 2026-12-28
 
-The metric implementation and SAP readiness were reviewed in `docs/research/sf-sap-executable-readiness-audit-v0.1.md`. Executable conformance coverage was added in `tests/test_sf_metric_conformance.py`. The arithmetic evaluator is provisionally consistent with the Metric Specification v0.2 PASS/FAIL ratio and equal-weight policy. A status-convention conflict remains between Metric Specification v0.2 and RQ1 semantic contract v0.3 for non-applicable invariants. The exact inferential settings, multiplicity, precision rationale, language/source-group analysis structure and remaining pre-execution controls are also not frozen.
+The metric implementation and SAP readiness were reviewed in `docs/research/sf-sap-executable-readiness-audit-v0.1.md`. Executable conformance coverage was added in `tests/test_sf_metric_conformance.py`. The arithmetic evaluator is provisionally consistent with the Metric Specification v0.2 PASS/FAIL ratio and equal-weight policy. The status convention is now resolved by the versioned metric-status mapping decision. The exact inferential settings, multiplicity, precision rationale, language/source-group analysis structure and remaining pre-execution controls are also not frozen.
 
-**Readiness:** `BLOCKED_PENDING_SAP_PARAMETER_FREEZE_AND_STATUS_CONVENTION`.  
+**Readiness:** `BLOCKED_PENDING_EXECUTABLE_SAP_PARAMETERS_AND_PRE-EXECUTION_GATES`.  
 **Authorization:** Granted separately; not rescinded.  
 **Execution:** Not started.  
 
