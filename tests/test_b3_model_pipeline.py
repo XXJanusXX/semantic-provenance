@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from b3_model_pipeline import B3ModelDevelopmentError, B3SyntheticModelPipeline
+from invariant_registry import InvariantRegistryError
 from ollama_adapter import OllamaChatAdapter
 from ollama_model_identity import OllamaModelIdentity
 from synthetic_cases import generate_synthetic_boundary_cases
@@ -153,7 +154,7 @@ def test_b3_model_pipeline_rejects_invalid_registry_before_accepting_output():
     case = generate_synthetic_boundary_cases()[0]
     adapter, transport = _adapter(json.dumps(_target(case)))
     invalid_registry = {**TEST_REGISTRY, "semantic_schema_version": "9.9.9"}
-    with pytest.raises(B3ModelDevelopmentError):
+    with pytest.raises(InvariantRegistryError):
         B3SyntheticModelPipeline().run_case(
             case,
             adapter=adapter,
