@@ -1,6 +1,6 @@
 # Chapter 4 Dataset Admission Record — IN22-Gen v0.1
 
-**Status:** ADMISSION PENDING — provider-gated acquisition not yet completed.  
+**Status:** ADMITTED FOR LIMITED RQ1 DIAGNOSTIC SOURCE-EVIDENCE WORK — not admitted as a confirmatory benchmark.  
 **Research owner:** Principal researcher (sole researcher).  
 **Purpose:** Chapter 4 empirical dataset admission for the LENS dissertation.  
 **Controlling research design:** Approved LENS DBA proposal; DSRM; three RQs and four hypotheses.  
@@ -89,13 +89,9 @@ Because this review occurs after the initial analysis, it is a post-analysis rob
 
 The public dataset's published licence does not remove the need to comply with gated access conditions, attribution and applicable institutional data-management rules. Do not assume institutional ethics review is automatically required solely because the dataset is multilingual or publicly licensed. Record a reasoned applicability decision based on the actual data, access conditions, intended use and Rushford requirements. If institutional rules require a determination, obtain it before the affected activity.
 
-## 8. Admission decision
+## 8. Initial desk-review decision (historical)
 
-**Current decision: NOT ADMITTED.**
-
-Reason: access has not been accepted by the account holder, the files have not been acquired in this workflow, the exact acquired revision is unknown, and raw-file integrity/data-quality evidence does not yet exist.
-
-Admission may be changed to ADMITTED only after A1–A12 are completed or any non-applicable gate is explicitly justified and documented. No empirical results may be attributed to IN22-Gen before admission and authorized execution.
+**Decision as at 2026-12-27: NOT ADMITTED.** This was the correct status at the time of the initial desk review, before gated acquisition and local selection-inventory generation. It is superseded for the limited diagnostic scope by the dated admission amendment in §10. The historical decision is retained for audit traceability.
 
 ## 9. Source records
 
@@ -105,3 +101,51 @@ Admission may be changed to ADMITTED only after A1–A12 are completed or any no
 
 **Desk-review date:** 2026-12-27.  
 **Acquisition status:** No dataset files downloaded or admitted in this change.
+
+
+## 10. Researcher admission amendment — 2026-12-28
+
+**Decision:** ADMITTED for the bounded RQ1 diagnostic source-evidence work described below.
+
+**Approving authority:** Principal researcher (sole researcher).  
+**Decision date:** 2026-12-28.  
+**Dataset:** `ai4bharat/IN22-Gen`.  
+**Pinned provider revision:** `e042ab3d3063110b1a85efa0a59bdbf8553bb928`.  
+**Provider split:** `test`.  
+**Admitted selection:** census of 512 eligible `wiki` source rows, grouped into 410 exact-raw-URL groups, with English–Tamil, English–Malayalam, English–Telugu and English–Kannada pair views (2,048 pair observations).  
+**Selection inventory SHA-256:** `18c8cea7ad53a0fe8db25542c718403da5399c7a51490edbada3b6b4b9c992e5`.  
+**Referenced acquisition-manifest SHA-256:** `9f530eb757509fa849a527acc1ab8c0f69d388160d0199da9e2871ebbc9de334`.
+
+### Admission basis
+
+The principal researcher reviewed and approved the selection inventory following structural and provenance checks. The inventory checksum was independently recomputed from the submitted file and matched the checksum reported by the local execution. The JSON structure was valid. The selected rows had unique provider row indices, non-empty raw URLs, all four selected target-language fields, no exclusions, and internally consistent group and language-pair counts. The 410 source groups comprise 337 singleton groups and 73 repeated groups. Exact raw URLs are retained as grouping keys; no alias resolution or canonical-document identity is claimed.
+
+### Scope and limitations of this admission
+
+This admission authorizes use of the selected corpus for **RQ1 diagnostic source-evidence assessment and related descriptive research preparation only**. It does not:
+
+- admit the dataset as independent semantic ground truth or as a ready-made invariant-labelled benchmark;
+- authorize confirmatory H1–H4 testing, hypothesis claims, or a claim that the dataset validates LENS;
+- authorize B0–B5 execution, confirmatory partitioning, or inferential analysis;
+- establish that raw URL groups are canonical document identities or that distinct groups are statistically independent;
+- convert the 2,048 language-pair observations into 2,048 independent source cases;
+- authorize redistribution of the provider dataset payload.
+
+The inferential/source unit remains the source row/source group as appropriate to the frozen research protocol. The four language-pair views share source-row and group identities and must not be treated as independent replications. The provider's `test` split is not, by itself, evidence of independence or a dissertation test partition.
+
+The 512 `web` rows remain outside this source-group-aware selection because the acquired fields lack a usable URL or source-document identifier. They are excluded from this admitted selection, not declared malformed. The 17 Wikivoyage rows remain identified as outside the exact Wikipedia URL-normalizer scope where applicable; they are not silently removed or merged. Raw URL grouping is a leakage-control proxy, not verified canonical identity.
+
+### Controls that remain open
+
+The following remain prerequisites for later activities, not reasons to reverse this limited diagnostic admission:
+
+1. Freeze the diagnostic codebook, invariant registry, case-level assessment rules and source-evidence recording procedure before assessment outcomes are inspected.
+2. Preserve an append-only sole-researcher assessment ledger with evidence paths, rationale, uncertainty and version identifiers; freeze and hash it before any unblinding.
+3. Complete and document the applicability assessment for institutional data-management/privacy/ethics requirements before any activity for which those requirements apply.
+4. Complete the executable SAP, including test family, alpha, randomization/bootstrap settings and seeds, missingness/exclusion rules, multiplicity, sample-size/precision rationale and metric verification, before confirmatory execution.
+5. Obtain explicit execution authorization before confirmatory benchmark runs or hypothesis testing.
+6. Retain provider attribution and licence/access-term compliance; do not publish the gated/licensed payload unless redistribution is expressly permitted.
+
+**Admission status:** `ADMITTED_FOR_RQ1_DIAGNOSTIC_SOURCE_EVIDENCE_ONLY`.  
+**Confirmatory execution authorization:** `false`.  
+**Supersession:** This amendment supersedes the initial pending/not-admitted decision in §8 only for the limited scope stated here. It does not waive the remaining research-protocol, SAP, governance or execution controls.
