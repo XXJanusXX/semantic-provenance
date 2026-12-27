@@ -145,6 +145,88 @@ def main() -> int:
     )
     print("Note: whitespace token comparison is diagnostic, not a validity rule.")
 
+    print("\n=== TARGETED CROSS-DOMAIN GROUP INSPECTION ===")
+    cross_domain_groups = [
+        indices for indices in multi
+        if len({str(data[i]["domain"]) for i in indices}) > 1
+    ]
+    for indices in sorted(cross_domain_groups, key=lambda group: (group[0], len(group))):
+        first = indices[0]
+        record = {
+            "context_sha256": digest(text(data[first]["context"])),
+            "row_indices": indices,
+            "source_values": sorted({str(data[i]["source"]) for i in indices}),
+            "domain_values": sorted({str(data[i]["domain"]) for i in indices}),
+            "url_values": sorted({text(data[i]["url"]) for i in indices}),
+            "records": [
+                {
+                    "row_index": i,
+                    "source": data[i]["source"],
+                    "domain": data[i]["domain"],
+                    "url": text(data[i]["url"]),
+                    "english": text(data[i]["eng_Latn"])[:400],
+                    "tamil": text(data[i]["tam_Taml"])[:400] if "tam_Taml" in columns else None,
+                }
+                for i in indices
+            ],
+        }
+        print(json.dumps(record, ensure_ascii=False))
+
+    print("\n=== TARGETED MULTIPLE-URL GROUP INSPECTION ===")
+    multiple_url_groups = [
+        indices for indices in multi
+        if len({text(data[i]["url"]) for i in indices if text(data[i]["url"])}) > 1
+    ]
+    for indices in sorted(multiple_url_groups, key=lambda group: group[0]):
+        first = indices[0]
+        record = {
+            "context_sha256": digest(text(data[first]["context"])),
+            "row_indices": indices,
+            "records": [
+                {
+                    "row_index": i,
+                    "source": data[i]["source"],
+                    "domain": data[i]["domain"],
+                    "url": text(data[i]["url"]),
+                    "english": text(data[i]["eng_Latn"])[:400],
+                    "tamil": text(data[i]["tam_Taml"])[:400] if "tam_Taml" in columns else None,
+                }
+                for i in indices
+            ],
+        }
+        print(json.dumps(record, ensure_ascii=False))
+
+    print("\n=== TARGETED TAMIL DUPLICATE INSPECTION ===")
+    if "tam_Taml" in columns:
+        tamil_counts = Counter(text(value) for value in data["tam_Taml"] if text(value))
+        repeated_tamil = {
+            value for value, count in tamil_counts.items() if count > 1
+        }
+        if not repeated_tamil:
+            print("No repeated non-empty Tamil values found.")
+        for value in sorted(repeated_tamil):
+            indices = [
+                i for i, candidate in enumerate(data["tam_Taml"])
+                if text(candidate) == value
+            ]
+            for i in indices:
+                print(
+                    json.dumps(
+                        {
+                            "row_index": i,
+                            "tamil": value,
+                            "english": text(data[i]["eng_Latn"])[:500],
+                            "context_sha256": digest(text(data[i]["context"])),
+                            "source": data[i]["source"],
+                            "domain": data[i]["domain"],
+                            "url": text(data[i]["url"]),
+                        },
+                        ensure_ascii=False,
+                    )
+                )
+    else:
+        print("tam_Taml column is absent; Tamil duplicate inspection skipped.")
+
     print("\n=== GROUPED RECORD EXAMPLES ===")
     shown = 0
     for indices in sorted(multi, key=lambda group: (-len(group), group[0]))[:10]:
