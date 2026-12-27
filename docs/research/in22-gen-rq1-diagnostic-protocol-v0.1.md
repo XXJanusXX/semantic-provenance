@@ -44,7 +44,7 @@ The row index is a locator within this exact pinned split, not a globally meanin
 
 A language-pair observation consists of the English segment and one selected Indic-language segment from the same provider row, with the original row index and all source metadata retained. It is a parallel-text observation, not an independently verified semantic-equivalence label.
 
-The diagnostic language pair(s) and the selection rationale must be recorded in a protocol decision record before reference assessment begins. The researcher must not choose or change a language pair after viewing detector outputs or condition results. The v0.1 protocol intentionally does not presume that a particular Indic language has been selected.
+The researcher selected four Indic language pairs for the initial diagnostic: English–Tamil (`tam_Taml`), English–Malayalam (`mal_Mlym`), English–Telugu (`tel_Telu`) and English–Kannada (`kan_Knda`). The decision and source-stratum scope are recorded in `docs/research/in22-gen-rq1-diagnostic-selection-decision-v0.1.md`. These four language-pair observations share the same source-row and source-group identities; they are not four independent source cases. Any subsequent change requires a versioned amendment made before reference assessment and before exposure to detector or condition results.
 
 ### 3.3 Source-group identity
 
@@ -61,7 +61,7 @@ No random row-level split or new train/validation/test partition is authorized.
 
 ## 4. Case selection and scope freeze
 
-Before selecting any rows, create a versioned selection record containing:
+Before selecting any rows, use the versioned selection decision record at `docs/research/in22-gen-rq1-diagnostic-selection-decision-v0.1.md`, which fixes the four target languages and the Wikipedia source stratum. The record defines a census of the eligible Wikipedia rows rather than a random sample. Verify actual eligibility and counts against the local pinned acquisition before generating the final selected-row inventory. Do not silently substitute a sample or alter the selected languages. The selection record contains:
 
 - selected Indic language(s) and rationale;
 - source stratum(s) (`wiki` only for source-group-aware diagnostics unless a separate descriptive web stratum is declared);
