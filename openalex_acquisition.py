@@ -26,6 +26,15 @@ PROVIDER_LICENSE_URL = "https://help.openalex.org/data/licenses/"
 SOURCE_CITATION = "OpenAlex. (n.d.). OpenAlex data and API. https://openalex.org/"
 DOI_PATTERN = re.compile(r"https?://doi\.org/10\.\d{4,9}/\S+", re.IGNORECASE)
 OPENALEX_ID_PATTERN = re.compile(r"https://openalex\.org/W[0-9]+")
+EXCLUDED_FIELDS = (
+    "abstract",
+    "abstract_inverted_index",
+    "abstracts",
+    "fulltext",
+    "full_text",
+    "content",
+    "pdf",
+)
 SELECT_FIELDS = (
     "id",
     "doi",
@@ -81,14 +90,10 @@ def validate_response(payload: Any) -> None:
     if not isinstance(results, list):
         raise ValueError("OpenAlex response results must be a list")
     seen_ids: set[str] = set()
-    excluded_fields = (
-        "abstract", "abstract_inverted_index", "abstracts",
-        "fulltext", "full_text", "content", "pdf",
-    )
     for index, record in enumerate(results):
         if not isinstance(record, dict):
             raise ValueError(f"OpenAlex result {index} must be an object")
-        if any(field in record for field in excluded_fields):
+        if any(field in record for field in EXCLUDED_FIELDS):
             raise ValueError(
                 f"OpenAlex result {index} contains excluded abstract/full-text content"
             )
@@ -128,7 +133,7 @@ def build_manifest(
         "api_result_count": len(response["results"]),
         "api_matching_count": response.get("meta", {}).get("count"),
         "record_ids": [record["id"] for record in response["results"]],
-        "excluded_fields": ["abstract", "fulltext", "content", "pdf"],
+        "excluded_fields": list(EXCLUDED_FIELDS),
         "research_status": "candidate-acquisition-only-not-approved-for-analysis",
     }
     manifest["manifest_sha256"] = hashlib.sha256(
