@@ -1,6 +1,6 @@
 # Dissertation Completion Register
 
-**Register version:** 0.2.0  
+**Register version:** 0.3.0  
 **Last reconciled:** 2026-12-27  
 **Status:** Initial controlling dashboard proposal; requires approval against the signed/approved dissertation proposal and institutional requirements.  
 **Repository:** `XXJanusXX/semantic-provenance` (authoritative dissertation repository)
@@ -31,7 +31,7 @@ RQ3 is methodological and has no separate confirmatory statistical hypothesis.
 |---|---|---|---|
 | H1 — Semantic fidelity | Sole primary | E1: B3 versus B1; approved semantic-fidelity endpoint and estimand | NOT_EXECUTED; endpoint conflict unresolved |
 | H2 — Reconciliation failure | Secondary | E2: B3 versus B1; approved reconciliation-failure definition | NOT_EXECUTED |
-| H3 — Semantic-loss detection | Secondary | E3: detector against prespecified reference labels on prespecified positive boundary cases | NOT_EXECUTED; reference-label authority and population not frozen |
+| H3 — Semantic-loss detection | Secondary | E3: detector against independent ground truth on prespecified positive semantic-loss boundary cases | NOT_EXECUTED; independent ground-truth authority and population not established |
 | H4 — Provenance continuity | Secondary | E4: B4 versus B3 | NOT_EXECUTED |
 
 The exact endpoint operationalisations, estimands, eligibility rules, thresholds, missing-outcome handling, multiplicity and statistical tests are governed by the approved Statistical Analysis Plan (SAP). This register does not amend that plan.
@@ -99,12 +99,12 @@ A chapter can be marked `CLOSED` only when:
 | RO3 | Ch. 1, 2, 3, 4, 5, 6 | Benchmark contracts, dataset/ground-truth controls, manifests, analysis and replication | Dataset rights; protocol/SAP freeze; DSRM gates; independent rerun | METHOD_DESIGN_PARTIAL; EMPIRICAL_NOT_EXECUTED |
 | H1 | Ch. 1, 3, 5, 6 | E1: B3 vs B1 | SF/SL decision; frozen SAP; authorized eligible dataset; independent review | NOT_EXECUTED |
 | H2 | Ch. 1, 3, 5, 6 | E2: B3 vs B1 | Frozen reconciliation-failure definition and SAP | NOT_EXECUTED |
-| H3 | Ch. 1, 3, 4, 5, 6 | E3: detector vs independent ground truth | Approved label authority, codebook, source evidence, detector-output separation, positive boundary-case definition and frozen population | NOT_EXECUTED |
+| H3 | Ch. 1, 3, 4, 5, 6 | E3: detector vs independent ground truth | Independent ground-truth authority/process, approved codebook, source evidence, detector-output separation, positive boundary-case definition and frozen population | NOT_EXECUTED |
 | H4 | Ch. 1, 3, 4, 5, 6 | E4: B4 vs B3 | End-to-end provenance implementation and approved continuity endpoint | NOT_EXECUTED |
 
 ### 2.4 Reference-label authority — current protocol direction
 
-The latest documentation proposal, PR #55, proposes a single-researcher reference-label design rather than mandatory multiple annotators. It is not yet integrated or approved. The three evidence classes must remain distinct:
+The reviewed proposal uploaded on 2026-12-27 (20-page Turnitin-rendered copy of the November 2026 proposal) explicitly requires H3 evaluation against independent ground truth on prespecified positive semantic-loss boundary cases (proposal pp. 9–10; Appendix E, p. 17). It allows a documented independent process to validate ground truth if human validation cannot be satisfied (p. 10), but it does not waive independence. PR #55's sole-researcher source-supported labels may form an initial annotation record; standing alone, they do not satisfy H3. Its repeat assessment can establish intra-rater consistency, not independent ground truth. A separately documented independent validation/adjudication step remains necessary unless an authorised protocol amendment changes this requirement. The evidence classes must remain distinct:
 
 | Label source | Permitted description | Evidence boundary |
 |---|---|---|
@@ -113,9 +113,9 @@ The latest documentation proposal, PR #55, proposes a single-researcher referenc
 | Optional second/external reviewer | Separate robustness assessment | Preserve the original researcher label and reviewer assessment independently |
 | Unresolved case | UNKNOWN | Do not force a determinate label |
 
-PR #55 proposes codebook/registry/inventory freeze, detector-output blinding until labels are frozen, evidence/rationale and append-only correction history, plus a predeclared repeat-assessment subset and washout interval. Repeat assessment measures intra-rater consistency; it is not independent validation. Cohen's kappa is not mandatory for a single researcher.
+PR #55 proposes codebook/registry/inventory freeze, detector-output blinding until labels are frozen, evidence/rationale and append-only correction history, plus a predeclared repeat-assessment subset and washout interval. These are useful provenance safeguards, but do not replace the proposal's independent-ground-truth requirement for H3. The proposal does not prescribe a fixed number of annotators; it allows human validation or an independent documented validation process. PR #54's two-annotator validator is a software capability, not itself an approved sampling or annotation requirement.
 
-The controlling approved proposal and applicable institutional determination must be checked before adopting this design. The previous multi-annotator validator in PR #54 is a software capability, not evidence that two annotators are required.
+**Decision against the reviewed proposal:** do not adopt PR #55's sole-researcher procedure as the complete H3 reference-label protocol. It may be retained as a researcher annotation and audit-trail component only if an independent validation step is added and approved. Any deviation requires authorised proposal/protocol/SAP amendment before confirmatory execution.
 
 ## 6. DSRM and governance control
 
@@ -171,7 +171,7 @@ The authoritative repository is `XXJanusXX/semantic-provenance`. The following P
 | WP3 case-level measurement | [PR #45](https://github.com/XXJanusXX/semantic-provenance/pull/45) | Open draft; exact-head CI passed; independent review pending | Case-level prototype accounting; does not resolve SF/SL or amend SAP |
 | WP4 extraction adapters | [PR #46](https://github.com/XXJanusXX/semantic-provenance/pull/46) | Open draft; exact-head CI passed; independent review pending | Injected ontology/model candidate interfaces; candidate outputs are not ground truth |
 | WP5 validation readiness | [PR #54](https://github.com/XXJanusXX/semantic-provenance/pull/54) | Open draft; refresh exact-head CI before acceptance | Annotation and partition validators; two-annotator minimum is a software option, not an approved protocol assumption |
-| Reference-label procedure alignment | [PR #55](https://github.com/XXJanusXX/semantic-provenance/pull/55) | Open draft; stacked on semantic-validation documentation branch; no CI run attached to latest head | Proposes researcher-led source-supported labels, synthetic oracle separation, blinding and intra-rater repeat assessment; not integrated or formally approved |
+| Reference-label procedure alignment | [PR #55](https://github.com/XXJanusXX/semantic-provenance/pull/55) | Open draft; not integrated | Sole-researcher source-supported labels and intra-rater repeat assessment do not, by themselves, satisfy proposal H3's independent-ground-truth requirement; may be retained only as a component with independent validation |
 | Condition execution evidence envelope v0.2 | [PR #57](https://github.com/XXJanusXX/semantic-provenance/pull/57) | Open draft; exact-head push and PR workflows passed | Structural record for COMPLETED/FAILED/NOT_RUN, artefact digests, condition bindings and retry lineage; does not authenticate artifact bytes or authorize experiments |
 | B0 synthetic reference runner v0.1 | [PR #58](https://github.com/XXJanusXX/semantic-provenance/pull/58) | Open draft; exact-head push and PR workflows passed | Reconciles registered synthetic source/target fixtures; not a live B0 transformation, not a determinism result and not confirmatory evidence |
 | Dissertation completion register | [PR #56](https://github.com/XXJanusXX/semantic-provenance/pull/56) | Open draft based on main; superseded by this v0.2 refresh | Initial dashboard version; requires review and approval |
@@ -269,7 +269,7 @@ Populate this index with immutable identifiers and links. Do not record an artif
 - [ ] Approved DSRM mapping reproduced exactly.
 - [ ] Research design and condition mapping reviewed.
 - [ ] SF/SL endpoint and all estimands resolved by authorised owner.
-- [ ] Reference-label codebook, source/oracle authority, detector-output blinding and repeat-assessment procedure approved.
+- [ ] Independent H3 ground-truth process, codebook, source/oracle authority, detector-output blinding and any repeat-assessment procedure approved.
 - [ ] Dataset eligibility, sampling and source grouping frozen.
 - [ ] Applicable ethics/privacy/licensing determinations recorded.
 - [ ] Statistical tests, thresholds, missingness, multiplicity and sample size approved.
@@ -338,10 +338,11 @@ Formatting is a parallel production workstream, not evidence of research closure
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial six-chapter, three-RQ/four-H, DSRM, experiment, evidence and approval control register. |
 | 0.2.0 | 2026-12-27 | Refreshed PR ledger; recorded sole-researcher reference-label proposal, synthetic oracle distinction, B0 reference runner, execution evidence envelope and proposed mixed PR topology policy. |
+| 0.3.0 | 2026-12-27 | Reconciled against the uploaded reviewed proposal: H3 retains independent ground truth; sole-researcher labels and intra-rater repeat assessment alone are insufficient; H1 SF is the sole primary endpoint; H2 RFR and H4 PC comparisons and B5 deferral confirmed. |
 
 ## 15. Immediate critical path
 
-1. Obtain the approved proposal and approved SAP as controlling source documents; reconcile RQ/objective/hypothesis architecture and SF/SL.
+1. Index the reviewed proposal and its approval metadata; reconcile its H1=SF primary endpoint with the exact approved SAP and verify the SAP freeze/approval record.
 2. Confirm B5/DLT and six-chapter scope with the authorised academic/research owner.
 3. Complete Chapters 1–2 source/reference and novelty audit.
 4. Close Chapter 3 protocol, dataset, annotation, statistical and applicable approval dependencies; record G1–G5 evidence and authorization.
@@ -400,3 +401,51 @@ The current public architecture policy describes stacked RQ1→RQ2→RQ3 depende
 ### 16.7 Architecture closure decision
 
 **WP1 is not closed.** The public architecture is internally coherent at the 3RQ/4H level, but formal proposal approval, SF/SL SAP resolution, exact DSRM gate definitions and B5/DLT approval status are not evidenced by the authoritative documents currently indexed. The next controlling action is to obtain and index the exact approved proposal and SAP with their approval records, then produce a signed crosswalk and decision log. Until then, maintain the current public architecture as a working baseline only and preserve all execution safeguards.
+
+
+## 17. Reconciliation against reviewed proposal — 2026-12-27
+
+### 17.1 Source record
+
+A reviewed proposal was supplied in this conversation as a 20-page Turnitin-rendered PDF of `Updated_LENS_DBA_Research_Proposal_Reviewed.docx`, dated November 2026 in its title page. It is now indexed as the proposal text used for this reconciliation. The upload itself does not include a separate signed approval letter, institutional decision, or approved SAP. Therefore, its content is treated as the reviewed proposal baseline supplied by the researcher; formal approval metadata and SAP authority remain to be indexed.
+
+### 17.2 Confirmed research architecture
+
+The proposal states:
+- One overarching research question: potential for integrating semantic preservation and cryptographic provenance within reproducible frameworks.
+- Three specific research questions (RQ1–RQ3) and three objectives (RO1–RO3).
+- H1 is the sole main/primary hypothesis; H2–H4 are secondary.
+- H1: B3 versus B1 semantic fidelity (SF).
+- H2: B3 versus B1 reconciliation failure rate (RFR).
+- H3: semantic-loss detector against independent ground truth on prespecified positive boundary cases.
+- H4: B4 versus B3 provenance continuity (PC).
+- RQ3 is addressed through reproducible datasets, protocols and procedures and does not require a separate hypothesis.
+- B0 and B2 are diagnostic/supporting; B5 is optional/deferred and outside the four-hypothesis confirmatory design.
+
+### 17.3 Primary endpoint
+
+The proposal explicitly identifies SF as the H1 primary endpoint and sole primary inferential comparison (pp. 9–10). This resolves the proposal-level endpoint choice. The exact approved SAP must still be checked for consistency, including its formal approval/freeze status, denominator, treatment of UNKNOWN/INDETERMINATE/INTRODUCED/NOT_APPLICABLE, missingness and inferential procedure. Until the SAP is reconciled, no confirmatory analysis may run. The register should not continue describing the proposal itself as ambiguous between SF and SL.
+
+### 17.4 H3 ground-truth requirement
+
+The proposal repeatedly requires independent ground truth for H3 (pp. 5, 10 and 17). It states that human validation may be used; if the human-validation conditions cannot be satisfied, an independent, documented process to validate ground truth is to be used (p. 10). It further states that detector evaluation must use ground truth established independently of detector output (p. 10).
+
+Therefore:
+- A sole-researcher label set is not, by itself, independent ground truth.
+- Repeat assessment by the same researcher is intra-rater consistency, not independent validation.
+- A synthetic oracle is authoritative only for the transformations and expected outcomes encoded by its generator; it does not establish real-world ground truth or replace the H3 validation of the prespecified positive boundary-case population.
+- PR #55 can supply a source-supported initial annotation and audit trail, but requires a separately documented independent validation step to satisfy the proposal's H3 requirement.
+- The proposal does not mandate exactly two annotators; PR #54's two-annotator software validation rule must not be misrepresented as a proposal requirement.
+- Any change to the independent-ground-truth requirement needs authorised protocol/proposal amendment before confirmatory execution.
+
+### 17.5 Other scope and method boundaries
+
+- B5/DLT remains optional/deferred and outside H1–H4 confirmatory design. DLT superiority is not a research claim.
+- Dravidian language evaluation is conditional on protocol permission, data quality and annotation quality; any language-specific generalisation is bounded to sampled tasks, datasets and languages.
+- Agent-to-agent interactions and DLT workloads are not assumed to be used for validation.
+- The proposal describes the methodology as Design Science Research, with quantitative controls and focused evaluation. The dissertation's detailed DSRM phase/gate mapping must be traceable to the approved protocol and must not be invented from generic DSRM templates.
+- The proposal describes a four-stage overall research sequence (development, pilot, execution and thesis synthesis) and an approximately 18-month plan; these are not a substitute for formal DSRM gate closure or written execution authorization.
+
+### 17.6 Updated controlling conclusion
+
+The proposal baseline supports the three-RQ/four-H structure, H1 SF as the primary endpoint, B3-vs-B1 H1/H2 comparisons, H3 independent ground truth, B4-vs-B3 H4 comparison, and B5/DLT deferral. The remaining critical protocol dependency is to obtain and reconcile the exact approved SAP and approval record, plus define an independent H3 ground-truth validation process. The uploaded proposal does not authorize dataset admission, human recruitment, pilot execution or confirmatory execution.
