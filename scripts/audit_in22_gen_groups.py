@@ -1,0 +1,175 @@
+"""Read-only IN22-Gen grouping, provenance and alignment diagnostics.
+
+Run from the repository root:
+    python scripts/audit_in22_gen_groups.py
+
+This is a diagnostic audit only. It does not assign dataset admission, create
+partitions, label semantic fidelity, or modify source data.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import median
+
+from datasets import load_from_disk
+
+ROOT = Path("data/external/in22_gen")
+DATASET_PATH = ROOT / "dataset"
+MANIFEST_PATH = ROOT / "acquisition-manifest.json"
+
+
+def text(value: object) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def missing(value: object) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, float):
+        return math.isnan(value)
+    return False
+
+
+def digest(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def main() -> int:
+    if not MANIFEST_PATH.is_file() or not DATASET_PATH.is_dir():
+        raise SystemExit("Acquired IN22-Gen manifest or dataset directory is missing.")
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    dataset = load_from_disk(str(DATASET_PATH))
+    if "test" not in dataset:
+        raise SystemExit("Expected test split is missing.")
+    data = dataset["test"]
+    columns = set(data.column_names)
+    required = {"context", "source", "url", "domain", "num_words", "eng_Latn"}
+    absent = required - columns
+    if absent:
+        raise SystemExit(f"Required fields missing: {sorted(absent)}")
+
+    groups: dict[str, list[int]] = defaultdict(list)
+    for index, value in enumerate(data["context"]):
+        value_text = text(value)
+        if value_text:
+            groups[digest(value_text)].append(index)
+
+    print("=== PROVENANCE / URL CROSS-TABS ===")
+    for source in sorted(set(data["source"])):
+        indices = [i for i, value in enumerate(data["source"]) if value == source]
+        missing_urls = sum(missing(data[i]["url"]) for i in indices)
+        print(
+            f"source={source!r}: rows={len(indices)}, "
+            f"missing_url={missing_urls}, present_url={len(indices)-missing_urls}"
+        )
+
+    print("\n=== DOMAIN URL COVERAGE ===")
+    domains = sorted(set(data["domain"]))
+    for domain in domains:
+        indices = [i for i, value in enumerate(data["domain"]) if value == domain]
+        missing_urls = sum(missing(data[i]["url"]) for i in indices)
+        print(
+            f"domain={domain!r}: rows={len(indices)}, "
+            f"missing_url={missing_urls}, present_url={len(indices)-missing_urls}"
+        )
+
+    print("\n=== CONTEXT GROUP CONSISTENCY ===")
+    sizes = Counter(len(indices) for indices in groups.values())
+    print(f"unique_context_groups={len(groups)}")
+    print(f"group_size_distribution={dict(sorted(sizes.items()))}")
+    multi = [indices for indices in groups.values() if len(indices) > 1]
+    source_mixed = 0
+    domain_mixed = 0
+    url_mixed = 0
+    url_partial = 0
+    for indices in multi:
+        if len({data[i]["source"] for i in indices}) > 1:
+            source_mixed += 1
+        if len({data[i]["domain"] for i in indices}) > 1:
+            domain_mixed += 1
+        urls = {text(data[i]["url"]) for i in indices if text(data[i]["url"])}
+        if len(urls) > 1:
+            url_mixed += 1
+        if urls and any(missing(data[i]["url"]) for i in indices):
+            url_partial += 1
+    print(f"multirow_groups={len(multi)}")
+    print(f"multirow_groups_crossing_source={source_mixed}")
+    print(f"multirow_groups_crossing_domain={domain_mixed}")
+    print(f"multirow_groups_with_multiple_nonempty_urls={url_mixed}")
+    print(f"multirow_groups_with_partial_url_missingness={url_partial}")
+
+    print("\n=== SEGMENT / LANGUAGE DUPLICATE PROFILE ===")
+    language_columns = [
+        name for name in data.column_names
+        if name not in {"context", "source", "url", "domain", "num_words", "bucket"}
+    ]
+    for column in language_columns:
+        values = [text(value) for value in data[column]]
+        counts = Counter(value for value in values if value)
+        repeated = sum(count > 1 for count in counts.values())
+        print(
+            f"{column}: unique_nonempty={len(counts)}, "
+            f"repeated_values={repeated}, "
+            f"duplicate_excess={sum(count - 1 for count in counts.values())}"
+        )
+
+    print("\n=== NUM_WORDS DIAGNOSTIC ===")
+    numbers = [data[i]["num_words"] for i in range(len(data)) if not missing(data[i]["num_words"])]
+    english_whitespace_counts = [
+        len(text(value).split()) for value in data["eng_Latn"]
+    ]
+    exact_match = sum(
+        data[i]["num_words"] == english_whitespace_counts[i]
+        for i in range(len(data))
+    )
+    absolute_differences = [
+        abs(data[i]["num_words"] - english_whitespace_counts[i])
+        for i in range(len(data))
+    ]
+    print(
+        f"num_words_n={len(numbers)}, min={min(numbers)}, "
+        f"max={max(numbers)}, median={median(numbers)}"
+    )
+    print(
+        "num_words_vs_English_whitespace_token_count: "
+        f"exact_matches={exact_match}/{len(data)}, "
+        f"median_absolute_difference={median(absolute_differences)}, "
+        f"max_absolute_difference={max(absolute_differences)}"
+    )
+    print("Note: whitespace token comparison is diagnostic, not a validity rule.")
+
+    print("\n=== GROUPED RECORD EXAMPLES ===")
+    shown = 0
+    for indices in sorted(multi, key=lambda group: (-len(group), group[0]))[:10]:
+        first = indices[0]
+        print(
+            json.dumps(
+                {
+                    "context_sha256": digest(text(data[first]["context"])),
+                    "row_indices": indices,
+                    "source_values": sorted({str(data[i]["source"]) for i in indices}),
+                    "domain_values": sorted({str(data[i]["domain"]) for i in indices}),
+                    "url_values": sorted({text(data[i]["url"]) for i in indices}),
+                    "english_segments": [text(data[i]["eng_Latn"])[:180] for i in indices],
+                },
+                ensure_ascii=False,
+            )
+        )
+        shown += 1
+        if shown == 10:
+            break
+
+    print("\nAUDIT COMPLETE — read-only; no partitions or admission decision created.")
+    print(f"Dataset revision: {manifest.get('resolved_revision')}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
