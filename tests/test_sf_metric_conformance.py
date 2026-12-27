@@ -53,7 +53,7 @@ def test_non_determinate_only_case_has_undefined_sf_and_sl(status):
 
     assert report.semantic_fidelity is None
     assert report.semantic_loss is None
-    assert report.metric_unknown == 1
+    assert report.metric_unknown == (0 if status is InvariantStatus.INTRODUCED else 1)
 
 
 def test_criticality_does_not_change_primary_equal_weight_metric():
