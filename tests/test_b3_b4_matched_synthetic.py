@@ -191,10 +191,10 @@ def test_b4_rejects_source_target_and_registry_digest_mismatches():
                 case_id=case_id, comparison_pair_id=pair_id,
                 input_value=source, output_value=target, b3_evidence=b3,
             )
-    b3 = _b3_evidence(case_id, pair_id, source, target)
-    b3["invariant_evaluation"]["registry"]["registry_digest"] = "0" * 64
     evidence = build_b4_synthetic_provenance(
         case_id=case_id, comparison_pair_id=pair_id,
-        input_value=source, output_value=target, b3_evidence=b3,
+        input_value=source, output_value=target,
+        b3_evidence=_b3_evidence(case_id, pair_id, source, target),
     )
-    assert evidence.registry_digest == "0" * 64
+    altered = replace(evidence, registry_digest="0" * 64)
+    assert "B3_EVIDENCE_METADATA_MISMATCH" in verify_b4_synthetic_provenance(altered)
