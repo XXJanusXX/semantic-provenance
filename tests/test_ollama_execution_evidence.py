@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
-from ollama_adapter import OllamaChatAdapter
+from ollama_adapter import OllamaChatAdapter, OllamaTransformResult
 from ollama_execution_evidence import (
     OllamaExecutionEvidenceError,
     build_b1_execution_evidence,
@@ -98,9 +100,7 @@ def test_b1_evidence_rejects_model_identity_mismatch():
 
 def test_b1_evidence_rejects_result_without_model_identity():
     identity, transform = setup_result()
-    unbound = OllamaTransformResult(
-        **{**transform.__dict__, "model_identity_evidence": None}
-    )
+    unbound = replace(transform, model_identity_evidence=None)
     with pytest.raises(OllamaExecutionEvidenceError, match="identity evidence"):
         build_b1_execution_evidence(
             execution_id="b1-synthetic-run-003",
