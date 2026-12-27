@@ -29,7 +29,7 @@ The confirmatory mappings are:
 
 - **H1 (primary):** B3 versus B1 on Semantic Fidelity (SF).
 - **H2 (secondary):** B3 versus B1 on Reconciliation Failure Rate (RFR).
-- **H3 (secondary):** semantic-loss detector outputs versus independent ground truth on prespecified positive semantic-loss boundary cases.
+- **H3 (secondary):** semantic-loss detector outputs versus sole-researcher-established reference labels on prespecified positive semantic-loss boundary cases, assessed under a frozen procedure blinded to detector predictions and condition-level results.
 - **H4 (secondary):** B4 versus B3 on Provenance Continuity (PC).
 - **RQ3:** reproducibility criteria and complete execution/evidence accounting; no separate confirmatory hypothesis.
 
@@ -61,7 +61,7 @@ Subject to institutional and dataset-admission review, use the AI4Bharat IN22-Ge
 - IN22-Conv contains 1,503 conversational sentences across 22 languages and 506 directions, with conversation/document, sentence-order, speaker and turn metadata.
 - The dataset cards state CC-BY-4.0. Hugging Face access requires acceptance of the access conditions and sharing account information. This is a candidate source-level assessment only; obtain institutional determination and review the exact access terms before downloading.
 - Use only approved language configurations and pin the exact dataset revision, source files and digests. Do not assume the full 22-language set is required for the dissertation.
-- IN22 is a translation benchmark, not ground truth for LENS semantic invariants. Independent annotators must label the selected case-by-invariant inventory under the approved codebook.
+- IN22 is a translation benchmark, not ground truth for LENS semantic invariants. The principal researcher is the sole assessor and labels the selected case-by-invariant inventory under the approved codebook using source/target evidence, while blinded to detector predictions, condition identity and outcome metrics. This is sole-researcher reference assessment, not inter-rater adjudication or external validation.
 - Keep all aligned language variants of the same source sentence in one partition. For IN22-Conv, group by `doc_id` so every turn from one conversation remains in a single partition.
 - The initial four-language subset does not cover every Dravidian language (including Tulu) and cannot alone establish enterprise generalisability.
 
@@ -131,18 +131,37 @@ The following are candidate families; final inclusion and operational definition
 
 Do not infer semantic equivalence solely from string similarity. Define normalization rules separately from semantic preservation rules.
 
-## 7. Annotation and adjudication
+## 7. Sole-researcher independent validation and label governance
 
-The existing provisional annotation approach is retained:
-- two independent annotators assess the same frozen item inventory;
-- annotators are blinded to each other's labels;
-- disagreements are retained;
-- a third independent adjudicator records a reasoned resolution;
-- codebook version, item inventory digest, annotator identifiers, timestamps and adjudication rationale are retained.
+The principal researcher is the sole assessor and reference-label authority. Independence is procedural: the researcher's assessment is separated from detector predictions, model/condition outcomes and hypothesis results. It does not mean inter-rater independence, third-party adjudication or independent operator replication.
 
-Before annotation begins, define how to distinguish PRESERVED, OMITTED, INTRODUCED, SUBSTITUTED, CONTRADICTION, UNKNOWN and NOT_APPLICABLE in the specific metadata context. Do not assume all taxonomy labels apply to every invariant family.
+### 7.1 Freeze and blind
 
-The expected outcomes for controlled synthetic perturbations may be specified by their generator, but should be validated by an independent review process before they are used as benchmark ground truth. Source-derived cases must not be described as independently adjudicated ground truth until that process has occurred.
+- Freeze and hash the codebook, invariant registry, applicability/comparison rules, positive-boundary-case definitions and complete source-case inventory before assessment.
+- Assign opaque case IDs and mask condition labels, model identifiers, detector predictions and outcome metrics wherever feasible.
+- The researcher may inspect source records, transformed records and contextual materials permitted by the frozen protocol, but must not see detector predictions, automated labels, B1/B3 comparison results or hypothesis results during reference assessment.
+- Keep the reference-label ledger separate from detector inputs and outputs.
+- Freeze and hash the completed label ledger before any unblinding or join with detector results.
+- Record the unblinding event, join procedure, joined-data digest and deviations.
+
+### 7.2 Evidence-led assessment
+
+For each case/invariant, the researcher records one approved label, source and target evidence paths/spans, applicability rationale, decision rationale, source-authority limitation, uncertainty, codebook/registry versions, assessor identifier, timestamp and inventory digest. Ambiguous or insufficient cases remain UNKNOWN. Corrections are append-only, preserving original and revised decisions.
+
+### 7.3 Label-source strata
+
+- **Source-derived cases:** call the output `SOLE_RESEARCHER_SOURCE_ASSESSED_REFERENCE_LABELS`. Claims are limited to fidelity against the named source record and contextual authority.
+- **Controlled synthetic cases:** deterministic generator/operator outcomes may be recorded as `SYNTHETIC_ORACLE_LABELS`, with generator version, seed, operator, source/target digests and expected invariant outcomes. Keep the oracle manifest separate from detector inputs and freeze it before detector outputs are observed. Claims are bounded to encoded operators and invariants.
+- Do not pool these strata as though they have the same authority. The frozen SAP must specify which strata enter H3 and report their results separately.
+
+### 7.4 Repeatability and limitations
+
+Predeclare a repeat-assessment subset and washout interval. During repeat assessment, do not consult earlier labels, rationales or detector outputs. Report exact agreement, label transitions and unresolved changes. This measures intra-rater repeatability only, not inter-rater agreement, independent adjudication or independent replication.
+
+The procedure cannot eliminate prior knowledge, interpretive bias or expectation effects from a sole researcher. Mitigate and report these limitations through blinding, frozen decision rules, direct evidence, opaque IDs, append-only history, conservative UNKNOWN handling and prespecified sensitivity analyses.
+
+Before empirical use, define label semantics for PRESERVED, OMITTED, INTRODUCED, SUBSTITUTED, CONTRADICTION, UNKNOWN and NOT_APPLICABLE in each invariant family. No label is assigned where the approved taxonomy does not apply.
+
 
 ## 8. Partitioning and leakage controls
 
@@ -171,7 +190,7 @@ No sample size, endpoint, estimand, threshold, statistical test, confidence inte
 The final SAP must be completed only after:
 - the exact benchmark population and sampling frame are established;
 - invariant families and annotation procedures are approved;
-- the independent ground-truth process is specified;
+- the sole-researcher reference-assessment process, blinding, source-authority rules and synthetic-oracle strata are specified;
 - baseline and governed conditions are operationally defined;
 - case clustering and repeated-measure structure are addressed;
 - missing, invalid and non-evaluable outcomes are defined;
@@ -185,7 +204,7 @@ A benchmark release requires:
 1. verified source license and institutional eligibility review;
 2. acquisition manifest and immutable source-response digests;
 3. approved schema and codebook;
-4. independent annotation and adjudication records;
+4. frozen sole-researcher reference-label ledger, source evidence, synthetic-oracle manifest and append-only correction history;
 5. deduplication and leakage audit;
 6. benchmark manifest and generator version;
 7. independent reconstruction procedure;
@@ -193,7 +212,7 @@ A benchmark release requires:
 
 ## 12. Known limitations
 
-- IN22 is a translation evaluation benchmark; its aligned translations are not independently adjudicated labels for the LENS semantic-invariant taxonomy.
+- IN22 is a translation evaluation benchmark; aligned translations are not labels for the LENS semantic-invariant taxonomy. Sole-researcher labels assess fidelity to selected source/target evidence under the frozen codebook.
 - IN22 coverage is limited to the published languages and configurations; the initial Dravidian subset covers Tamil, Telugu, Kannada and Malayalam, not all Dravidian languages.
 - IN22 does not by itself represent enterprise transformation workflows or prove enterprise generalisability.
 - OpenAlex metadata aggregates information from multiple sources and may contain omissions, merges, stale affiliations or incorrect classifications.
