@@ -1,0 +1,11 @@
+# Local research datasets and acquisition outputs
+data/external/
+data/processed/
+data/interim/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.cache/
+.huggingface/
