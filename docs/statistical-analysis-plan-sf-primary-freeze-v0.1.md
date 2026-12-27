@@ -143,3 +143,10 @@ The metric implementation and SAP readiness were reviewed in `docs/research/sf-s
 **Readiness:** `BLOCKED_PENDING_SAP_PARAMETER_FREEZE_AND_STATUS_CONVENTION`.  
 **Authorization:** Granted separately; not rescinded.  
 **Execution:** Not started.  
+
+
+## 11. Metric status mapping clarification — 2026-12-28
+
+The status convention is resolved by `docs/research/metric-status-mapping-decision-v0.1.md`. The semantic layer may retain `NOT_APPLICABLE` as a typed internal diagnostic state. At the metric-reporting boundary, it is included in the metric-level UNKNOWN count and separately reported as a non-applicable diagnostic subcount. The metric-level count is `unknown + not_applicable`. Neither state enters the PASS/FAIL denominator or is converted to PASS/FAIL. This is an implementation clarification of Metric Specification v0.2 and does not change the SF/SL arithmetic.
+
+The remaining statistical and pre-execution parameters listed in the freeze checklist remain open. No confirmatory execution is yet authorized operationally until those gates are completed, notwithstanding the principal researcher's prospective authorization.
