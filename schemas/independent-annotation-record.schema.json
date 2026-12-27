@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/independent-annotation-record.schema.json",
+  "title": "LENS Independent Annotation Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "annotation_contract",
+    "case_id",
+    "invariant_id",
+    "annotator_id",
+    "label",
+    "rationale",
+    "evidence_refs",
+    "adjudicated"
+  ],
+  "properties": {
+    "annotation_contract": {
+      "const": "LENS-INDEPENDENT-ANNOTATION-0.1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invariant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotator_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pseudonymous identifier; identity mapping stored separately under access control."
+    },
+    "label": {
+      "enum": [
+        "PRESERVED",
+        "OMISSION",
+        "SUBSTITUTION",
+        "POLARITY_REVERSAL",
+        "RELATION_CHANGE",
+        "TEMPORAL_SHIFT",
+        "MODALITY_CHANGE",
+        "QUANTITY_UNIT_ERROR",
+        "CONTRADICTION",
+        "INTRODUCED",
+        "INDETERMINATE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adjudicated": {
+      "type": "boolean"
+    }
+  }
+}

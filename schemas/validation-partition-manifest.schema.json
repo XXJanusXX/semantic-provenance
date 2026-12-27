@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/validation-partition-manifest.schema.json",
+  "title": "LENS Validation Partition Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "partition_contract",
+    "partitions"
+  ],
+  "properties": {
+    "partition_contract": {
+      "const": "LENS-VALIDATION-PARTITIONS-0.1.0"
+    },
+    "partitions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "case_ids",
+          "source_group_ids"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "development",
+              "validation",
+              "held_out"
+            ]
+          },
+          "case_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_group_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
