@@ -25,7 +25,7 @@ The implementation in `scripts/in22_gen_url_grouping.py` performs deterministic,
 8. Preserve query strings unchanged apart from percent-escape normalization.
 9. Require an article path beginning `/wiki/`.
 
-Unsupported hosts, schemes, credentials, non-default ports, and non-article paths fail closed with `ValueError`. They must be investigated rather than silently coerced.
+Unsupported hosts, schemes, credentials, non-default ports, and non-article paths fail closed with `ValueError`. They must be investigated rather than silently coerced. In the current acquired profile, 17 records use `en.wikivoyage.org`; these are out of scope for this Wikipedia-only normalizer, not evidence of malformed data. They remain in the dataset and require a separately specified source-identity/grouping rule.
 
 ## 3. No automatic redirect or alias resolution
 
@@ -45,7 +45,7 @@ For each Wiki row with a non-empty URL:
 - Preserve original row indices and raw URL values in the resulting manifest.
 - Do not split rows within one group across partitions.
 
-Rows with `source=web`, blank URLs, or unsupported URL values are not assigned a Wiki key by this function. They require a separately justified source-identity strategy. Context and domain are not substitutes for document identity.
+Rows with `source=web`, blank URLs, `en.wikivoyage.org` URLs, or other unsupported URL values are not assigned a Wiki key by this function. They are not discarded or classified as invalid by that exclusion. They require a separately justified source-identity strategy. Context and domain are not substitutes for document identity.
 
 ## 5. Validation and safeguards
 
