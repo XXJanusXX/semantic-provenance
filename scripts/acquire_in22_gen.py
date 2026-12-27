@@ -11,7 +11,7 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -152,7 +152,7 @@ def main() -> int:
             "provider_last_modified": (
                 info.last_modified.isoformat() if info.last_modified else None
             ),
-            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "retrieved_at_utc": datetime.now(UTC).isoformat(),
             "license_metadata": info.card_data.license if info.card_data else None,
             "provider_snapshot": {
                 "directory": "provider_snapshot",
@@ -174,7 +174,8 @@ def main() -> int:
                 "dataset is a separately decoded/serialized representation.",
                 "Both inventories are SHA-256 hashed; neither is modified in place.",
                 "This manifest records technical acquisition, not final dataset admission.",
-                "Do not commit licensed/gated payloads unless redistribution is expressly permitted.",
+                "Do not commit licensed/gated payloads unless redistribution is "
+                "expressly permitted.",
             ],
         }
 
