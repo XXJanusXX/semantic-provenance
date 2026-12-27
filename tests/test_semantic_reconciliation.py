@@ -1,3 +1,5 @@
+import pytest
+
 from semantic_reconciliation import (
     SemanticChangeType,
     reconcile_semantic_records,
@@ -85,3 +87,15 @@ def test_identical_records_are_preserved():
     record = {"entities": [{"id": "e1", "label": "A"}]}
     report = reconcile_semantic_records(record, record)
     assert report.changes[0].change_type is SemanticChangeType.PRESERVED
+
+
+@pytest.mark.parametrize("duplicate_side", ["source", "target"])
+def test_reconciliation_rejects_ids_reused_across_collections(duplicate_side):
+    valid = {"entities": [{"id": "shared", "label": "A"}]}
+    invalid = {
+        "entities": [{"id": "shared", "label": "A"}],
+        "relations": [{"id": "shared", "type": "OWNS"}],
+    }
+    source, target = (invalid, valid) if duplicate_side == "source" else (valid, invalid)
+    with pytest.raises(ValueError, match="across collections"):
+        reconcile_semantic_records(source, target)
