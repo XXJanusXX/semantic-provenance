@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 import pytest
 
 from semantic_adapters import (
@@ -82,6 +84,8 @@ def test_candidate_confidence_is_bounded_and_not_required():
     assert ExtractionCandidate("ENTITY", CandidateStatus.EXTRACTED, value="A").confidence is None
     with pytest.raises(ValueError, match="between 0 and 1"):
         ExtractionCandidate("ENTITY", CandidateStatus.EXTRACTED, value="A", confidence=1.1)
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        ExtractionCandidate("ENTITY", CandidateStatus.EXTRACTED, value="A", confidence=math.nan)
 
 
 def test_candidate_projection_does_not_promote_ambiguous_or_missing_to_truth():
