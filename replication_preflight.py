@@ -102,7 +102,7 @@ def verify_replication_inputs(
     if not isinstance(references, list) or not references:
         raise ValueError("dataset manifest must contain source_references")
     reference_citations: set[str] = set()
-    reference_keys: set[tuple[str, str, str]] = set()
+    reference_keys: set[tuple[str, str]] = set()
     for reference in references:
         if not isinstance(reference, dict):
             raise ValueError("dataset source reference must be an object")
@@ -111,7 +111,7 @@ def verify_replication_inputs(
         citation = reference.get("citation")
         if not all(isinstance(value, str) and value.strip() for value in (source_id, record_id, citation)):
             raise ValueError("dataset source reference requires source_id, record_id and citation")
-        reference_key = (source_id, record_id, citation)
+        reference_key = (source_id, record_id)
         if reference_key in reference_keys:
             raise ValueError("dataset source references contain duplicates")
         reference_keys.add(reference_key)
