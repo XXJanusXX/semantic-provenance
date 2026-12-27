@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/condition-execution-evidence-v0.2.schema.json",
+  "title": "LENS Condition Execution Evidence Envelope v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "execution_id", "condition_id", "case_id",
+    "source_revision", "dataset_manifest_digest", "environment_digest",
+    "configuration_digest", "runner", "started_at", "status",
+    "confirmatory", "attempt_number", "artifacts"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.2.0" },
+    "execution_id": { "type": "string", "minLength": 1 },
+    "condition_id": { "enum": ["B0", "B1", "B2", "B3", "B4", "B5"] },
+    "case_id": { "type": "string", "minLength": 1 },
+    "comparison_pair_id": { "type": "string", "minLength": 1 },
+    "source_revision": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$" },
+    "dataset_manifest_digest": { "$ref": "#/$defs/digest" },
+    "environment_digest": { "$ref": "#/$defs/digest" },
+    "configuration_digest": { "$ref": "#/$defs/digest" },
+    "runner": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runner_id", "runner_version", "adapter_id", "adapter_version"],
+      "properties": {
+        "runner_id": { "type": "string", "minLength": 1 },
+        "runner_version": { "type": "string", "minLength": 1 },
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["COMPLETED", "FAILED", "NOT_RUN"] },
+    "confirmatory": { "type": "boolean" },
+    "attempt_number": { "type": "integer", "minimum": 1 },
+    "retry_of_execution_id": { "type": "string", "minLength": 1 },
+    "retry_reason": { "type": "string", "minLength": 1 },
+    "artifacts": {
+      "type": "array", "items": { "$ref": "#/$defs/artifact" },
+      "uniqueItems": true
+    },
+    "error": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "category", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "category": { "enum": ["INPUT", "CONFIGURATION", "RUNTIME", "INTEGRITY", "EXTERNAL", "UNKNOWN"] },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    "not_run_reason": { "type": "string", "minLength": 1 },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_id", "model_digest", "instruction_digest", "generation"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "model_digest": { "$ref": "#/$defs/digest" },
+        "instruction_digest": { "$ref": "#/$defs/digest" },
+        "generation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["seed", "temperature", "top_p", "num_predict"],
+          "properties": {
+            "seed": { "type": "integer" },
+            "temperature": { "type": "number", "minimum": 0 },
+            "top_p": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "num_predict": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "ontology": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ontology_id", "ontology_version", "ontology_source_ref", "mapping_rules_digest"],
+      "properties": {
+        "ontology_id": { "type": "string", "minLength": 1 },
+        "ontology_version": { "type": "string", "minLength": 1 },
+        "ontology_source_ref": { "type": "string", "minLength": 1 },
+        "ontology_license_ref": { "type": "string", "minLength": 1 },
+        "mapping_rules_digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "lens": {
+      "type": "object", "additionalProperties": false,
+      "required": ["semantic_contract_digest", "invariant_registry_digest", "validator_version", "reconciliation_version"],
+      "properties": {
+        "semantic_contract_digest": { "$ref": "#/$defs/digest" },
+        "invariant_registry_digest": { "$ref": "#/$defs/digest" },
+        "validator_version": { "type": "string", "minLength": 1 },
+        "reconciliation_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["chain_digest", "chain_record_count", "signature_status", "signer_identity_status"],
+      "properties": {
+        "chain_digest": { "$ref": "#/$defs/digest" },
+        "chain_record_count": { "type": "integer", "minimum": 1 },
+        "signature_status": { "enum": ["VERIFIED", "INVALID", "NOT_PRESENT", "NOT_CHECKED"] },
+        "signer_identity_status": { "enum": ["AUTHENTICATED", "UNAUTHENTICATED", "UNVERIFIED"] },
+        "key_lifecycle_evidence_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ledger": {
+      "type": "object", "additionalProperties": false,
+      "required": ["network", "chain_id", "contract", "contract_version"],
+      "properties": {
+        "network": { "type": "string", "minLength": 1 },
+        "chain_id": { "type": "string", "minLength": 1 },
+        "contract": { "type": "string", "minLength": 1 },
+        "contract_version": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "role", "sha256", "media_type", "locator"],
+      "properties": {
+        "artifact_id": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/digest" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "COMPLETED" } } },
+      "then": {
+        "required": ["completed_at"],
+        "not": { "anyOf": [{ "required": ["error"] }, { "required": ["not_run_reason"] }] },
+        "properties": { "artifacts": { "minItems": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "FAILED" } } },
+      "then": {
+        "required": ["completed_at", "error"],
+        "not": { "required": ["not_run_reason"] }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "NOT_RUN" } } },
+      "then": {
+        "required": ["not_run_reason"],
+        "not": { "anyOf": [{ "required": ["completed_at"] }, { "required": ["error"] }] },
+        "properties": { "artifacts": { "maxItems": 0 } }
+      }
+    },
+    {
+      "if": { "properties": { "condition_id": { "enum": ["B1", "B3", "B4", "B5"] } } },
+      "then": {
+        "required": ["comparison_pair_id", "model"],
+        "properties": {
+          "artifacts": {
+            "allOf": [
+              { "contains": { "properties": { "role": { "const": "request" } }, "required": ["role"] } },
+              { "contains": { "properties": { "role": { "const": "response" } }, "required": ["role"] },
+              { "contains": { "properties": { "role": { "const": "output" } }, "required": ["role"] }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "condition_id": { "const": "B2" } } },
+      "then": { "required": ["ontology"] }
+    },
+    {
+      "if": { "properties": { "condition_id": { "enum": ["B3", "B4", "B5"] } } },
+      "then": { "required": ["lens"] }
+    },
+    {
+      "if": { "properties": { "condition_id": { "enum": ["B4", "B5"] } } },
+      "then": { "required": ["provenance"] }
+    },
+    {
+      "if": { "properties": { "condition_id": { "const": "B5" } } },
+      "then": {
+        "required": ["ledger"],
+        "properties": { "confirmatory": { "const": false } }
+      }
+    },
+    {
+      "if": { "properties": { "attempt_number": { "const": 1 } } },
+      "then": { "not": { "anyOf": [{ "required": ["retry_of_execution_id"] }, { "required": ["retry_reason"] }] } },
+      "else": { "required": ["retry_of_execution_id", "retry_reason"] }
+    }
+  ]
+}
