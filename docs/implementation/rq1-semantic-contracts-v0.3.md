@@ -30,7 +30,7 @@ The registry is versioned separately from the semantic representation. Changes t
 
 `SemanticExtractor` is a Python protocol for pluggable extraction adapters. The reference `StructuredRecordExtractor` implements deterministic declared-path extraction. It reports COMPLETE, PARTIAL or FAILED and identifies its adapter and version.
 
-This contract allows future ontology- or model-mediated adapters without embedding those dependencies in the core. Adapter output is not independent ground truth. Confidence values, where supplied by future adapters, must not be interpreted as calibrated probabilities without separate validation.
+This contract allows future ontology- or model-mediated adapters without embedding those dependencies in the core. Adapter output is a model/system-produced representation, not a reference label or oracle. Reference-label authority is established separately under the research protocol. Confidence values, where supplied by future adapters, must not be interpreted as calibrated probabilities without separate validation.
 
 ## Evaluator safeguards
 
@@ -54,12 +54,12 @@ The existing v0.1 provenance-record schema remains unchanged. New schemas are ad
 - Typed semantic path syntax and safe traversal for arrays and escaped property names.
 - Semantic reconciliation taxonomy (omission, substitution, polarity reversal, relation change, temporal shift, unit conversion/error, modality change and contradiction).
 - Contextual applicability evaluation and critical-failure policy, governed by explicit registry rules.
-- Independent evaluation of extraction adapters against adjudicated ground truth.
+- Evaluation of extraction adapters against the frozen reference-label inventory, with label authority identified (synthetic oracle or researcher-assigned source-supported labels).
 - Model/language-specific extraction adapters only after the interface and benchmark protocols are stable.
 
 ## Evidence boundary
 
-The tests in this increment validate schemas and software contracts using synthetic examples. They do not constitute a benchmark, independent annotation, pilot, confirmatory experiment or evidence supporting H1-H4.
+The tests in this increment validate schemas and software contracts using synthetic examples. They do not constitute a benchmark, researcher annotation, empirical reference-label inventory, pilot, confirmatory experiment or evidence supporting H1-H4.
 
 
 ## M1 semantic validation increment
