@@ -4,7 +4,7 @@
 **Researcher:** Principal researcher is the sole assessor and reference-label decision-maker.  
 **Scope:** H3 reference-label process, with reusable case-level source assessments for RQ1.
 
-## 1. Meaning of independence in this design
+## 1. Meaning and limits of procedural blinding
 
 The principal researcher conducts the initial assessment alone. This provides procedural separation from detector predictions, model/condition outcomes, metric outputs and hypothesis results; it does not itself establish independent ground truth for H3. Reports must call these outputs sole-researcher reference assessments and disclose the limitations of a single assessor. H3's independent-ground-truth requirement remains separate and must be satisfied through a ground-truth basis whose authority, independence and eligible population are defined in the approved protocol and frozen SAP. The proposal does not prescribe exactly two annotators or a third adjudicator.
 
