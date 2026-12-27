@@ -84,9 +84,9 @@ def test_response_accepts_empty_results() -> None:
     [
         ([], "JSON object"),
         ({"results": []}, "meta"),
-        ({"meta": {}, "results": {}}, "results"),
-        ({"meta": {}, "results": ["not-a-record"]}, "must be an object"),
-        ({"meta": {}, "results": [{"doi": "https://doi.org/10.1234/x"}]}, "stable work ID"),
+        ({"meta": {"count": 0}, "results": {}}, "results"),
+        ({"meta": {"count": 1}, "results": ["not-a-record"]}, "must be an object"),
+        ({"meta": {"count": 1}, "results": [{"doi": "https://doi.org/10.1234/x"}]}, "stable work ID"),
     ],
 )
 def test_response_rejects_malformed_envelopes(payload, message: str) -> None:
@@ -167,7 +167,7 @@ def test_acquire_refuses_to_overwrite_existing_evidence(
 def test_acquire_does_not_write_files_for_empty_or_invalid_payloads(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _install_response(monkeypatch, {"meta": {}, "results": [{"id": "W1", "doi": None}]})
+    _install_response(monkeypatch, {"meta": {"count": 1}, "results": [{"id": "https://openalex.org/W1", "doi": None}]})
     output_dir = tmp_path / "not-created"
     with pytest.raises(ValueError, match="valid DOI"):
         acquisition.acquire(output_dir=output_dir, sample_size=1)
