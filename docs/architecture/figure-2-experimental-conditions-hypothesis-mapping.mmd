@@ -18,7 +18,7 @@
 }}%%
 
 flowchart TB
-    SOURCE["BENCHMARK INPUT<br/>Source Information · Task Requirements<br/>Semantic Invariants · Independent Ground Truth"]
+    SOURCE["BENCHMARK INPUT<br/>Source Information · Task Requirements<br/>Semantic Invariants · Frozen Reference Labels"]
 
     subgraph CONDITIONS["CONTROLLED EXPERIMENTAL CONDITIONS"]
         direction LR
@@ -47,7 +47,7 @@ flowchart TB
         end
         subgraph SECONDARY["SECONDARY HYPOTHESES"]
             H2["H2 — SECONDARY<br/>B3 versus B1<br/>Reconciliation Failure Rate (RFR)<br/>Expected reduction"]
-            H3["H3 — SECONDARY<br/>Detector versus Independent Ground Truth<br/>Detection Performance<br/>Positive Semantic-Loss Cases"]
+            H3["H3 — SECONDARY<br/>Detector versus Frozen Reference Labels<br/>Detection Performance<br/>Positive Semantic-Loss Cases"]
             H4["H4 — SECONDARY<br/>B4 versus B3<br/>Provenance Continuity (PC)<br/>Expected improvement"]
         end
     end
