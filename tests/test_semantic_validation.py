@@ -1,3 +1,4 @@
+from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
 from semantic_paths import (
     SemanticPathError,
     parse_semantic_path,
@@ -132,3 +133,7 @@ def test_duplicate_identifiers_fail_across_semantic_collections():
     assert len(duplicates) == 1
     assert duplicates[0].path == "$.relations[0].id"
     assert "$.entities[0].id" in duplicates[0].message
+
+
+def test_applicability_status_type_is_shared_with_governance_contract():
+    assert ApplicabilityStatus is GovernanceApplicabilityStatus

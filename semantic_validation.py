@@ -6,18 +6,13 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
 
+from reconciliation_governance import ApplicabilityStatus
 from semantic_paths import SemanticPathError, resolve_semantic_path
 
 
 class IssueSeverity(StrEnum):
     ERROR = "ERROR"
     WARNING = "WARNING"
-
-
-class ApplicabilityStatus(StrEnum):
-    APPLICABLE = "APPLICABLE"
-    NOT_APPLICABLE = "NOT_APPLICABLE"
-    UNKNOWN = "UNKNOWN"
 
 
 @dataclass(frozen=True, slots=True)
