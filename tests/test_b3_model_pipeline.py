@@ -127,6 +127,7 @@ def test_b3_model_pipeline_rejects_unregistered_fixture_before_model_call():
             comparison_pair_id="TEST-PAIR-001",
         )
     assert transport.calls == []
+    assert transport.calls == []
 
 
 def test_b3_model_pipeline_rejects_missing_model_identity():
@@ -152,7 +153,7 @@ def test_b3_model_pipeline_rejects_missing_model_identity():
 
 def test_b3_model_pipeline_rejects_invalid_registry_before_accepting_output():
     case = generate_synthetic_boundary_cases()[0]
-    adapter, _ = _adapter(json.dumps(_target(case)))
+    adapter, transport = _adapter(json.dumps(_target(case)))
     invalid_registry = {**TEST_REGISTRY, "invariants": []}
     with pytest.raises(B3ModelDevelopmentError):
         B3SyntheticModelPipeline().run_case(
