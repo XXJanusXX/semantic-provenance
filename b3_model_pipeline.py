@@ -15,9 +15,7 @@ from b3_structured_output import B3StructuredOutput, parse_b3_structured_output
 from invariant_registry import InvariantRegistryReport, validate_invariant_registry
 from ollama_adapter import OllamaChatAdapter, OllamaTransformResult
 from ollama_condition_manifest import build_model_condition_fields
-from semantic_provenance import sha256_digest
 from semantic_reconciliation import ReconciliationReport, reconcile_semantic_records
-from semantic_validation import ValidationReport
 from synthetic_cases import SyntheticBoundaryCase, generate_synthetic_boundary_cases
 
 
@@ -119,6 +117,18 @@ class B3SyntheticModelPipeline:
         source = dict(case.source_record)
         source["record_id"] = f"{case.case_id}:source"
         source_text = json.dumps(source, ensure_ascii=False, separators=(",", ":"))
+        source_json = parse_b3_structured_output(
+            source_text, schema=semantic_schema, expected_record_id=f"{case.case_id}:source"
+        )
+        registry_report = validate_invariant_registry(
+            invariant_registry, invariant_registry_schema
+        )
+        if registry_report.semantic_schema_version != source["schema_version"]:
+            raise B3ModelDevelopmentError(
+                "invariant registry semantic schema version does not match source record"
+            )
+
+        # Only invoke the model after all caller-supplied contracts have passed validation.
         transform = adapter.transform(
             source_text,
             task_instruction=task_instruction,
@@ -130,16 +140,6 @@ class B3SyntheticModelPipeline:
         if transform.model_identity_evidence is None:
             raise B3ModelDevelopmentError("transform is missing model identity evidence")
 
-        source_json = parse_b3_structured_output(
-            source_text, schema=semantic_schema, expected_record_id=f"{case.case_id}:source"
-        )
-        registry_report = validate_invariant_registry(
-            invariant_registry, invariant_registry_schema
-        )
-        if registry_report.semantic_schema_version != source["schema_version"]:
-            raise B3ModelDevelopmentError(
-                "invariant registry semantic schema version does not match source record"
-            )
         target = parse_b3_structured_output(
             transform.content,
             schema=semantic_schema,
