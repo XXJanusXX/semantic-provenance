@@ -4,7 +4,7 @@
 
 - `research/rq1-semantic-preservation`: semantic representation, extraction adapters, invariant registry, reconciliation and semantic-preservation metrics.
 - `research/rq2-cryptographic-provenance`: canonicalization, content addressing, signatures, key identity/trust lifecycle, provenance graph and verification.
-- `research/rq3-reproducible-evaluation`: datasets, benchmark contracts, independent ground truth, deterministic runners, manifests, statistical reporting and replication.
+- `research/rq3-reproducible-evaluation`: datasets, benchmark contracts, synthetic oracle and researcher-assigned reference labels, deterministic runners, manifests, statistical reporting and replication.
 
 ## Shared contracts
 
