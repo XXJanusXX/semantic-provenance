@@ -1,7 +1,9 @@
 from __future__ import annotations
 import json
 from pathlib import Path
+
 import pytest
+
 from b3_synthetic_execution import B3SyntheticExecutionError, B3SyntheticExecutionOrchestrator
 from ollama_adapter import OllamaChatAdapter
 from ollama_model_identity import OllamaModelIdentity
