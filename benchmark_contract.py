@@ -244,7 +244,8 @@ def verify_dataset_manifest(
         source_citations=manifest.source_citations,
     )
     return (
-        rebuilt.manifest_digest == manifest.manifest_digest
+        rebuilt.schema_version == manifest.schema_version
+        and rebuilt.manifest_digest == manifest.manifest_digest
         and rebuilt.case_digests == manifest.case_digests
         and rebuilt.case_ids == manifest.case_ids
     )
