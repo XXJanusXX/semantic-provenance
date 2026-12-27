@@ -16,6 +16,7 @@ from invariant_registry import InvariantRegistryReport, validate_invariant_regis
 from ollama_adapter import OllamaChatAdapter, OllamaTransformResult
 from ollama_condition_manifest import build_model_condition_fields
 from semantic_reconciliation import ReconciliationReport, reconcile_semantic_records
+from semantic_validation import ValidationReport
 from synthetic_cases import SyntheticBoundaryCase, generate_synthetic_boundary_cases
 
 
