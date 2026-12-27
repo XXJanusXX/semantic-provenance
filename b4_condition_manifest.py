@@ -39,6 +39,12 @@ def build_b4_condition_fields(
             [record.to_dict() for record in evidence.records]
         ),
         "provenance_record_count": len(evidence.records),
+        "case_id": evidence.case_id,
+        "comparison_pair_id": evidence.comparison_pair_id,
+        "b3_invariant_evaluation_digest": evidence.invariant_evaluation_digest,
+        "b3_registry_digest": evidence.registry_digest,
+        "b3_source_digest": evidence.input_digest,
+        "b3_target_digest": evidence.output_digest,
         "provenance_integrity_verified": True,
         "signer_identity_authenticated": False,
         "evidence_scope": evidence.evidence_scope,
