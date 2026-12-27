@@ -58,6 +58,12 @@
         "model_id": { "type": "string", "minLength": 1 },
         "model_digest": { "$ref": "#/$defs/digest" },
         "instruction_digest": { "$ref": "#/$defs/digest" },
+        "task_instruction_digest": { "$ref": "#/$defs/digest" },
+        "system_instruction_digest": { "$ref": "#/$defs/digest" },
+        "source_input_digest": { "$ref": "#/$defs/digest" },
+        "request_digest": { "$ref": "#/$defs/digest" },
+        "response_digest": { "$ref": "#/$defs/digest" },
+        "output_digest": { "$ref": "#/$defs/digest" },
         "generation": {
           "type": "object", "additionalProperties": false,
           "required": ["seed", "temperature", "top_p", "num_predict"],
@@ -160,6 +166,9 @@
             "if": { "properties": { "status": { "const": "COMPLETED" } } },
             "then": {
               "properties": {
+                "model": {
+                  "required": ["task_instruction_digest", "system_instruction_digest", "source_input_digest", "request_digest", "response_digest", "output_digest"]
+                },
                 "artifacts": {
                   "allOf": [
                     { "contains": { "properties": { "role": { "const": "request" } }, "required": ["role"] } },
