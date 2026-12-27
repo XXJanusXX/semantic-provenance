@@ -57,7 +57,7 @@ RQ3 remains methodological and has no separate confirmatory hypothesis. The matr
 
 **Current dataset decision:** IN22-Gen/IN22-Conv are the primary Dravidian-language benchmark candidates, conditional on institutional review, exact access-term verification, revision pinning and formal admission. The initial candidate language subset is Tamil, Telugu, Kannada and Malayalam. OpenAlex is supplementary only. No records have been downloaded, acquired, admitted, frozen or annotated. The source register is a candidate inventory, not evidence that these sources were used.
 
-## 5. Annotation and ground-truth gate
+## 5. Annotation and reference-label gate
 
 | Gate ID | Required evidence | Existing artifact | Status | Closure criterion |
 |---|---|---|---|---|
