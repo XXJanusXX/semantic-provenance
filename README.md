@@ -40,6 +40,7 @@ The canonicalization profile is constrained and is not claimed as full RFC 8785/
 - [Research contributions](docs/research/research-contributions.md)
 - [Research boundaries and limitations](docs/research/research-boundaries.md)
 - [Sole-researcher reference validation protocol v0.1](docs/rq1-sole-researcher-reference-validation-protocol-v0.1.md)
+- [H3 ground-truth and SAP reconciliation v0.1](docs/h3-ground-truth-and-sap-reconciliation-v0.1.md)
 - [Core prototype notes](docs/implementation/core-prototype-v0.1.md)
 - [RQ1 semantic contract increment v0.3](docs/implementation/rq1-semantic-contracts-v0.3.md)
 - [RQ2 cryptographic provenance increment v0.1](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
