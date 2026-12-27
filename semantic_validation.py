@@ -50,7 +50,7 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
 
     issues: list[SemanticValidationIssue] = []
     identifiers: dict[str, str] = {}
-    members: dict[str, list[Mapping[str, Any]]] = {}
+    members: dict[str, list[tuple[int, Mapping[str, Any]]]] = {}
 
     for collection in _COLLECTIONS:
         raw_items = record.get(collection, [])
@@ -62,7 +62,7 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
             )
             members[collection] = []
             continue
-        valid_items: list[Mapping[str, Any]] = []
+        valid_items: list[tuple[int, Mapping[str, Any]]] = []
         for index, item in enumerate(raw_items):
             location = f"{collection}[{index}]"
             if not isinstance(item, Mapping):
@@ -72,7 +72,7 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
                     )
                 )
                 continue
-            valid_items.append(item)
+            valid_items.append((index, item))
             identifier = item.get("id")
             if not isinstance(identifier, str) or not identifier.strip():
                 issues.append(
@@ -99,7 +99,9 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
         field: str,
         target_collection: str,
     ) -> None:
-        item = members[source_collection][source_index]
+        item = next(
+            item for index, item in members[source_collection] if index == source_index
+        )
         value = item.get(field)
         location = f"{source_collection}[{source_index}].{field}"
         if not isinstance(value, str) or not value:
@@ -124,7 +126,9 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
         field: str,
         target_collection: str,
     ) -> None:
-        item = members[source_collection][source_index]
+        item = next(
+            item for index, item in members[source_collection] if index == source_index
+        )
         values = item.get(field, [])
         if not isinstance(values, list):
             issues.append(
@@ -152,13 +156,13 @@ def validate_semantic_record(record: Mapping[str, Any]) -> SemanticValidationRep
                     )
                 )
 
-    for index, _ in enumerate(members["relations"]):
+    for index, _ in members["relations"]:
         require_reference("relations", index, "subject_id", "entities")
         require_reference("relations", index, "object_id", "entities")
     for collection, field in (("attributes", "owner_id"), ("constraints", "subject_id")):
-        for index, _ in enumerate(members[collection]):
+        for index, _ in members[collection]:
             require_reference(collection, index, field, "entities")
-    for index, _ in enumerate(members["events"]):
+    for index, _ in members["events"]:
         require_reference_list("events", index, "participant_ids", "entities")
         require_reference_list("events", index, "time_ids", "temporal")
         require_reference("events", index, "polarity_id", "polarity")
