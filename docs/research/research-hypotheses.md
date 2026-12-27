@@ -32,13 +32,13 @@ H1 is the sole primary hypothesis.
 
 **Approved-proposal wording:** “The mechanism based on semantic invariants achieves the prespecified level of performance for detection along positive semantic-loss boundary cases.”
 
-**Operational comparison:** Detector outputs versus independent ground truth on prespecified positive semantic-loss boundary cases.
+**Operational comparison:** Detector outputs versus sole-researcher-established reference labels on prespecified positive semantic-loss boundary cases, assigned while blinded to detector predictions and condition-level results.
 
 **Alternative hypothesis (H3):** The semantic invariant-based detection mechanism achieves the prespecified detection performance on positive semantic-loss boundary cases.
 
 **Null hypothesis (H0₃):** The semantic invariant-based detection mechanism does not achieve the prespecified detection performance on positive semantic-loss boundary cases.
 
-The prespecified performance criterion and positive-case definition must be frozen before confirmatory evaluation. Detection claims are bounded by the tested case classes and ground-truth authority; they do not imply complete detection of all possible semantic loss.
+The prespecified performance criterion, positive-case definition, reference-label procedure and label-source population must be frozen before confirmatory evaluation. The principal researcher is the sole assessor; reference decisions are made from the frozen source/target evidence and codebook before detector outputs or condition outcomes are unblinded. Report this as sole-researcher reference assessment, not independent inter-rater adjudication. Repeat assessment measures intra-rater repeatability only. Detection claims are bounded by tested case classes, source authority and the sole-researcher decision process; they do not imply complete detection of all possible semantic loss.
 
 ## H4 — Secondary: Provenance continuity
 
@@ -55,7 +55,7 @@ The prespecified performance criterion and positive-case definition must be froz
 RQ3 is assessed through documented criteria rather than an additional confirmatory hypothesis:
 
 - Deterministic execution under frozen configurations.
-- Independent ground truth and detector-output separation.
+- Sole-researcher reference assessment blinded to detector outputs, with a frozen evidence ledger and detector-output separation.
 - Reproducible metric calculation.
 - Complete case-level accounting, including failed and undefined outcomes.
 - Traceable software versions, configurations, inputs and evidence records.
