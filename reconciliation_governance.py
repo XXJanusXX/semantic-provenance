@@ -30,6 +30,7 @@ class FindingCategory(StrEnum):
     TEMPORAL_SHIFT = "TEMPORAL_SHIFT"
     MODALITY_CHANGE = "MODALITY_CHANGE"
     QUANTITY_UNIT_ERROR = "QUANTITY_UNIT_ERROR"
+    QUANTITY_UNIT_CONVERSION = "QUANTITY_UNIT_CONVERSION"
     CONTRADICTION = "CONTRADICTION"
     INTRODUCED = "INTRODUCED"
     INDETERMINATE = "INDETERMINATE"
@@ -119,6 +120,35 @@ def decide_applicability(
     return ApplicabilityDecision(status, rationale.strip())
 
 
+_CHANGE_TYPE_TO_FINDING_CATEGORY = {
+    "PRESERVED": FindingCategory.PRESERVED,
+    "OMITTED": FindingCategory.OMISSION,
+    "INTRODUCED": FindingCategory.INTRODUCED,
+    "SUBSTITUTED": FindingCategory.SUBSTITUTION,
+    "POLARITY_REVERSAL": FindingCategory.POLARITY_REVERSAL,
+    "RELATION_CHANGED": FindingCategory.RELATION_CHANGE,
+    "TEMPORAL_SHIFT": FindingCategory.TEMPORAL_SHIFT,
+    "UNIT_CONVERSION": FindingCategory.QUANTITY_UNIT_CONVERSION,
+    "UNIT_ERROR": FindingCategory.QUANTITY_UNIT_ERROR,
+    "MODALITY_CHANGED": FindingCategory.MODALITY_CHANGE,
+    "CONTRADICTION": FindingCategory.CONTRADICTION,
+}
+
+
+def finding_category_for_change(change_type: str) -> FindingCategory:
+    """Map the deterministic reconciliation taxonomy to the governance taxonomy.
+
+    String input avoids a module dependency from governance back to the
+    reconciliation engine while preserving an explicit, exhaustive boundary.
+    """
+    if not isinstance(change_type, str) or not change_type.strip():
+        raise TypeError("change_type must be a non-empty string")
+    try:
+        return _CHANGE_TYPE_TO_FINDING_CATEGORY[change_type]
+    except KeyError as exc:
+        raise ValueError(f"unsupported semantic change type: {change_type}") from exc
+
+
 __all__ = [
     "ApplicabilityDecision",
     "ApplicabilityRule",
@@ -126,4 +156,5 @@ __all__ = [
     "FindingCategory",
     "ReconciliationFinding",
     "decide_applicability",
+    "finding_category_for_change",
 ]
