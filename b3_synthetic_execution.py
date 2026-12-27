@@ -1,9 +1,12 @@
 """Assemble a complete, explicitly synthetic B3 execution evidence envelope."""
 from __future__ import annotations
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Mapping
+from typing import Any
+
 from jsonschema import Draft202012Validator, FormatChecker
+
 from b3_model_pipeline import B3ModelDevelopmentResult, B3SyntheticModelPipeline
 from ollama_adapter import OllamaChatAdapter
 from ollama_execution_evidence import build_b1_execution_evidence
