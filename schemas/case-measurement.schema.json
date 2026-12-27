@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/XXJanusXX/semantic-provenance/blob/main/schemas/case-measurement.schema.json",
+  "title": "LENS Prototype Case Measurement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["measurement_contract", "case_id", "condition_id", "counts", "determinate_denominator", "prototype_semantic_fidelity", "prototype_semantic_loss", "status_counts"],
+  "properties": {
+    "measurement_contract": { "const": "LENS-PROTOTYPE-MEASUREMENT-0.1.0" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "condition_id": { "type": "string", "minLength": 1 },
+    "counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["total", "passed", "failed", "unknown", "not_applicable", "introduced", "critical_failed"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "not_applicable": { "type": "integer", "minimum": 0 },
+        "introduced": { "type": "integer", "minimum": 0 },
+        "critical_failed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "determinate_denominator": { "type": "integer", "minimum": 0 },
+    "prototype_semantic_fidelity": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "prototype_semantic_loss": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "status_counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE", "INTRODUCED"],
+      "properties": {
+        "PASS": { "type": "integer", "minimum": 0 },
+        "FAIL": { "type": "integer", "minimum": 0 },
+        "UNKNOWN": { "type": "integer", "minimum": 0 },
+        "NOT_APPLICABLE": { "type": "integer", "minimum": 0 },
+        "INTRODUCED": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
