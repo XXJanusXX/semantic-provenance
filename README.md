@@ -34,6 +34,7 @@ The canonicalization profile is constrained and is not claimed as full RFC 8785/
 
 ## Repository map
 
+- [Dissertation completion register](docs/dissertation/dissertation-completion-register.md) — controlling six-chapter progress, RQ/hypothesis traceability, DSRM gates, experiments, evidence and approvals.
 - [Research objectives](docs/research/research-objectives.md)
 - [Research questions](docs/research/research-questions.md)
 - [Research hypotheses](docs/research/research-hypotheses.md)
