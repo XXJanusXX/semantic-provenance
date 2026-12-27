@@ -2,8 +2,9 @@
 
 The caller supplies the exact task/system instructions and versioned schemas.
 This module performs one explicit Ollama transformation on a registered synthetic
-fixture, strict output validation, registry-structure validation and diagnostic
-reconciliation. It does not evaluate invariant truth or authorize research runs.
+fixture, strict output validation, registry-structure validation, diagnostic
+invariant comparison and reconciliation. It does not establish semantic truth or
+authorize research runs.
 """
 from __future__ import annotations
 
