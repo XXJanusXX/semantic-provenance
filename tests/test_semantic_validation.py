@@ -1,9 +1,9 @@
+from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
 from semantic_paths import (
     SemanticPathError,
     parse_semantic_path,
     resolve_semantic_path,
 )
-from reconciliation_governance import ApplicabilityStatus as GovernanceApplicabilityStatus
 from semantic_validation import (
     ApplicabilityStatus,
     evaluate_applicability,
