@@ -46,8 +46,8 @@ def test_extraction_resolves_array_and_quoted_property_paths():
 def test_extraction_distinguishes_missing_explicit_null_and_present_values():
     fields = [
         SemanticField("NULL", "Explicit null", "$.items[0]"),
-        SemanticField("MISSING", "Missing index", "$.items[1]"),
-        SemanticField("PRESENT", "Concrete value", "$.items[2]"),
+        SemanticField("MISSING", "Missing index", "$.items[2]"),
+        SemanticField("PRESENT", "Concrete value", "$.items[1]"),
     ]
     result = extract_semantic_fields({"items": [None, "present"]}, fields)
     assert value_state(result[0]) is ValueState.NULL
