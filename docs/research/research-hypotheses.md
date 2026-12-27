@@ -26,7 +26,7 @@ H1 is the sole primary hypothesis.
 
 **Null hypothesis (H0₃):** The semantic invariant-based detection mechanism does not achieve the prespecified detection performance on positive semantic-loss boundary cases.
 
-The prespecified performance criterion, positive-case definition, reference-label procedure and label-source population must be frozen before confirmatory evaluation. The principal researcher is the sole assessor; reference decisions are made from frozen source/target evidence and the codebook before detector outputs or condition outcomes are unblinded. Report this as sole-researcher reference assessment, not inter-rater adjudication. Repeat assessment measures intra-rater repeatability only. Detection claims are bounded by tested case classes, source authority and the sole-researcher decision process; they do not imply complete detection of all possible semantic loss.
+The prespecified performance criterion, positive-case definition, independent-ground-truth basis, eligible label-source population and analysis procedure must be frozen before confirmatory evaluation. The principal researcher may conduct the initial assessment from frozen source/target evidence and the codebook before detector outputs or condition outcomes are unblinded. These sole-researcher labels are not, by themselves, independent ground truth. H3 requires a separately established independent reference basis; deterministic synthetic oracle labels may qualify only for the controlled cases/operators they define and only if the approved SAP admits that stratum. Source-derived researcher-assessed labels must not be relabelled as independent ground truth. The proposal does not prescribe exactly two annotators or a third adjudicator. Repeat assessment measures intra-rater repeatability only. Detection claims are bounded by tested case classes, ground-truth authority and the approved H3 population; they do not imply complete detection of all possible semantic loss.
 
 ## H4 — Secondary: Provenance continuity
 
@@ -39,7 +39,7 @@ The prespecified performance criterion, positive-case definition, reference-labe
 RQ3 is assessed through documented criteria rather than an additional confirmatory hypothesis:
 
 - Deterministic execution under frozen configurations.
-- Sole-researcher reference assessment blinded to detector outputs, with a frozen evidence ledger and detector-output separation.
+- Sole-researcher initial reference assessment blinded to detector outputs, with a frozen evidence ledger; separately established independent ground truth for H3, where applicable.
 - Reproducible metric calculation.
 - Complete case-level accounting, including failed and undefined outcomes.
 - Traceable software versions, configurations, inputs and evidence records.
