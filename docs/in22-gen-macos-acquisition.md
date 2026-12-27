@@ -105,3 +105,16 @@ This diagnostic does not establish document identity, select a partition key, cr
 
 
 The audit also prints a Wikipedia article-URL grouping profile (unique raw URLs, group-size distribution, and repeated-URL row groups). This is a diagnostic inventory only: it does not canonicalize redirects or automatically create partitions. For the repeated Tamil value, it prints the full context excerpt and whether the row's English candidate sentence occurs within that context, to help distinguish a candidate alignment defect from a context-window interpretation issue.
+
+## 6. Deterministic Wikipedia URL grouping
+
+The lexical grouping helper and its protocol are documented in `docs/in22-gen-url-grouping-protocol-v0.1.md`. It performs offline normalization only; it does not follow redirects or infer alias equivalence.
+
+Run its focused tests:
+
+```bash
+pytest -q tests/test_in22_gen_url_grouping.py
+ruff check scripts/in22_gen_url_grouping.py tests/test_in22_gen_url_grouping.py
+```
+
+The read-only grouping audit now also prints a `DETERMINISTIC WIKIPEDIA URL NORMALIZATION PROFILE`. Review the normalized group count, group-size distribution, any fail-closed normalization errors, and any cases where distinct raw URLs collapse to one lexical key. This output remains diagnostic: it does not create partitions or change admission status.
