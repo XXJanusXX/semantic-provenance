@@ -77,6 +77,9 @@ def test_dataset_manifest_is_order_independent_and_detects_content_changes():
     modified = replace(first, source_record={"quantity": 99})
     assert not verify_dataset_manifest([modified, second], left)
 
+    unsupported_version = replace(left, schema_version="0.2.0")
+    assert not verify_dataset_manifest([first, second], unsupported_version)
+
 
 def test_experiment_manifest_digest_is_reproducible_and_tamper_evident():
     dataset, experiment = _manifests([_case("CASE-001")])
