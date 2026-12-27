@@ -28,7 +28,7 @@ The workstreams are maintained on dedicated branches. PR #11 is the consolidated
 
 An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system. The validation-sequence branch adds cross-record reference validation, typed semantic paths, contextual applicability and a structured reconciliation taxonomy; these additions remain subject to review before integration.
 
-Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
+Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark, sole-researcher reference assessment blinded to detector and condition outcomes, statistical analysis plan and explicit execution authorisation. This is procedural independence, not inter-rater adjudication or independent external replication.
 
 The initial constrained canonical JSON profile remains available for compatibility. An explicit RFC 8785/JCS canonicalization API and cross-language test vectors are provided separately; provenance record versioning must identify the canonicalization profile before interoperability claims are made. Ed25519 signing and verification are implemented. A caller-managed in-memory trust-store lifecycle primitive supports rotation, expiry, revocation and compromise status, while durable authenticated storage, KMS/HSM integration and organizational identity proofing remain external responsibilities. A successful integrity or provenance check does not establish semantic correctness.
 
@@ -39,6 +39,7 @@ The initial constrained canonical JSON profile remains available for compatibili
 - [Research hypotheses](docs/research/research-hypotheses.md)
 - [Research contributions](docs/research/research-contributions.md)
 - [Research boundaries and limitations](docs/research/research-boundaries.md)
+- [Sole-researcher reference validation protocol v0.1](docs/rq1-sole-researcher-reference-validation-protocol-v0.1.md)
 - [Core prototype notes](docs/implementation/core-prototype-v0.1.md)
 - [RQ1 semantic contract increment v0.3](docs/implementation/rq1-semantic-contracts-v0.3.md)
 - [RQ2 cryptographic provenance increment v0.1](docs/implementation/rq2-cryptographic-provenance-v0.1.md)
