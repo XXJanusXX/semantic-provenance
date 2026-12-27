@@ -224,8 +224,21 @@ def main() -> int:
         print(f"Comparison failed: {exc}", file=sys.stderr)
         return 2
 
+    all_identical = (
+        report["same_revision"]
+        and all(
+            item["comparable"] and item["byte_identical"]
+            for item in report["inventories"].values()
+        )
+        and report["same_splits"]
+        and report["same_admission"]
+    )
+    report["overall_match"] = all_identical
+    report["overall_status"] = "MATCH" if all_identical else "DIFFERENCES FOUND"
+
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 1 if args.fail_on_differences and not all_identical else 0
     else:
         print(f"Dataset: {report['dataset_id']}")
         print(f"Original revision:   {report['original_revision']}")
@@ -253,17 +266,7 @@ def main() -> int:
         print(f"Original admission:   {report['original_admission']}")
         print(f"Reacquired admission: {report['reacquired_admission']}")
 
-    all_identical = (
-        report["same_revision"]
-        and all(
-            item["comparable"] and item["byte_identical"]
-            for item in report["inventories"].values()
-        )
-        and report["same_splits"]
-        and report["same_admission"]
-    )
-    overall = "MATCH" if all_identical else "DIFFERENCES FOUND"
-    print(f"\nOverall exact manifest comparison: {overall}")
+    print(f"\nOverall exact manifest comparison: {report['overall_status']}")
     if args.fail_on_differences and not all_identical:
         return 1
     return 0
