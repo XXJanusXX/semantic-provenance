@@ -73,6 +73,6 @@ No confirmatory B1/B3 run or inferential test should start until the missing SAP
 
 ## 7. Audit conclusion
 
-The existing arithmetic SF/SL evaluator is provisionally consistent with Metric Specification v0.2 for determinately evaluated PASS/FAIL invariants and equal weighting. The new tests make that limited conformance executable. Full metric certification and confirmatory execution readiness are not achieved because the status convention and executable statistical parameters remain unresolved.
+The existing arithmetic SF/SL evaluator is provisionally consistent with Metric Specification v0.2 for determinately evaluated PASS/FAIL invariants and equal weighting. The new tests make that limited conformance executable. The status convention is resolved by the versioned mapping decision. Full confirmatory execution readiness remains blocked by the executable statistical parameters and other pre-execution controls.
 
 This audit preserves the authorization decision while keeping the execution gate fail-closed.
