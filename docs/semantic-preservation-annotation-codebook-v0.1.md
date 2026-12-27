@@ -39,34 +39,9 @@ The principal researcher performs the reference assessment independently of the 
 5. Freeze and hash the completed label ledger before unblinding detector predictions or joining reference labels to detector outputs.
 6. Preserve the unblinding event, join script/version, joined-dataset digest and any deviations.
 
-### 3.2 Evidence-based decision procedure
+## 4. Legacy multi-reviewer workflow — superseded for this study
 
-For each `(case_id, invariant_id, source, transformed_record)` assessment, the sole researcher:
-- identifies the source assertion or semantic requirement being tested;
-- identifies applicable source evidence and permitted contextual authority;
-- applies the frozen invariant comparator and applicability rule;
-- records exactly one reference decision from PASS, FAIL, UNKNOWN, NOT_APPLICABLE or INTRODUCED;
-- cites field paths/evidence spans and records target-side supporting or contradicting evidence;
-- records the reason, uncertainty narrative and any limitation in source authority;
-- leaves the outcome UNKNOWN when available evidence cannot support a determinate decision.
-
-The researcher must not alter the comparator, decision rule, expected outcome or taxonomy after viewing detector predictions. Any necessary correction must be a versioned amendment with rationale, timestamp, old/new decision and a new inventory/ledger digest; never silently overwrite.
-
-### 3.3 Source and oracle strata
-
-- **Source-derived cases:** name the output `SOLE_RESEARCHER_SOURCE_ASSESSED_REFERENCE_LABELS`. Claims are limited to fidelity against the stated source record and contextual authority; they do not establish truth beyond that authority.
-- **Controlled synthetic cases:** known generator/operator specifications may produce deterministic oracle labels. Preserve generator specification, seed, expected invariant outcomes and oracle manifest separately from detector inputs, and freeze them before detector outputs are observed. Claims are bounded to encoded operators and invariant cases.
-- Do not pool source-derived assessments and synthetic oracle labels as though they share one authority. Report strata separately and state which stratum is eligible for each H3 analysis under the frozen SAP.
-
-### 3.4 Scope of independence and limitations
-
-This procedure provides independence from detector output and condition-level results, but cannot eliminate the same researcher's prior knowledge, interpretive bias or expectation effects. It does not provide inter-rater reliability, independent human adjudication or independent operator replication. Address these threats through blinding, frozen rules, direct source evidence, decision traceability, conservative UNKNOWN use, sensitivity analyses, predeclared repeat assessment and transparent limitations.
-
-An optional external audit may test reproducibility of the label ledger, but it is not a required second annotator in this sole-researcher design unless the controlling approved proposal or institutional determination requires it.
-
-## 4. Legacy annotation options — not required by sole-researcher design
-
-The earlier two-annotator/inter-rater and third-adjudicator workflow is not the default procedure under this proposed sole-researcher design. Retain such capabilities only as optional robustness extensions or where mandated by the controlling institutional/protocol decision.
+The earlier two-annotator/inter-rater and third-adjudicator procedure is not part of the current sole-researcher design. Existing software capabilities for multiple annotators may remain as optional technical features, but must not be represented as a research requirement or used to generate a separate confirmatory label set unless the approved proposal/protocol is formally amended.
 
 ## 5. Reference-label authority
 
@@ -104,10 +79,11 @@ Before use, approve:
 - invariant definitions and applicability rules;
 - label definitions and edge-case examples;
 - annotation unit and context available to annotators;
-- annotator qualification and conflict-of-interest rules;
-- blinding and independence procedures;
-- adjudication and disagreement handling;
-- agreement statistics and reporting requirements;
+- sole-assessor role, domain familiarity and conflict/positionality statement;
+- blinding and outcome-separation procedure;
+- source-authority and UNKNOWN handling rules;
+- append-only label-ledger and correction history;
+- intra-rater repeatability subset/washout plan and reporting requirements;
 - data protection, licensing and access arrangements.
 
 **No empirical annotation or validation run is authorized by this document.** It remains provisional until reviewed, versioned and approved under the applicable research governance process. Any H3 use must follow the frozen SAP and predeclared label-population eligibility, blinding, and analysis procedures.
