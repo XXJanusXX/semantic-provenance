@@ -122,11 +122,11 @@ The principal researcher reviewed and approved the selection inventory following
 
 ### Scope and limitations of this admission
 
-This admission authorizes use of the selected corpus for **RQ1 diagnostic source-evidence assessment and related descriptive research preparation only**. It does not:
+This admission authorizes use of the selected corpus for **RQ1 diagnostic source-evidence assessment and, subject to the pre-execution controls below, the planned confirmatory research workflow**. It does not:
 
 - admit the dataset as independent semantic ground truth or as a ready-made invariant-labelled benchmark;
-- authorize confirmatory H1–H4 testing, hypothesis claims, or a claim that the dataset validates LENS;
-- authorize B0–B5 execution, confirmatory partitioning, or inferential analysis;
+- permit confirmatory execution before the executable SAP, metric verification, matched case inventory, condition manifests and other pre-execution controls are complete;
+- waive the requirement to freeze confirmatory partitions, case/group eligibility and condition controls before execution;
 - establish that raw URL groups are canonical document identities or that distinct groups are statistically independent;
 - convert the 2,048 language-pair observations into 2,048 independent source cases;
 - authorize redistribution of the provider dataset payload.
@@ -143,9 +143,23 @@ The following remain prerequisites for later activities, not reasons to reverse 
 2. Preserve an append-only sole-researcher assessment ledger with evidence paths, rationale, uncertainty and version identifiers; freeze and hash it before any unblinding.
 3. Complete and document the applicability assessment for institutional data-management/privacy/ethics requirements before any activity for which those requirements apply.
 4. Complete the executable SAP, including test family, alpha, randomization/bootstrap settings and seeds, missingness/exclusion rules, multiplicity, sample-size/precision rationale and metric verification, before confirmatory execution.
-5. Obtain explicit execution authorization before confirmatory benchmark runs or hypothesis testing.
+5. Explicit confirmatory execution authorization was granted by the principal researcher on 2026-12-28. This authorization is prospective and conditional: no confirmatory run may begin until the executable SAP, metric verification, matched B1/B3 case inventory, condition manifests, eligibility/partition rules and all applicable governance controls are complete and frozen.
 6. Retain provider attribution and licence/access-term compliance; do not publish the gated/licensed payload unless redistribution is expressly permitted.
 
 **Admission status:** `ADMITTED_FOR_RQ1_DIAGNOSTIC_SOURCE_EVIDENCE_ONLY`.  
-**Confirmatory execution authorization:** `false`.  
+**Confirmatory execution authorization:** `true` (principal researcher approval recorded 2026-12-28; execution remains gated by the prerequisites above).  
 **Supersession:** This amendment supersedes the initial pending/not-admitted decision in §8 only for the limited scope stated here. It does not waive the remaining research-protocol, SAP, governance or execution controls.
+
+
+## 11. Confirmatory execution authorization amendment — 2026-12-28
+
+The principal researcher explicitly approved confirmatory execution authorization on 2026-12-28 and directed that `confirmatory_execution_authorized` be recorded as `true`.
+
+This is an authorization decision, not a declaration that the experiment is currently execution-ready. It does not waive the remaining pre-execution requirements. Confirmatory execution must remain blocked until the executable SAP is fully frozen and validated, the metric implementation is verified against the controlling metric specification, the eligible/matched case inventory and source-group/partition policy are frozen, B1 and B3 condition manifests are complete, applicable governance requirements are documented, and the execution environment/provenance controls are verified. No unresolved parameter may be guessed or silently defaulted.
+
+The authorization covers the planned confirmatory workflow within the approved dissertation design; H1 remains the sole primary hypothesis (B3 versus B1, Semantic Fidelity), while H2–H4 retain their approved secondary status. It does not authorize changing the approved hypotheses, endpoint hierarchy, dataset revision, selection inventory, or inferential unit. H3 remains subject to its separate independent-reference eligibility requirement; this approval does not convert sole-researcher labels or provider translations into independent ground truth.
+
+**Decision field:** `confirmatory_execution_authorized: true`.  
+**Execution readiness:** `BLOCKED_PENDING_SAP_AND_PRE-EXECUTION_GATES`.  
+**Approver:** Principal researcher (sole researcher).  
+**Approval date:** 2026-12-28.
