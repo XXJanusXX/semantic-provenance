@@ -4,21 +4,22 @@
 **Status:** Draft evidence ledger; not a scientific analysis, SAP approval, ethics determination, or authorization to execute experiments.  
 **Purpose:** Establish an auditable boundary between historical bounded evidence, engineering verification, and the still-unexecuted confirmatory programme.
 
-## 1. Research architecture and unresolved crosswalk
+## 1. Governing research architecture and dissertation format
 
-The source record contains two materially different research architectures:
+The reviewed LENS DBA research proposal submitted on 2 December 2026 is the controlling research-scope reference. It establishes the three-research-question/four-hypothesis architecture:
+- RQ1: semantic preservation.
+- RQ2: cryptographic provenance and integrity.
+- RQ3: reproducible empirical evaluation.
+- H1 (sole primary): B3 versus B1 on Semantic Fidelity (SF).
+- H2 (secondary): B3 versus B1 on Reconciliation Failure Rate (RFR).
+- H3 (secondary): detector performance against an eligible independent reference on prespecified positive semantic-loss boundary cases.
+- H4 (secondary): B4 versus B3 on Provenance Continuity (PC).
 
-- Historical dissertation architecture: six research questions and five hypotheses.
-- Current public repository mapping: three research questions and four hypotheses:
-  - RQ1: semantic preservation.
-  - RQ2: cryptographic provenance and integrity.
-  - RQ3: reproducible empirical evaluation.
-  - H1 (primary): B3 versus B1 semantic fidelity.
-  - H2 (secondary): B3 versus B1 reconciliation failure.
-  - H3 (secondary): invariant detection on independent positive semantic-loss cases.
-  - H4 (secondary): B4 versus B3 provenance continuity.
+RQ3 is methodological and has no separate confirmatory hypothesis. Earlier six-question/five-hypothesis formulations are legacy proposal drafts and are not the governing architecture for this dissertation. The proposal identifies SF as the H1 primary endpoint. The controlled SAP must still be reconciled and frozen before confirmatory analysis; any conflicting SL-primary wording remains a blocker and must not be silently substituted.
 
-These architectures are not treated as equivalent or silently reconciled in this ledger. The controlling proposal/version, supervisor or protocol-owner decision, approval provenance, and an explicit old-to-new RQ/hypothesis crosswalk must be indexed before the dissertation architecture is frozen. Until that governance record exists, use the three-RQ/four-hypothesis mapping only as the current public-repository mapping, not as proof that the historical dissertation architecture has been formally superseded. RQ3 is methodological in that public mapping and has no separate confirmatory hypothesis. This document does not amend the proposal, protocol, RQs or hypotheses.
+The institutional dissertation guidelines specify six chapters: Chapter 1 Introduction; Chapter 2 Literature Review; Chapter 3 Research Methodology; Chapter 4 Analysis and Interpretation; Chapter 5 Recommendations; and Chapter 6 Conclusion. The guidelines also require Harvard referencing. The separate Chapter 4 Framework Design and Implementation manuscript is to be integrated as artefact-analysis content within Chapter 4, not treated as a separate institutional chapter.
+
+This evidence register records the research-scope and formatting authority. It does not approve the SAP, dataset use, privacy/ethics applicability, or execution.
 
 ## 2. Evidence classification rules
 
@@ -46,7 +47,7 @@ Absence of an artifact is recorded as missing or unverified, never as a pass. Pr
 
 **Permitted Chapter 4 use now:** describe the 26-case historical bounded detector/label agreement as a prior project result, with the label-independence limitation and the fixture-declared 13/6/7 partition counts. State explicitly that the `HELD_OUT` tags are fixture metadata only and have not been established as a prospective, contamination-audited holdout.
 
-**Not permitted:** call this a new H3 confirmatory result, claim independently adjudicated ground truth, or claim held-out validity from the fixture tags. The case-level inventory, benchmark JSON, result JSON, source commit and seven recorded artifact digests are now reconciled; independent review and a prospective contamination/leakage audit remain outstanding.
+**Not permitted:** call this a new H3 confirmatory result, claim independently adjudicated ground truth, or claim held-out validity from the fixture tags. The case-level inventory, benchmark JSON, result JSON, source commit and seven recorded artifact digests are now reconciled; external independent review was not performed and is reported as a limitation; a prospective contamination/leakage audit remains outstanding.
 
 Required source bundle:
 1. Exact SCI-10 v0.2 benchmark/case inventory.
@@ -282,7 +283,7 @@ The earlier Section 11 repository-availability conclusion is superseded. The SCI
 
 This repository recovery supersedes Section 11's statement that SCI raw source records were not found in the authoritative source tree. Section 11's uploaded-ZIP characterization remains valid, but its repository-tree search conclusion is obsolete and must not be relied upon.
 
-The current confirmatory programme remains separate: H1–H4 / E1–E4 are not established by SCI-10/11/13. The DSRM G1–G5 authorization stop remains in force before G6 confirmatory execution. No ethics determination, independent human review, dataset admission, SAP freeze, or execution authorization is created by this documentary reconciliation.
+The current confirmatory programme remains separate: H1–H4 / E1–E4 are not established by SCI-10/11/13. The DSRM G1–G5 authorization stop remains in force before G6 confirmatory execution. No applicable privacy/ethics determination, source-eligibility decision, SAP freeze, or execution authorization is created by this documentary reconciliation. External human review was not performed and is not a prescribed two-annotator/third-adjudicator workflow.
 
 
 ## 13. Repository-reference reconciliation against `XXJanusXX/universal-language` — 2026-12-27
@@ -384,3 +385,10 @@ A separate raw-byte verification was completed using immutable GitHub file retri
 **Raw-byte verification outcome: 7/7 SHA-256 matches; 7/7 Git blob identity matches; zero mismatches.** This verifies the identity and integrity of these seven referenced objects against the register. It does not verify artifacts lacking recorded blob identities, execute benchmark code, or establish benchmark correctness or independent human replication. The local-clone verifier is implemented and its tests are included in CI; the raw-byte report above was generated by direct byte retrieval and digest computation, not by claiming a local-clone invocation of the utility.
 
 No empirical or research authorization status is changed by this engineering and provenance work. No SAP freeze, ethics approval, dataset admission, human-review signoff, pilot authorization or confirmatory execution authorization is implied.
+
+
+## 16. Sole-researcher and source-eligibility clarification — 2026-12-27
+
+The current study design uses the principal researcher as the sole initial assessor. The protocol does not require two annotators, inter-rater reliability or a third adjudicator. Source-derived researcher assessments are not independent external ground truth. H3 retains its separate independent-reference requirement; any synthetic oracle reference is limited to the deterministic operators and cases it defines and must be admitted by the frozen SAP.
+
+Public dataset use is governed by source licence, access conditions, attribution, exact revision, data handling and the applicability of institutional rules. Institutional ethics review is not presumed mandatory solely because a public licensed dataset is used without external human participants or restricted personal data. Document any applicable determination. No blanket formal dataset-admission requirement is imposed; maintain a source-eligibility and provenance record.
