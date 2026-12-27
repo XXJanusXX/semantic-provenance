@@ -26,7 +26,7 @@ Use `FAIL` when source information is lost, reversed, substituted or otherwise c
 ### Distinguishing UNKNOWN and NOT_APPLICABLE
 Use `UNKNOWN` when a decision is required but cannot be made from available evidence. Use `NOT_APPLICABLE` only when the approved applicability rule establishes that the invariant is outside the case's scope.
 
-## 3. Sole-researcher independent validation procedure
+## 3. Sole-researcher initial reference-assessment procedure
 
 The principal researcher performs the initial reference assessment with procedural separation from the detector and model/condition outcomes. This blinding does not itself establish independent ground truth for H3. H3's independent-ground-truth requirement remains separate and must be satisfied through a ground-truth basis approved in the protocol and frozen SAP. The proposal does not prescribe exactly two human annotators or a third adjudicator.
 
