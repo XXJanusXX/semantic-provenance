@@ -115,10 +115,22 @@ The post-analysis review does not retroactively make the initial sole-researcher
 - [ ] Missingness, exclusions, UNKNOWN and NOT_APPLICABLE rules frozen.
 - [ ] Secondary-outcome multiplicity/reporting policy frozen.
 - [ ] SAP version, approval date, approver and SHA-256 recorded.
-- [ ] Confirmatory execution authorization recorded separately.
+- [x] Principal-researcher confirmatory execution authorization recorded separately (2026-12-28); execution remains blocked pending completion of all executable SAP and pre-execution gates.
 
 ## 8. Freeze boundary
 
 This record resolves endpoint priority and records the user's approval direction. It does not certify that every technical SAP parameter, dataset, metric implementation, benchmark, sample size or execution authorization is already frozen. The final SAP must be internally consistent with the approved proposal, metric specification, benchmark manifest and analysis code before confirmatory execution.
 
 No confirmatory results are claimed by this record.
+
+
+## 9. Confirmatory execution authorization — 2026-12-28
+
+The principal researcher explicitly granted confirmatory execution authorization on 2026-12-28. The authorization is recorded as `confirmatory_execution_authorized: true` in the IN22-Gen admission record.
+
+This approval does not certify completion of the executable SAP. The freeze checklist above remains authoritative: exact test family, alpha, randomization/bootstrap settings and seeds, sample-size/precision rationale, missingness/exclusion/UNKNOWN/NOT_APPLICABLE rules, multiplicity, metric implementation verification, proposal/metric version hashes and SAP hash must be completed and validated before any confirmatory execution. The matched B1/B3 case inventory, condition manifests, source-group/partition policy and applicable governance controls must also be frozen.
+
+**Authorization:** GRANTED.  
+**Execution readiness:** BLOCKED_PENDING_SAP_AND_PRE-EXECUTION_GATES.  
+**Approver:** Principal researcher (sole researcher).  
+**Approval date:** 2026-12-28.
