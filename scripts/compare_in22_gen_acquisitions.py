@@ -33,7 +33,7 @@ def load_manifest(path: Path) -> dict[str, Any]:
 
     if not isinstance(value, dict):
         raise ValueError(f"Manifest root must be a JSON object: {path}")
-    for field in ("dataset_id", "resolved_revision", "splits", *INVENTORY_KEYS):
+    for field in ("dataset_id", "resolved_revision", "splits"):
         if field not in value:
             raise ValueError(f"Manifest {path} is missing required field: {field}")
     if not isinstance(value["splits"], dict):
@@ -41,8 +41,47 @@ def load_manifest(path: Path) -> dict[str, Any]:
     return value
 
 
-def inventory(manifest: dict[str, Any], key: str, label: str) -> dict[str, dict[str, Any]]:
-    """Validate and index one manifest inventory by relative path."""
+def inventory(
+    manifest: dict[str, Any],
+    key: str,
+    label: str,
+    base: Path,
+) -> dict[str, dict[str, Any]]:
+    """Validate/index an inventory, or hash a legacy local dataset directory."""
+    if key not in manifest:
+        if key == "provider_snapshot":
+            print(
+                f"NOTE: {label} manifest has no provider_snapshot inventory; "
+                "provider snapshot comparison is unavailable for this acquisition.",
+                file=sys.stderr,
+            )
+            return {}
+        legacy_dir = base / "dataset"
+        if not legacy_dir.is_dir():
+            raise ValueError(
+                f"{label} manifest lacks {key}, and legacy dataset directory "
+                f"does not exist: {legacy_dir}"
+            )
+        import hashlib
+
+        indexed: dict[str, dict[str, Any]] = {}
+        for file_path in sorted(legacy_dir.rglob("*")):
+            if file_path.is_file() and not file_path.is_symlink():
+                relative = file_path.relative_to(legacy_dir).as_posix()
+                indexed[relative] = {
+                    "path": relative,
+                    "size_bytes": file_path.stat().st_size,
+                    "sha256": hashlib.sha256(file_path.read_bytes()).hexdigest(),
+                }
+        if not indexed:
+            raise ValueError(f"{label} legacy dataset directory is empty: {legacy_dir}")
+        print(
+            f"NOTE: {label} {key} hashes computed from local legacy directory "
+            f"{legacy_dir}; they were not recorded in its original manifest.",
+            file=sys.stderr,
+        )
+        return indexed
+
     section = manifest[key]
     if not isinstance(section, dict) or not isinstance(section.get("files"), list):
         raise ValueError(f"{label} {key}.files must be a list")
@@ -70,9 +109,11 @@ def compare_inventory(
     original: dict[str, Any],
     reacquired: dict[str, Any],
     key: str,
+    original_dir: Path,
+    reacquired_dir: Path,
 ) -> dict[str, Any]:
-    left = inventory(original, key, "Original")
-    right = inventory(reacquired, key, "Reacquired")
+    left = inventory(original, key, "Original", original_dir)
+    right = inventory(reacquired, key, "Reacquired", reacquired_dir)
     common = left.keys() & right.keys()
     changed = sorted(
         path
@@ -139,7 +180,9 @@ def main() -> int:
                 original["resolved_revision"] == reacquired["resolved_revision"]
             ),
             "inventories": {
-                key: compare_inventory(original, reacquired, key)
+                key: compare_inventory(
+                    original, reacquired, key, args.original.parent, args.reacquired.parent
+                )
                 for key in INVENTORY_KEYS
             },
             "original_splits": split_rows(original, "Original"),
@@ -190,7 +233,8 @@ def main() -> int:
         and report["same_splits"]
         and report["same_admission"]
     )
-    print(f"\nOverall exact manifest comparison: {'MATCH' if all_identical else 'DIFFERENCES FOUND'}")
+    overall = "MATCH" if all_identical else "DIFFERENCES FOUND"
+    print(f"\nOverall exact manifest comparison: {overall}")
     if args.fail_on_differences and not all_identical:
         return 1
     return 0
