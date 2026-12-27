@@ -8,6 +8,7 @@ from reconciliation_governance import (
     FindingCategory,
     ReconciliationFinding,
     decide_applicability,
+    finding_category_for_change,
 )
 
 
@@ -101,3 +102,33 @@ def test_finding_rejects_untyped_category():
             "Reviewed.",
             ("evidence://case-001/source",),
         )
+
+
+@pytest.mark.parametrize(
+    ("change_type", "category"),
+    [
+        ("PRESERVED", FindingCategory.PRESERVED),
+        ("OMITTED", FindingCategory.OMISSION),
+        ("INTRODUCED", FindingCategory.INTRODUCED),
+        ("SUBSTITUTED", FindingCategory.SUBSTITUTION),
+        ("POLARITY_REVERSAL", FindingCategory.POLARITY_REVERSAL),
+        ("RELATION_CHANGED", FindingCategory.RELATION_CHANGE),
+        ("TEMPORAL_SHIFT", FindingCategory.TEMPORAL_SHIFT),
+        ("UNIT_CONVERSION", FindingCategory.QUANTITY_UNIT_CONVERSION),
+        ("UNIT_ERROR", FindingCategory.QUANTITY_UNIT_ERROR),
+        ("MODALITY_CHANGED", FindingCategory.MODALITY_CHANGE),
+        ("CONTRADICTION", FindingCategory.CONTRADICTION),
+    ],
+)
+def test_reconciliation_change_types_map_to_governance_categories(change_type, category):
+    assert finding_category_for_change(change_type) is category
+
+
+def test_unknown_reconciliation_change_type_is_rejected():
+    with pytest.raises(ValueError, match="unsupported semantic change type"):
+        finding_category_for_change("UNRECOGNIZED")
+
+
+def test_empty_reconciliation_change_type_is_rejected():
+    with pytest.raises(TypeError, match="non-empty string"):
+        finding_category_for_change(" ")
