@@ -155,15 +155,22 @@
       "if": { "properties": { "condition_id": { "enum": ["B1", "B3", "B4", "B5"] } } },
       "then": {
         "required": ["comparison_pair_id", "model"],
-        "properties": {
-          "artifacts": {
-            "allOf": [
-              { "contains": { "properties": { "role": { "const": "request" } }, "required": ["role"] } },
-              { "contains": { "properties": { "role": { "const": "response" } }, "required": ["role"] } },
-              { "contains": { "properties": { "role": { "const": "output" } }, "required": ["role"] } }
-            ]
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "COMPLETED" } } },
+            "then": {
+              "properties": {
+                "artifacts": {
+                  "allOf": [
+                    { "contains": { "properties": { "role": { "const": "request" } }, "required": ["role"] } },
+                    { "contains": { "properties": { "role": { "const": "response" } }, "required": ["role"] } },
+                    { "contains": { "properties": { "role": { "const": "output" } }, "required": ["role"] } }
+                  ]
+                }
+              }
+            }
           }
-        }
+        ]
       }
     },
     {
