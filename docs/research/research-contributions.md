@@ -26,10 +26,10 @@ A valid hash, signature or ledger commitment establishes only the cryptographic 
 
 A benchmark and experimental methodology for evaluating semantic-preservation and provenance mechanisms, including their limitations, failure modes and operational boundaries.
 
-The contribution includes explicit benchmark definitions, independent ground truth, frozen experimental configurations, case-level accounting, statistical analysis procedures and traceable evidence records.
+The contribution includes explicit benchmark definitions, transparent reference-label authority (synthetic oracle labels and researcher-assigned, source-supported labels), frozen experimental configurations, detector-output separation, case-level accounting, statistical analysis procedures and traceable evidence records.
 
 The value of this contribution includes reproducible negative, null and inconclusive findings, not only positive results.
 
 ## Evidence threshold
 
-A contribution should be described as empirically demonstrated only when the relevant implementation, benchmark, ground truth, execution records and analysis are available for review. Design documents, source code, unit tests and successful CI runs are supporting artifacts; none alone establishes a scientific claim.
+A contribution should be described as empirically demonstrated only when the relevant implementation, benchmark, reference-label inventory and authority, execution records and analysis are available for review. Design documents, source code, unit tests and successful CI runs are supporting artifacts; none alone establishes a scientific claim.
