@@ -83,6 +83,8 @@ _CRYPTO_FIELDS = (
     "digest_algorithm",
     "provenance_schema_version",
     "trust_store_digest",
+)
+_B4_BINDING_FIELDS = (
     "b3_invariant_evaluation_digest",
     "b3_registry_digest",
     "b3_source_digest",
@@ -170,8 +172,10 @@ def validate_condition_manifest(manifest: Mapping[str, Any]) -> ConditionId:
     if condition in {ConditionId.B4, ConditionId.B5}:
         _required_fields(manifest, _CRYPTO_FIELDS)
         _digest(manifest, "trust_store_digest")
-        for key in ("b3_invariant_evaluation_digest", "b3_registry_digest", "b3_source_digest", "b3_target_digest"):
-            _digest(manifest, key)
+        if condition is ConditionId.B4:
+            _required_fields(manifest, _B4_BINDING_FIELDS)
+            for key in _B4_BINDING_FIELDS:
+                _digest(manifest, key)
         if manifest["digest_algorithm"].lower() != "sha256":
             raise ConditionManifestError("digest_algorithm must be sha256 for this contract")
 
