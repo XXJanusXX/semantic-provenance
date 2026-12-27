@@ -6,7 +6,7 @@
 
 ## 1. Meaning of independence in this design
 
-The principal researcher conducts the validation alone. Independence means that the reference assessment is procedurally separated from detector predictions, model/condition outcomes, metric outputs and hypothesis results. It does not mean inter-rater independence, independent human adjudication or independent external replication. Reports must call the outputs sole-researcher reference assessments and disclose the limitations of a single assessor.
+The principal researcher conducts the initial assessment alone. This provides procedural separation from detector predictions, model/condition outcomes, metric outputs and hypothesis results; it does not itself establish independent ground truth for H3. Reports must call these outputs sole-researcher reference assessments and disclose the limitations of a single assessor. H3's independent-ground-truth requirement remains separate and must be satisfied through a ground-truth basis whose authority, independence and eligible population are defined in the approved protocol and frozen SAP. The proposal does not prescribe exactly two annotators or a third adjudicator.
 
 ## 2. Pre-assessment freeze
 
@@ -58,9 +58,9 @@ Use the label-source identifier `SOLE_RESEARCHER_SOURCE_ASSESSED_REFERENCE_LABEL
 
 Known transformation generators may supply `SYNTHETIC_ORACLE_LABELS` when their operator and expected semantic effect are deterministically specified. Preserve generator version, seed, operator, source/target digests, invariant definition and oracle manifest. Keep the oracle manifest unavailable to detector code until predictions are committed. Claims are limited to encoded operators and invariant behaviours.
 
-### 5.3 Analysis separation
+### 5.3 Analysis separation and H3 eligibility
 
-Do not pool source-derived sole-researcher labels with synthetic oracle labels as if they have identical authority. The frozen SAP must specify which strata contribute to H3, why they are eligible, and how results will be reported separately. No confirmatory stratum or endpoint is selected by this document.
+Do not pool source-derived sole-researcher labels with synthetic oracle labels as if they have identical authority. Source-derived sole-researcher labels are not, by themselves, independent ground truth and cannot alone satisfy H3. A deterministic synthetic oracle may serve as an independent reference only for the controlled cases and operators it defines, provided the oracle is generated independently of detector outputs, kept separate from detector inputs, frozen before unblinding and admitted by the SAP. It does not establish ground truth for real-world/source-derived cases. The frozen SAP must specify which independently grounded strata contribute to H3, why they are eligible, and how each stratum will be reported. If a stratum lacks an eligible independent reference basis, it must not be used for confirmatory H3. No confirmatory stratum or endpoint is selected by this document.
 
 ## 6. Repeatability and bias controls
 
@@ -96,7 +96,7 @@ This document does not authorize dataset acquisition, empirical annotation, pilo
 - [ ] Blind reference view tested against leakage of detector/condition results.
 - [ ] Append-only label ledger and evidence schema validated.
 - [ ] Synthetic oracle manifest segregated from detector input.
-- [ ] Source-derived and synthetic strata identified separately.
+- [ ] Source-derived and synthetic strata identified separately, with the H3 independent-ground-truth basis and eligibility explicitly documented.
 - [ ] Repeat-assessment subset and washout interval specified.
 - [ ] SAP states H3 eligible strata, metric, threshold, uncertainty and missingness.
 - [ ] Applicable institutional determination and execution authorization recorded.
