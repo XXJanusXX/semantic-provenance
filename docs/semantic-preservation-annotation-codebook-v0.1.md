@@ -8,7 +8,7 @@ One annotation is one tuple:
 
 `(case_id, invariant_id, source representation, transformed representation)`
 
-Annotators assess whether the target representation preserves the task-relevant invariant defined in the invariant registry and case instructions. They must assess the invariant, not the fluency or plausibility of the generated text.
+The principal researcher assesses whether the target representation preserves the task-relevant invariant defined in the invariant registry and case instructions. Assess the invariant, not the fluency or plausibility of generated text.
 
 ## 2. Label definitions
 
@@ -61,7 +61,7 @@ The sole researcher applies the frozen codebook to the named source and transfor
 
 ## 5.3 Optional external audit
 
-An optional external audit may inspect the frozen ledger and reproduce selected decisions as a robustness exercise. It does not replace the sole researcher's original assessment and is not required unless the controlling institutional determination or a formally approved protocol requires it. Do not calculate or report inter-rater Cohen's kappa in a single-assessor design. Intra-rater repeatability is reported separately in Section 6.
+An optional external audit may inspect the frozen ledger and reproduce selected decisions as a robustness exercise. It does not replace the sole researcher's original assessment and is not required unless the controlling institutional determination or a formally approved protocol requires it. Do not calculate or report inter-rater agreement statistics in a single-assessor design. Intra-rater repeatability is reported separately in Section 6.
 
 ## 6. Intra-rater consistency, exclusions and deviations
 
