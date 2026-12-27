@@ -10,7 +10,6 @@ from jsonschema import Draft202012Validator
 
 from semantic_provenance import build_provenance_record
 from semantic_provenance_crypto import (
-    SignatureEnvelope,
     SignatureStatus,
     generate_ed25519_keypair,
     sign_provenance_record,
