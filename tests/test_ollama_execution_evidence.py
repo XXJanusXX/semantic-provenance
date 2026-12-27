@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from ollama_adapter import OllamaChatAdapter, OllamaTransformResult
+from ollama_adapter import OllamaChatAdapter
 from ollama_execution_evidence import (
     OllamaExecutionEvidenceError,
     build_b1_execution_evidence,
