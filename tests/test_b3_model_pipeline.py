@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 import pytest
 
 from b3_model_pipeline import B3ModelDevelopmentError, B3SyntheticModelPipeline
