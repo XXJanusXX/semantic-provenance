@@ -196,6 +196,27 @@ def main() -> int:
         }
         print(json.dumps(record, ensure_ascii=False))
 
+    print("\n=== WIKIPEDIA ARTICLE-URL GROUPING PROFILE ===")
+    wiki_url_groups: dict[str, list[int]] = defaultdict(list)
+    for i in range(len(data)):
+        if str(data[i]["source"]).lower() == "wiki" and text(data[i]["url"]):
+            wiki_url_groups[text(data[i]["url"])].append(i)
+    wiki_group_sizes = Counter(len(indices) for indices in wiki_url_groups.values())
+    print(
+        f"unique_raw_wiki_urls={len(wiki_url_groups)}, "
+        f"rows_with_wiki_urls={sum(len(v) for v in wiki_url_groups.values())}, "
+        f"url_group_size_distribution={dict(sorted(wiki_group_sizes.items()))}"
+    )
+    for url, indices in sorted(wiki_url_groups.items()):
+        if len(indices) > 1:
+            print(json.dumps({
+                "url": url,
+                "row_indices": indices,
+                "domains": sorted({str(data[i]["domain"]) for i in indices}),
+                "context_group_count": len({digest(text(data[i]["context"])) for i in indices}),
+                "english_segments": [text(data[i]["eng_Latn"])[:240] for i in indices],
+            }, ensure_ascii=False))
+
     print("\n=== TARGETED TAMIL DUPLICATE INSPECTION ===")
     if "tam_Taml" in columns:
         tamil_counts = Counter(text(value) for value in data["tam_Taml"] if text(value))
@@ -217,6 +238,8 @@ def main() -> int:
                             "tamil": value,
                             "english": text(data[i]["eng_Latn"])[:500],
                             "context_sha256": digest(text(data[i]["context"])),
+                            "context_excerpt": text(data[i]["context"])[:1200],
+                            "english_occurs_in_context": text(data[i]["eng_Latn"]) in text(data[i]["context"]),
                             "source": data[i]["source"],
                             "domain": data[i]["domain"],
                             "url": text(data[i]["url"]),
