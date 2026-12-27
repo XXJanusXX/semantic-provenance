@@ -147,7 +147,10 @@ def test_acquire_writes_raw_response_and_digest_bound_manifest(
         "https://openalex.org/W2",
     ]
     assert manifest["research_status"] == "candidate-acquisition-only-not-approved-for-analysis"
-    assert manifest["excluded_fields"] == ["abstract", "fulltext", "content", "pdf"]
+    assert manifest["excluded_fields"] == [
+        "abstract", "abstract_inverted_index", "abstracts", "fulltext",
+        "full_text", "content", "pdf",
+    ]
 
 
 def test_acquire_refuses_to_overwrite_existing_evidence(
