@@ -14,6 +14,7 @@ from ollama_execution_evidence import build_b1_execution_evidence
 from semantic_provenance import sha256_digest
 from synthetic_cases import SyntheticBoundaryCase
 
+
 class B3SyntheticExecutionError(ValueError):
     """Raised when synthetic B3 execution evidence cannot be assembled safely."""
 
