@@ -50,7 +50,7 @@ _UNIT_FACTORS: dict[str, tuple[str, float]] = {
     "s": ("time", 1.0), "ms": ("time", 0.001), "min": ("time", 60.0), "h": ("time", 3600.0),
     "g": ("mass", 0.001), "kg": ("mass", 1.0), "mg": ("mass", 0.000001),
 }
-_INVERSE_OPERATORS = {"EQ": "NE", "NE": "EQ", "LT": "GTE", "LTE": "GT", "GT": "LTE", "GTE": "LT"}
+_INVERSE_OPERATORS = {"EQ": "NE", "NE": "EQ", "LT": "GTE", "LTE": "GT", "GT": "LTE", "GTE": "LT", "IN": "NOT_IN", "NOT_IN": "IN"}
 
 
 def _by_id(value: Any) -> dict[str, Mapping[str, Any]]:
