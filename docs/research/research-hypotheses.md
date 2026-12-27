@@ -32,13 +32,13 @@ H1 is the sole primary hypothesis.
 
 **Approved-proposal wording:** “The mechanism based on semantic invariants achieves the prespecified level of performance for detection along positive semantic-loss boundary cases.”
 
-**Operational comparison:** Detector outputs versus independent ground truth on prespecified positive semantic-loss boundary cases.
+**Operational comparison:** Detector outputs versus prespecified reference labels on positive semantic-loss boundary cases. The SAP must identify whether the confirmatory population uses deterministic synthetic oracle labels, researcher-assigned source-supported labels, or a separately justified combination.
 
 **Alternative hypothesis (H3):** The semantic invariant-based detection mechanism achieves the prespecified detection performance on positive semantic-loss boundary cases.
 
 **Null hypothesis (H0₃):** The semantic invariant-based detection mechanism does not achieve the prespecified detection performance on positive semantic-loss boundary cases.
 
-The prespecified performance criterion and positive-case definition must be frozen before confirmatory evaluation. Detection claims are bounded by the tested case classes and ground-truth authority; they do not imply complete detection of all possible semantic loss.
+The prespecified performance criterion, positive-case definition and reference-label authority must be frozen before confirmatory evaluation. Synthetic oracle labels support claims only for the transformations and invariant behaviors encoded by the generator. Researcher-assigned source-supported labels must be identified as such and do not constitute independent adjudication. Detection claims are bounded by the tested case classes and reference-label authority; they do not imply complete detection of all possible semantic loss.
 
 ## H4 — Secondary: Provenance continuity
 
@@ -55,7 +55,7 @@ The prespecified performance criterion and positive-case definition must be froz
 RQ3 is assessed through documented criteria rather than an additional confirmatory hypothesis:
 
 - Deterministic execution under frozen configurations.
-- Independent ground truth and detector-output separation.
+- Explicit reference-label authority and detector-output separation.
 - Reproducible metric calculation.
 - Complete case-level accounting, including failed and undefined outcomes.
 - Traceable software versions, configurations, inputs and evidence records.
