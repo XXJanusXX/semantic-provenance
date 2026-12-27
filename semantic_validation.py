@@ -190,7 +190,7 @@ def evaluate_applicability(
             context_applicable=supplied,
             rationale=rationale,
         )
-    return ApplicabilityResult(invariant_id, decision.status, decision.rationale)""
+    return ApplicabilityResult(invariant_id, decision.status, decision.rationale)
 from __future__ import annotations
 
 from collections.abc import Mapping
