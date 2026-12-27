@@ -29,13 +29,13 @@ These are software conformance tests. They do not constitute empirical validatio
 
 ## 3. Unresolved semantic-status conflict
 
-Two controlling research artifacts differ in their representation of non-applicability:
+The status mapping has now been resolved by `docs/research/metric-status-mapping-decision-v0.1.md`.
 
-- Metric Specification v0.2 says an invariant that does not apply is recorded as UNKNOWN with a diagnostic of “not applicable”.
-- RQ1 semantic contract v0.3 says a field absent from both source and target is NOT_APPLICABLE; missing observations remain UNKNOWN.
-- The implementation supports both statuses and excludes both from the PASS/FAIL ratio.
+- The semantic layer retains `NOT_APPLICABLE` as a typed internal state.
+- The metric layer includes it in the metric-level UNKNOWN count and preserves it as a diagnostic subcount, as required by Metric Specification v0.2.
+- Strict UNKNOWN and NOT_APPLICABLE remain separately inspectable; neither enters the PASS/FAIL denominator.
 
-The numeric SF/SL denominator is unaffected if both statuses are excluded. However, status counts, case eligibility, diagnostic interpretation and missingness reporting are affected. This audit does not silently choose between these conflicting status conventions. A versioned controlling decision is required before the status-level metric contract can be certified. The confirmatory SAP must state whether NOT_APPLICABLE is retained as a distinct state or mapped to UNKNOWN with a reason code; no data recoding is authorized by this audit.
+The implementation now exposes `metric_unknown = unknown + not_applicable`. This resolves the reporting conflict without changing the arithmetic SF/SL ratio. The decision is recorded in the versioned mapping record and executable tests. CI execution is still pending.
 
 ## 4. Confirmatory SAP parameters still not frozen
 
@@ -67,7 +67,7 @@ No values are inferred from historical SCI-12 settings. No alpha, seed, resampli
 
 The principal researcher has granted `confirmatory_execution_authorized: true`. This is permission to proceed once the pre-execution conditions are met; it is not a waiver of those conditions.
 
-**Current readiness:** `BLOCKED_PENDING_SAP_PARAMETER_FREEZE_AND_STATUS_CONVENTION`.
+**Current readiness:** `BLOCKED_PENDING_EXECUTABLE_SAP_PARAMETERS_AND_PRE-EXECUTION_GATES`. The status mapping convention is resolved; statistical parameters and other pre-execution gates remain open.
 
 No confirmatory B1/B3 run or inferential test should start until the missing SAP parameters, status convention, matched case inventory, source-group/language analysis structure, condition manifests, metric verification and applicable governance controls are versioned and frozen.
 
