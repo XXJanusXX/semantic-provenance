@@ -113,3 +113,50 @@ def test_signature_envelope_schema_is_valid_and_accepts_signed_record():
         "public_key_fingerprint": envelope.public_key_fingerprint,
         "signature": envelope.signature,
     })
+
+@pytest.mark.parametrize(
+    ("field", "value", "reason"),
+    [
+        ("algorithm", "RSA", "Unsupported signature contract"),
+        ("schema_version", "0.2.0", "Unsupported signature contract"),
+        ("record_id", "REC-OTHER", "Record identifier mismatch"),
+        ("record_digest", "0" * 64, "Record digest mismatch"),
+        ("public_key_fingerprint", "0" * 64, "Public-key fingerprint"),
+        ("signature", "%%%not-base64%%%", "Signature verification failed"),
+    ],
+)
+def test_signature_rejects_malformed_or_substituted_envelope_fields(field, value, reason):
+    private_pem, public_pem = generate_ed25519_keypair()
+    record = _record()
+    envelope = sign_provenance_record(
+        record, private_key_pem=private_pem, key_id="adversarial-test-key"
+    )
+    malformed = replace(envelope, **{field: value})
+    result = verify_provenance_signature(record, malformed, public_key_pem=public_pem)
+    assert result.status is SignatureStatus.INVALID
+    assert reason.lower() in result.reason.lower()
+
+
+def test_signature_rejects_malformed_public_key_without_raising():
+    private_pem, _ = generate_ed25519_keypair()
+    record = _record()
+    envelope = sign_provenance_record(
+        record, private_key_pem=private_pem, key_id="adversarial-test-key"
+    )
+    result = verify_provenance_signature(
+        record, envelope, public_key_pem=b"not-a-pem-public-key"
+    )
+    assert result.status is SignatureStatus.INVALID
+    assert "signature verification failed" in result.reason.lower()
+
+
+def test_signature_rejects_valid_base64_with_invalid_ed25519_signature():
+    private_pem, public_pem = generate_ed25519_keypair()
+    record = _record()
+    envelope = sign_provenance_record(
+        record, private_key_pem=private_pem, key_id="adversarial-test-key"
+    )
+    malformed = replace(envelope, signature="A" * 88)
+    result = verify_provenance_signature(record, malformed, public_key_pem=public_pem)
+    assert result.status is SignatureStatus.INVALID
+    assert "signature verification failed" in result.reason.lower()
