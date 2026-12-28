@@ -28,12 +28,13 @@ Each workstream is delivered through its own pull request. The PR dependency cha
 
 An initial executable software prototype is available as `semantic_provenance.py`. It provides invariant-level semantic evaluation, a constrained canonical JSON profile, SHA-256 digesting and hash-linked transformation provenance. RQ1 now also defines a versioned semantic representation, invariant registry and model-neutral extraction adapter contract. These are initial engineering contracts, not a complete semantic understanding system.
 
-Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Confirmatory evaluation remains subject to the controlled protocol, benchmark and independent ground-truth requirements, statistical analysis plan and explicit execution authorisation.
+Implementation and tests are software-engineering evidence only; they do not establish empirical performance, hypothesis support, confirmatory findings or generalisability. Evaluation records must state the authority of their reference labels: deterministic synthetic-oracle labels and researcher-assigned, source-supported labels are not independently adjudicated ground truth. Confirmatory evaluation remains subject to the controlled protocol, benchmark, frozen reference-label authority, statistical analysis plan and explicit execution authorisation.
 
 The canonicalization profile is constrained and is not claimed as full RFC 8785/JCS compliance. Digital-signature authenticity is not yet implemented. A successful integrity or provenance check does not establish semantic correctness.
 
 ## Repository map
 
+- [Dissertation completion register](docs/dissertation/dissertation-completion-register.md) — six-chapter control dashboard; manuscript, evidence, methodology, approval, repository and chapter-closure status.
 - [Research objectives](docs/research/research-objectives.md)
 - [Research questions](docs/research/research-questions.md)
 - [Research hypotheses](docs/research/research-hypotheses.md)
