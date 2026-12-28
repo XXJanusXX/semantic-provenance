@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "LENS-EXTERNAL-EVIDENCE-RAW-BYTE-VERIFICATION-20261227",
+  "generated_utc_date": "2026-12-27",
+  "source_repository": "https://github.com/XXJanusXX/universal-language",
+  "register": "evidence/external/universal-language/lens-evidence-provenance-v1.0.json",
+  "verification_method": {
+    "retrieval": "GitHub repository file API at the exact recorded commit references, requesting base64 content",
+    "byte_handling": "Base64 decoded to raw bytes without text re-encoding",
+    "digest": "SHA-256 computed over the decoded raw bytes",
+    "git_blob_identity": "GitHub returned blob SHA compared with the expected Git blob SHA recorded in the register",
+    "scope": "Seven artifacts in the register that carry both a Git blob SHA and SHA-256"
+  },
+  "results": [
+    {
+      "evidence_id": "SCI10-V02",
+      "role": "fixture",
+      "path": "fixtures/lens/semantic-integrity-benchmark-v0.2.json",
+      "commit": "82e2a4d748f8a0f5f020595eb70c019f2ddbfbf5",
+      "git_blob_sha": "bb8cd4ee5e37da3246532c1dec7f2131cfb95d2c",
+      "git_blob_match": true,
+      "expected_sha256": "06a4aa6d6f34daf27018603a8ae45000d5555cc963e1ae20eabb0112d458c1e7",
+      "actual_sha256": "06a4aa6d6f34daf27018603a8ae45000d5555cc963e1ae20eabb0112d458c1e7",
+      "sha256_match": true,
+      "byte_length": 99738
+    },
+    {
+      "evidence_id": "SCI10-V02",
+      "role": "results",
+      "path": "fixtures/lens/semantic-integrity-benchmark-v0.2.results.json",
+      "commit": "82e2a4d748f8a0f5f020595eb70c019f2ddbfbf5",
+      "git_blob_sha": "3597a659ead6e11e4a2b4548996932a9cf286743",
+      "git_blob_match": true,
+      "expected_sha256": "2f3110725c3d523ad0c284910a741f233eae5425977879c3102576fdd341b2b9",
+      "actual_sha256": "2f3110725c3d523ad0c284910a741f233eae5425977879c3102576fdd341b2b9",
+      "sha256_match": true,
+      "byte_length": 28741
+    },
+    {
+      "evidence_id": "SCI11-V01",
+      "role": "fixture",
+      "path": "fixtures/lens/lens-sci11-transformation-chain-v0.1.json",
+      "commit": "43f945951ac4640aed48a71f0b5a5422a6bc3baf",
+      "git_blob_sha": "da58a90ae01f91657809ffba41da53f62b788c42",
+      "git_blob_match": true,
+      "expected_sha256": "e35d8798e7918ea5b1d815cfef7102e299706cf0541c5e0f133c2463e8e711da",
+      "actual_sha256": "e35d8798e7918ea5b1d815cfef7102e299706cf0541c5e0f133c2463e8e711da",
+      "sha256_match": true,
+      "byte_length": 10857
+    },
+    {
+      "evidence_id": "SCI11-V01",
+      "role": "results",
+      "path": "fixtures/lens/lens-sci11-transformation-chain-v0.1.results.json",
+      "commit": "43f945951ac4640aed48a71f0b5a5422a6bc3baf",
+      "git_blob_sha": "f2a4d25e8ea2bbf0e601a0a6ae664ce9c8060963",
+      "git_blob_match": true,
+      "expected_sha256": "346707e6f2a41983b0225a9564f77dbed72894e1fda67ea1a3e19a53582a91b6",
+      "actual_sha256": "346707e6f2a41983b0225a9564f77dbed72894e1fda67ea1a3e19a53582a91b6",
+      "sha256_match": true,
+      "byte_length": 31860
+    },
+    {
+      "evidence_id": "SCI11-V01",
+      "role": "analysis",
+      "path": "fixtures/lens/lens-sci11-transformation-chain-v0.1.analysis.json",
+      "commit": "43f945951ac4640aed48a71f0b5a5422a6bc3baf",
+      "git_blob_sha": "88dc684def8551eddb4694200d07f7fe881eeb9d",
+      "git_blob_match": true,
+      "expected_sha256": "505345254938d5c99645c50cd04eb227333565dd61419a1fb9d007a08e87c284",
+      "actual_sha256": "505345254938d5c99645c50cd04eb227333565dd61419a1fb9d007a08e87c284",
+      "sha256_match": true,
+      "byte_length": 2812
+    },
+    {
+      "evidence_id": "SCI13-V01",
+      "role": "fixture",
+      "path": "fixtures/lens/lens-sci13-boundary-v0.1.json",
+      "commit": "bfd1c936b78f39f4d3de5908e205bbc29a68fb19",
+      "git_blob_sha": "d0181847699289d5f1625413ef86af2ccd5dad0d",
+      "git_blob_match": true,
+      "expected_sha256": "2214be10ad40b6235258cbbc355e26fd33907d85edf3ea5740a8083d1092dd02",
+      "actual_sha256": "2214be10ad40b6235258cbbc355e26fd33907d85edf3ea5740a8083d1092dd02",
+      "sha256_match": true,
+      "byte_length": 25649
+    },
+    {
+      "evidence_id": "SCI13-V01",
+      "role": "results",
+      "path": "fixtures/lens/lens-sci13-boundary-v0.1.results.json",
+      "commit": "6db53bd",
+      "git_blob_sha": "0e9b44997c960518fa2ac6db1e8aeaca43973c74",
+      "git_blob_match": true,
+      "expected_sha256": "cb304abf15eaa327fce7de87c6c435c515ae6d3230935f51d8b09ec840fe1feb",
+      "actual_sha256": "cb304abf15eaa327fce7de87c6c435c515ae6d3230935f51d8b09ec840fe1feb",
+      "sha256_match": true,
+      "byte_length": 12582
+    }
+  ],
+  "summary": {
+    "artifacts_checked": 7,
+    "git_blob_matches": 7,
+    "sha256_matches": 7,
+    "mismatches": 0,
+    "passed": true
+  },
+  "limitations": [
+    "This is a raw-byte digest verification report produced from immutable GitHub file retrieval, not a local-clone execution report from scripts/verify_lens_evidence_provenance.py.",
+    "It does not verify artifacts that have no recorded Git blob SHA in the register.",
+    "It does not execute benchmark code or establish benchmark correctness, independent human replication, confirmatory status, ethics approval, SAP freeze, dataset admission, or research authorization."
+  ]
+}
